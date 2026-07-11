@@ -33,6 +33,8 @@ AI & LLM engineering:
 - [LLM Cost Control: Cutting Your AI Bill Without Losing Quality](https://www.infinititechpartners.com/insights/llm-cost-control)
 - [Securing LLM Applications: Prompt Injection and the OWASP LLM Top 10](https://www.infinititechpartners.com/insights/securing-llm-applications-prompt-injection)
 - [The EU AI Act for US and UK SaaS: A Practical Compliance Guide](https://www.infinititechpartners.com/insights/eu-ai-act-for-saas)
+- [Model Context Protocol: Building Agentic Integrations That Don't Break](https://www.infinititechpartners.com/insights/mcp-agentic-integrations)
+- [LLM Evaluation: How to Test AI Features Before They Ship](https://www.infinititechpartners.com/insights/llm-evaluation-testing)
 
 Cloud & architecture:
 - [AWS Cost Optimization: 12 Levers for SaaS at $5M–$50M ARR](https://www.infinititechpartners.com/insights/aws-cost-optimization-saas)
@@ -45,6 +47,11 @@ Cloud & architecture:
 - [Observability for Growth-Stage SaaS: Logs, Metrics, Traces, and On-Call](https://www.infinititechpartners.com/insights/observability-for-saas)
 - [What "Production-Ready" Actually Means](https://www.infinititechpartners.com/insights/what-production-ready-actually-means)
 - [Disaster Recovery: Setting RTO and RPO for SaaS](https://www.infinititechpartners.com/insights/disaster-recovery-rto-rpo-saas)
+- [Feature Flags and Progressive Delivery: Ship Faster Without the Blast Radius](https://www.infinititechpartners.com/insights/feature-flags-progressive-delivery)
+- [Incident Management and Blameless Postmortems](https://www.infinititechpartners.com/insights/incident-management-postmortems)
+- [FinOps for SaaS: Turning Cloud Spend Into Unit Economics](https://www.infinititechpartners.com/insights/finops-for-saas)
+- [Platform Engineering: Building an Internal Developer Platform That Pays Off](https://www.infinititechpartners.com/insights/platform-engineering-idp)
+- [Caching Strategies for SaaS: Speed Without the Stale Data](https://www.infinititechpartners.com/insights/caching-strategies-saas)
 
 Security & compliance:
 - [SOC 2 in 90 Days: The Engineering-Led Playbook](https://www.infinititechpartners.com/insights/soc-2-in-90-days)
@@ -52,6 +59,9 @@ Security & compliance:
 - [HIPAA-Compliant Software Architecture](https://www.infinititechpartners.com/insights/hipaa-compliant-software-architecture)
 - [GDPR for US SaaS Selling into the UK and EU](https://www.infinititechpartners.com/insights/gdpr-for-us-saas-uk-eu)
 - [PCI DSS for SaaS: What You Actually Need to Handle Card Payments](https://www.infinititechpartners.com/insights/pci-dss-for-saas)
+- [Secrets Management and Key Rotation: Stop Leaking Credentials](https://www.infinititechpartners.com/insights/secrets-management-key-rotation)
+- [Software Supply Chain Security: SBOMs, Signing, and Locking Down Your Pipeline](https://www.infinititechpartners.com/insights/software-supply-chain-security)
+- [Passwordless Authentication and Passkeys: A SaaS Migration Guide](https://www.infinititechpartners.com/insights/passwordless-auth-passkeys)
 
 ## Proof of work (case studies)
 

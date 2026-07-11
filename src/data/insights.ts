@@ -1424,6 +1424,491 @@ export const insights: Insight[] = [
       },
     ],
   },
+  {
+    slug: "feature-flags-progressive-delivery",
+    title: "Feature Flags and Progressive Delivery: Ship Faster Without the Blast Radius",
+    image: "/insights/feature-flags-progressive-delivery.svg",
+    description:
+      "How feature flags and progressive delivery let you deploy continuously and release safely — canaries, percentage rollouts, kill switches, and the flag debt that quietly rots a codebase.",
+    author: "Infiniti Tech Partners",
+    publishedAt: "2026-07-07",
+    category: "Engineering",
+    readMinutes: 8,
+    keywords:
+      "feature flags, progressive delivery, canary release, percentage rollout, kill switch, dark launch, trunk-based development, deploy vs release, feature flag debt",
+    sections: [
+      {
+        body: "The teams that ship fastest and break least share one habit: they've separated deploy from release. Deploying is putting code on the servers. Releasing is turning it on for users. Bundle the two and every deploy is a bet — the moment your code hits production, everyone gets the new behavior, and a mistake means a frantic rollback under load. Split them with a feature flag and deploying becomes boring: the code ships dark, off by default, and you decide later — independently, gradually, reversibly — who sees it. That decoupling is what makes continuous deployment safe rather than reckless, and it's the foundation of progressive delivery: rolling a change out to 1%, then 10%, then everyone, watching your metrics at each step, with an instant off-switch if anything wobbles.",
+      },
+      {
+        heading: "Deploy is not release — and that changes everything",
+        body: "Once a flag wraps a change, a deploy carries no user-visible risk, so you can merge to main and ship many times a day without ceremony. This is what makes trunk-based development work: instead of long-lived feature branches that drift for weeks and detonate at merge time, engineers merge small increments behind a flag that's off in production. The half-finished feature is in main, continuously integrated, but invisible until you flip it. You get the integration benefits of merging early without exposing unfinished work — the same instinct behind shipping schema changes ahead of the code that needs them in [zero-downtime migrations](/insights/zero-downtime-database-migrations). Release then becomes a business decision made in a dashboard, not an engineering event that requires a deploy.",
+      },
+      {
+        heading: "The rollout patterns worth knowing",
+        body: [
+          "Canary release: turn the change on for a small slice of traffic (1–5%) or a single instance, watch error rates and latency, then widen. If the canary's metrics diverge from the baseline, you halt before most users are affected.",
+          "Percentage rollout: ramp exposure over hours or days — 1% → 10% → 50% → 100% — so problems that only appear under real load or on real data surface while the blast radius is still small.",
+          "Ring deployment: release to concentric audiences — internal staff, then beta customers, then everyone — so the people most tolerant of bugs hit them first.",
+          "Kill switch: an operational flag with one job — instantly disable a misbehaving feature or shed load from a struggling dependency without a deploy. Every risky feature and every third-party integration deserves one.",
+          "Dark launch: run new code in production against real traffic but discard its output — you're load-testing the code path and comparing results before anyone depends on it.",
+        ],
+      },
+      {
+        heading: "The three kinds of flags — don't confuse them",
+        body: "Flags rot when teams treat them all the same. Release flags are temporary: they gate an in-progress feature and should be deleted the week the feature is fully rolled out. Operational flags (kill switches, load-shedding toggles) are long-lived by design and belong to ops, not a feature team. Permanent flags express real product logic — entitlements, plan tiers, per-customer configuration — and live indefinitely. The failure mode is letting a release flag overstay: it was supposed to vanish after launch, nobody deleted it, and now it's a permanent fork in your code. Label every flag with its type and an expiry expectation the day you create it, or you'll never be able to tell which ones are safe to remove.",
+      },
+      {
+        heading: "Flag debt is real debt",
+        body: "Every flag is a branch in your control flow, which means N flags touching the same path imply up to 2^N combinations you can't fully test. A codebase with hundreds of stale flags becomes impossible to reason about: which are on, which are dead, which combination produced this bug? The discipline that keeps this manageable is treating flag cleanup as part of 'done.' A feature isn't shipped when it hits 100% — it's shipped when the flag and its dead code path are deleted. Put an expiry date on release flags, alert when they're overdue, and run a standing cleanup so the flag count trends toward zero. Unmanaged, flags are exactly the kind of hidden complexity that separates a real production system from an [MVP that only looks finished](/insights/what-production-ready-actually-means).",
+      },
+      {
+        heading: "Build, buy, and the discipline around it",
+        body: "A flag system is deceptively simple to start — a config table and an if-statement — and deceptively expensive to run well: you need low-latency evaluation, targeting rules, audit logs of who flipped what, and a UI non-engineers can use safely. Managed platforms (LaunchDarkly, Flagsmith, Unleash, or your cloud's native offering) handle the hard parts and are usually the right buy at growth stage, matching the [build-vs-buy logic](/insights/build-vs-buy-software-2026) of not hand-rolling table-stakes infrastructure. Whatever you use, the controls matter more than the tool: changing a flag is a production change, so it needs an audit trail, permissions on who can flip what, and a way to see current state at a glance. A flag flipped by the wrong person with no record is an outage waiting to happen.",
+      },
+      {
+        heading: "Where flags meet observability",
+        body: "Progressive delivery is only as good as your ability to see the canary going wrong. A 5% rollout is worthless if you can't compare the flagged cohort's error rate and latency against everyone else — so flag state has to flow into your telemetry as a dimension you can slice by. When the [observability](/insights/observability-for-saas) stack can answer 'are users with this flag on seeing more errors?' in one query, automated canary analysis becomes possible: the system watches the metrics and rolls back on its own. That's the mature end state — releases that ramp and revert themselves against SLOs, with humans only in the loop for the judgment calls.",
+      },
+      {
+        heading: "How Infiniti Tech Partners ships safely",
+        body: "We set teams up to deploy continuously and release deliberately: trunk-based workflows, a flag platform wired into CI/CD and your telemetry, canary and percentage-rollout patterns with real kill switches, and — critically — the cleanup discipline that stops flag debt from accumulating. The outcome is more frequent, lower-drama releases: changes that ramp to users gradually, prove themselves against your SLOs, and roll back in seconds instead of a panicked redeploy. If your deploys still feel like events you brace for, let's talk about decoupling them from releases.",
+      },
+    ],
+  },
+  {
+    slug: "mcp-agentic-integrations",
+    title: "Model Context Protocol: Building Agentic Integrations That Don't Break",
+    image: "/insights/mcp-agentic-integrations.svg",
+    description:
+      "What the Model Context Protocol (MCP) is, why it's becoming the USB-C of AI integrations, and how to build and secure MCP servers that connect your agents to real tools and data.",
+    author: "Infiniti Tech Partners",
+    publishedAt: "2026-07-08",
+    category: "AI",
+    readMinutes: 8,
+    keywords:
+      "Model Context Protocol, MCP, MCP server, AI agent integrations, agent tools, LLM tool use, agentic AI, AI integration standard, MCP security",
+    sections: [
+      {
+        body: "For two years, connecting an AI agent to your systems meant writing bespoke glue for every model and every tool: a custom function schema here, a hand-rolled adapter there, all of it rewritten when you switched providers. The Model Context Protocol (MCP) is the standard that ends that — an open protocol that defines how AI applications discover and call external tools, read resources, and pull in context, the same way regardless of which model is driving. The analogy people reach for is USB-C: instead of a different cable for every device, one standard interface. Build an MCP server for your database, your ticketing system, or your internal API once, and any MCP-aware agent can use it. That's the shift — from N×M custom integrations to a protocol both sides speak.",
+      },
+      {
+        heading: "What MCP actually is",
+        body: "MCP is a client–server protocol. The host is the AI application (a chat client, an IDE assistant, your own agent); it runs one or more MCP clients, each connected to an MCP server. A server exposes three kinds of capability: tools (functions the model can call — 'create_ticket', 'query_orders'), resources (data the model can read — files, records, documents), and prompts (reusable templates). The model, via the host, discovers what a server offers and calls it through a uniform interface. Crucially, MCP standardizes the plumbing, not the intelligence: it's how the agent reaches your systems, while the reasoning about when and why to call a tool still lives in the model and your [agent design](/insights/rag-vs-fine-tuning-vs-agents-2026). Get the protocol boundary right and you can swap models without rewriting a single integration.",
+      },
+      {
+        heading: "Why it matters now",
+        body: "The value compounds because it's an ecosystem play. Once your capabilities are exposed over MCP, they work with every client that speaks the protocol — today's assistants and tomorrow's — with no per-vendor rewrite. Internally, it turns integration into a library: each team ships an MCP server for its domain, and any agent across the company composes them. It also cleanly separates the two jobs that used to be tangled: the platform team owns the servers (safe, audited access to systems), and the product team owns the agent (the reasoning). That boundary is exactly what was missing in the messy early integrations we described in [lessons from shipping AI agents to production](/insights/ai-agents-in-production-lessons) — a stable contract between the model and the world it acts on.",
+      },
+      {
+        heading: "Designing a good MCP server",
+        body: [
+          "Model tools around intent, not your API surface. 'schedule_delivery' beats exposing twelve raw CRUD endpoints — the model reasons better about a few well-named, task-shaped tools than about a sprawling REST map.",
+          "Write descriptions for the model, not the developer. The tool's description and parameter docs are the model's only guide to when and how to call it; vague text produces wrong calls. Be explicit about what it does, what it returns, and when not to use it.",
+          "Return results the model can use. Structured, concise output beats dumping raw payloads that blow the context window. Summarize, paginate, and shape responses toward the decision the agent is making.",
+          "Make tools idempotent and safe to retry where you can. Agents retry; a 'create' that fires twice on a retry is a bug the model won't catch for you.",
+          "Fail loudly and usefully. An error message the model can read ('order not found: check the ID format') lets the agent self-correct; an opaque 500 just derails it.",
+        ],
+      },
+      {
+        heading: "Security is the whole game",
+        body: "An MCP server is a bridge between a non-deterministic model and your real systems — which makes it a security surface, not just an integration. Two threats dominate. First, over-broad access: a server that hands an agent god-mode credentials means any successful [prompt injection](/insights/securing-llm-applications-prompt-injection) inherits that power. Give each server least-privilege, scoped credentials, and put consequential, irreversible actions behind a human approval gate. Second, the confused-deputy problem: the agent acts with the server's authority, so authorization must be enforced at the server on every call — never assume the model will respect a 'don't touch other tenants' data' instruction in a prompt. Add an audit log of every tool invocation, validate all inputs as if they came from an attacker (because via indirect injection, they effectively can), and treat a third-party MCP server you didn't write with the same suspicion as any untrusted dependency.",
+      },
+      {
+        heading: "Where MCP fits — and where it doesn't",
+        body: "MCP is the right tool when an agent needs to take actions or reach live systems: query a database, file a ticket, call an internal service, read a document store. It is not a replacement for retrieval when your real need is grounding answers in a knowledge base — that's still a [RAG](/insights/private-ai-assistant-own-data) problem, and MCP might be how the agent reaches the retriever rather than the retrieval itself. And it doesn't make a weak agent smart: if the model can't reason about which tool to use, a cleaner protocol won't save it. Think of MCP as fixing the integration layer — the part that used to be N×M bespoke adapters — so your effort goes into the agent's judgment and your servers' safety, not plumbing.",
+      },
+      {
+        heading: "How Infiniti Tech Partners builds agentic systems",
+        body: "We build MCP servers that expose your systems to agents safely — intent-shaped tools, least-privilege scoped credentials, human-approval gates on the actions that matter, and full audit logging — so your AI features can actually do things without becoming a liability. And we design the agents on top of them, choosing where an autonomous loop earns its keep and where a tighter, more predictable pattern is the better call. If you're moving from AI that answers to AI that acts, that transition is where the real engineering is — let's talk.",
+      },
+    ],
+  },
+  {
+    slug: "incident-management-postmortems",
+    title: "Incident Management and Blameless Postmortems: Turning Outages Into Reliability",
+    image: "/insights/incident-management-postmortems.svg",
+    description:
+      "A practical incident management playbook for growth-stage SaaS: severity levels, the incident commander role, on-call that doesn't burn people out, and blameless postmortems that actually prevent repeats.",
+    author: "Infiniti Tech Partners",
+    publishedAt: "2026-07-09",
+    category: "Engineering",
+    readMinutes: 8,
+    keywords:
+      "incident management, blameless postmortem, incident commander, on-call, severity levels, SEV, MTTR, root cause analysis, SRE, incident response",
+    sections: [
+      {
+        body: "Every SaaS company has incidents. The ones that become reliable aren't the ones that avoid them — they're the ones that respond calmly and learn systematically. The difference is visible in the first ten minutes of an outage: an immature team has five engineers in a thread all guessing, no one sure who's in charge, the status page silent while customers tweet. A mature team has a declared incident, a named commander, a single channel, and a status update out before support gets the first ticket. That calm isn't temperament — it's process rehearsed until it's boring. Incident management is that process, and the postmortem that follows is where an outage stops being a loss and becomes the thing that prevents the next three.",
+      },
+      {
+        heading: "Severity levels: shared language under pressure",
+        body: "Before you can respond well, everyone needs to agree on how bad 'bad' is — because the response to a full outage and a cosmetic glitch should look nothing alike. Define three or four severity levels and socialize them until they're reflexive. Roughly: SEV1 is critical — the product is down or data is at risk, all hands, wake people up. SEV2 is major — significant degradation or a key feature broken for many users, urgent but not middle-of-the-night for everyone. SEV3 is minor — limited impact, a workaround exists, handle in business hours. The point of the scale isn't bureaucracy; it's that 'we have a SEV1' instantly tells everyone how to drop what they're doing, without a debate about whether this 'counts.' Tie your paging and your [RTO/RPO recovery targets](/insights/disaster-recovery-rto-rpo-saas) to these levels so the urgency and the commitments line up.",
+      },
+      {
+        heading: "Roles: someone is in charge",
+        body: [
+          "Incident Commander (IC): owns the response, not the fix. The IC coordinates, decides, delegates, and keeps the timeline — they are deliberately not heads-down debugging, because someone has to hold the whole picture. In a small incident the IC and the fixer can be one person; in a big one, never.",
+          "Communications lead: owns the status page and stakeholder updates so engineers can focus on resolution. Customers forgive downtime far more readily than silence.",
+          "Subject-matter experts: the engineers actually diagnosing and fixing, pulled in by the IC as the investigation points at their systems.",
+          "Scribe: keeps a running timeline of what was observed, tried, and changed — invaluable in the moment and essential for the postmortem later.",
+        ],
+      },
+      {
+        heading: "On-call without burning people out",
+        body: "You can't run incident response without someone reachable when it breaks at 3am — but on-call done carelessly is how you lose your best engineers. The humane version has a few non-negotiables. Compensate it, in pay or time off; unpaid, expected 24/7 availability is a resignation letter waiting to be written. Keep rotations small enough that the burden is shared but large enough that no one is on every other week. Only page for things a human must act on right now — every false alarm erodes trust in the pager, and 'alert fatigue' means the real one gets swiped away at 3am. That last point is where on-call meets [observability](/insights/observability-for-saas): well-tuned, symptom-based alerts tied to user impact are what make on-call sustainable, and noisy dashboards are what make it miserable. Give every on-call engineer a runbook and the authority to act, not just the pager.",
+      },
+      {
+        heading: "The blameless postmortem",
+        body: "After any significant incident, write it up — and write it blameless. The premise, borrowed from aviation and high-reliability engineering, is that people don't cause incidents out of carelessness; systems allow good engineers to make mistakes that reach production. So the question is never 'who broke it?' but 'what let this happen, and what would have caught it?' The moment a postmortem assigns blame, two things die: honesty (people stop volunteering what really happened) and learning (you fix a person instead of the system, and the next person hits the same trap). 'An engineer ran a bad migration' is blame and teaches nothing. 'A migration with no dry-run step and no guardrail could be applied directly to production' is a system flaw with three obvious fixes. Same event, completely different outcome — and it's the same instinct that keeps a [production-ready](/insights/what-production-ready-actually-means) system safe: assume the human will err and build the system so it survives.",
+      },
+      {
+        heading: "Action items or it didn't happen",
+        body: "A postmortem that ends in insights and no changes is theater — the same incident will recur, and now with the added damage of a team that's learned writing them is pointless. Every postmortem must produce concrete, owned, tracked action items: a specific fix, a named owner, a due date, and a place in the backlog that gets prioritized like real work. Distinguish the immediate remediation (stop the bleeding) from the systemic fixes (add the guardrail, the alert, the test, the automation that makes this class of failure impossible). Track completion — a stack of postmortems with unfinished action items is a reliability program on paper only. The measure of a good process isn't how many postmortems you write; it's how rarely the same failure comes back.",
+      },
+      {
+        heading: "Metrics that guide, not gamify",
+        body: "Track a few numbers to see whether you're improving: MTTR (mean time to recovery — how fast you restore service), MTTD (time to detect — often the biggest hidden lever, since you can't fix what you haven't noticed), incident frequency by severity, and how many postmortem action items actually get done. Watch them as trends, not targets to hit — the moment MTTR becomes a number people optimize, you get incidents quietly not-declared to keep the stats clean, which is worse than the original problem. The goal is honest signal about whether your reliability is trending the right way, informing where to invest: detection, response, or prevention.",
+      },
+      {
+        heading: "How Infiniti Tech Partners builds reliability",
+        body: "We stand up incident management that holds up under pressure: clear severity levels, a real incident-commander model, on-call rotations engineered to be sustainable rather than punishing, and a blameless postmortem practice that turns outages into a shrinking list of ways your system can fail. Paired with the observability to detect fast and the recovery targets to respond against, it's the difference between a team that fights the same fire monthly and one whose reliability compounds. If your incidents feel chaotic and oddly repetitive, that's a process gap we can close.",
+      },
+    ],
+  },
+  {
+    slug: "secrets-management-key-rotation",
+    title: "Secrets Management and Key Rotation: Stop Leaking Credentials",
+    image: "/insights/secrets-management-key-rotation.svg",
+    description:
+      "How to store, rotate, and control access to secrets in a SaaS environment — why credentials belong in a vault not a .env file, what real rotation looks like, and how to contain a leak.",
+    author: "Infiniti Tech Partners",
+    publishedAt: "2026-07-10",
+    category: "Security",
+    readMinutes: 8,
+    keywords:
+      "secrets management, key rotation, credential leak, secrets vault, HashiCorp Vault, AWS Secrets Manager, hardcoded secrets, dynamic secrets, least privilege, .env security",
+    sections: [
+      {
+        body: "The most common serious breach isn't an exotic exploit — it's a leaked credential. An API key committed to a repo, a database password in a Slack message, a long-lived cloud key on a laptop that got stolen. Secrets are the keys to your kingdom, and most growth-stage companies manage them far more casually than the damage warrants: a .env file passed around, credentials hardcoded 'temporarily,' keys that were issued at founding and never changed. Secrets management is the discipline of storing those credentials safely, controlling who and what can read them, rotating them regularly, and containing the blast radius when one leaks — because eventually one will. It's unglamorous, it's foundational, and it's the control auditors and attackers both go looking for first.",
+      },
+      {
+        heading: "Get secrets out of your code and config",
+        body: "The first rule is that secrets never live in your source code — not in the repo, not in a config file you commit, not hardcoded 'just for now.' Once a secret touches git history it's effectively public forever, because rewriting history rarely reaches every clone, fork, and backup; the only real fix is rotating the leaked credential. Environment variables were the traditional step up, and a .env file kept out of version control is better than a hardcoded key — but it's still a plaintext secret sitting on disk, readable by anything running as that user, with no audit trail and no rotation story. The modern answer is a dedicated secrets manager (HashiCorp Vault, AWS Secrets Manager, GCP Secret Manager, Azure Key Vault): secrets are stored encrypted, access is authenticated and logged, and applications fetch them at runtime instead of baking them in. This is table-stakes for [SOC 2](/insights/soc-2-in-90-days) and non-negotiable for anything touching [regulated data](/insights/hipaa-compliant-software-architecture).",
+      },
+      {
+        heading: "What a secrets manager buys you",
+        body: [
+          "Central, encrypted storage: one audited source of truth instead of secrets scattered across .env files, CI configs, and someone's password manager.",
+          "Access control and audit: fine-grained policies on who and what can read each secret, plus a log of every access — so you can answer 'who could read the prod database password?' and 'who did, and when?'",
+          "Rotation support: the machinery to change a secret and roll it out without a redeploy, ideally on a schedule.",
+          "Dynamic secrets: the strongest pattern — the vault generates short-lived, on-demand credentials (e.g. a database login valid for an hour) unique to each consumer, so there's no long-lived secret to steal and access self-expires.",
+          "Encryption as a service: keep the master keys in the vault or a dedicated KMS/HSM and let it do the crypto, so raw keys never sprawl across your services.",
+        ],
+      },
+      {
+        heading: "Rotation: because leaks are inevitable",
+        body: "Every secret should have a lifespan. A key that never changes is a key that, once leaked — via a breach, a departing employee, a compromised laptop — grants access indefinitely, and you may never know it happened. Rotation caps that exposure: rotate on a schedule (quarterly for long-lived credentials is a reasonable floor, more often for high-value ones) and immediately on any trigger — an employee with access leaves, a possible exposure, a vendor breach. The reason teams don't rotate is that it's painful when done by hand, which is exactly why it has to be automated: the secrets manager issues the new credential, updates the consumers, and retires the old one with a brief overlap so nothing breaks mid-swap. Dynamic secrets are rotation taken to its limit — credentials so short-lived that 'rotation' is just their normal expiry, and a leaked one is worthless within the hour.",
+      },
+      {
+        heading: "Least privilege and machine identity",
+        body: "A secret is only as safe as the scope of what it unlocks. Every credential should grant the minimum access its holder needs — a service that only reads from one table gets a credential that can only read that table, so a leak is a contained problem rather than a full compromise. This is the same least-privilege principle that limits the blast radius of a [prompt injection against an agent](/insights/securing-llm-applications-prompt-injection): assume the credential will eventually be exposed and design so that when it is, the damage is bounded. The harder half is machine identity — services, containers, and CI jobs need to authenticate to the vault without a bootstrap secret, which is its own chicken-and-egg. Modern platforms solve it with workload identity (cloud IAM roles, signed workload tokens) so a pod proves what it is to the vault and gets scoped, short-lived credentials, with no static key to leak in the first place.",
+      },
+      {
+        heading: "Containing a leak when it happens",
+        body: "Assume a secret will eventually leak and build so that it's survivable, not catastrophic. Scan for it: automated secret scanning on every commit and in CI catches the accidental key push before it merges — cheap insurance that stops the most common leak at the door. Detect misuse: alert on anomalous credential use, like a production key suddenly calling from an unfamiliar IP or region. And rehearse the response, because a leak is an incident: revoke and rotate the exposed secret immediately, review the audit log for what it accessed while exposed, and run the [blameless postmortem](/insights/incident-management-postmortems) to fix the system that allowed the leak — the developer who pasted a key into a ticket is a symptom; the absence of a vault and a scanner is the cause. Fast rotation is what turns a leaked credential from a breach into a footnote.",
+      },
+      {
+        heading: "How Infiniti Tech Partners secures credentials",
+        body: "We get secrets out of your code and config and into a managed vault with real access control, audit logging, and automated rotation — moving you toward short-lived, dynamically issued credentials and workload identity so there's less standing secret to steal. We wire in commit-time secret scanning, least-privilege scoping, and a tested revoke-and-rotate response so a leak is contained in minutes, not discovered in a breach report. It's foundational security that also clears a major line item for SOC 2, ISO 27001, and HIPAA. If your secrets still live in .env files and Slack history, this is the gap to close first.",
+      },
+    ],
+  },
+  {
+    slug: "finops-for-saas",
+    title: "FinOps for SaaS: Turning Cloud Spend Into Unit Economics",
+    image: "/insights/finops-for-saas.svg",
+    description:
+      "How FinOps gives growth-stage SaaS control of cloud spend — cost allocation and showback, cost per customer, gross-margin visibility, and making engineers cost-aware without slowing them down.",
+    author: "Infiniti Tech Partners",
+    publishedAt: "2026-07-13",
+    category: "Cloud",
+    readMinutes: 8,
+    keywords:
+      "FinOps, cloud cost management, unit economics, cost per customer, SaaS gross margin, cost allocation, showback, cloud spend, cost of goods sold, cloud efficiency",
+    sections: [
+      {
+        body: "Somewhere between $2M and $10M ARR, cloud spend stops being a rounding error and becomes one of your largest costs — and usually nobody owns it. Engineering treats it as the company's problem; finance sees one giant unexplained AWS invoice and can't tie it to anything. FinOps is the practice that closes that gap: not a cost-cutting crusade, but a discipline for bringing financial accountability to cloud spend so the people who create cost can see it and make informed trade-offs. The mindset shift is the whole thing — the cloud made infrastructure a variable, engineer-driven cost, which means cost decisions are now engineering decisions, and the goal isn't to spend less, it's to know what you're spending it on and whether it's worth it. Done right, FinOps turns an opaque bill into the unit economics your board actually asks about.",
+      },
+      {
+        heading: "FinOps is not just cost-cutting",
+        body: "The most common misunderstanding is that FinOps means slashing the bill. It doesn't — sometimes the right FinOps decision is to spend more, because the feature it enables or the engineering time it saves is worth far more than the infrastructure. The real aim is value: getting the most out of every dollar and making spend a deliberate choice rather than a surprise. That reframes tactical cost work like [AWS cost optimization](/insights/aws-cost-optimization-saas) as one input to a bigger picture — the levers (right-sizing, commitments, killing waste) matter, but FinOps is the operating model that decides which levers are worth pulling and keeps the savings from silently creeping back. Cut costs without the discipline and the bill re-inflates in two quarters; build the discipline and efficiency compounds.",
+      },
+      {
+        heading: "You can't manage what you can't allocate",
+        body: "The foundation of FinOps is visibility, and the foundation of visibility is allocation: being able to attribute cost to teams, products, features, environments, and — ideally — individual customers. In practice that means a disciplined tagging and account strategy so every resource is labeled with who owns it and what it's for. Without allocation you have one undifferentiated number nobody can act on; with it, you can answer the questions that actually drive decisions: which product line is dragging margin, whether prod or the forgotten staging cluster is the cost, which team's spend is climbing. The hard, unglamorous work is the tagging hygiene — untagged resources are unallocatable cost, and they pile up fast — but it's the prerequisite for everything else. Start here or the rest of FinOps has nothing to stand on.",
+      },
+      {
+        heading: "The metric that matters: cost per customer",
+        body: "The number that turns infrastructure spend into a business conversation is cost to serve — your cloud cost divided down to the unit that makes sense for your model, usually per customer or per tenant. It's what converts 'we spent $180K on AWS' into 'each enterprise customer costs us $340/month to serve, against $2,000 in revenue' — a gross-margin story your CFO and board immediately understand. It surfaces things aggregate spend hides: a handful of heavy users quietly destroying margin, a plan tier that's underwater, a feature whose infrastructure cost exceeds what anyone pays for it. This is where FinOps meets pricing and product — you can't set defensible prices or spot a margin-negative segment without knowing your cost to serve, and multi-tenant architectures need [deliberate design](/insights/multi-tenant-saas-architecture) to even make per-tenant cost measurable in the first place.",
+      },
+      {
+        heading: "Make engineers cost-aware, not cost-obsessed",
+        body: "Costs are created by engineering decisions — instance choices, data egress, how much you log, whether that job runs hourly or nightly — so cost awareness has to live with engineers, not just finance. The lightweight mechanism is showback: show each team its own spend and its trend, regularly and visibly, so cost becomes a normal input to technical decisions the way latency already is. (Chargeback — actually billing teams' budgets — is the heavier version; most companies get most of the benefit from showback alone.) The goal is a healthy equilibrium, not a fixation: engineers who'll pick the cheaper architecture when it's a wash and flag when a feature's cost looks off, without derailing every design review into a spreadsheet. Architectural choices like [serverless versus Kubernetes](/insights/kubernetes-vs-serverless-2026) have very different cost curves, and cost-aware engineers make those calls with the economics in view — which is the point.",
+      },
+      {
+        heading: "Where the money usually hides",
+        body: [
+          "Idle and forgotten resources: unattached storage volumes, old snapshots, dev environments running 24/7, over-provisioned instances sized for a peak that never comes. The single most common source of waste, and the easiest to reclaim.",
+          "Data transfer: egress and cross-AZ traffic are easy to ignore and add up fast — a chatty architecture can quietly spend more moving data than storing it.",
+          "Commitment gaps: paying full on-demand rates for steady-state workloads that should be on savings plans or reserved capacity — often a fast, low-risk double-digit-percent cut.",
+          "The AI line item: LLM and inference costs are the new fast-growing spend and deserve their own scrutiny — see [LLM cost control](/insights/llm-cost-control) for the model-specific levers.",
+          "Over-provisioned everything: the reflex to size for worst-case, everywhere, because nobody's watching the bill — right-sizing against real utilization is steady, recurring savings.",
+        ],
+      },
+      {
+        heading: "How Infiniti Tech Partners runs FinOps",
+        body: "We build the FinOps foundation growth-stage SaaS is usually missing: a tagging and allocation model that ties spend to teams, products, and customers; cost-to-serve and gross-margin visibility your board can read; and showback that makes engineers cost-aware without slowing them down. Then we work the levers — commitments, right-sizing, waste reclamation, architectural choices — with the discipline that stops the savings from eroding. The deliverable is control: a cloud bill you can explain, unit economics you can defend, and efficiency that compounds instead of creeping back. If your AWS invoice is big and nobody can quite say why, that's exactly where we start.",
+      },
+    ],
+  },
+  {
+    slug: "platform-engineering-idp",
+    title: "Platform Engineering: Building an Internal Developer Platform That Pays Off",
+    image: "/insights/platform-engineering-idp.svg",
+    description:
+      "What platform engineering and internal developer platforms actually solve for growth-stage SaaS — golden paths, self-service, and paved roads — and how to build one without creating a bottleneck team.",
+    author: "Infiniti Tech Partners",
+    publishedAt: "2026-07-14",
+    category: "Engineering",
+    readMinutes: 9,
+    keywords:
+      "platform engineering, internal developer platform, IDP, golden path, paved road, developer experience, self-service infrastructure, DevOps at scale, developer productivity, platform team",
+    sections: [
+      {
+        body: "There's a predictable moment in a growth-stage company's life when shipping starts to feel slower even though the team is bigger. Every squad reinvents its own CI pipeline, its own Terraform, its own way of wiring up secrets and dashboards. Onboarding a new service takes two weeks of copy-pasting from the last one. Nobody can say with confidence how many ways there are to deploy to production. Platform engineering is the discipline that fixes this — not by adding a gatekeeping ops team, but by building an internal product whose users are your own developers and whose job is to make the right way the easy way. Done well, it's the highest-leverage investment a scaling engineering org can make; done as a vanity project, it's a shelf of tools nobody uses.",
+      },
+      {
+        heading: "What an internal developer platform actually is",
+        body: "An internal developer platform (IDP) is the self-service layer that sits between your developers and the raw infrastructure underneath. Instead of a developer needing to understand Kubernetes manifests, IAM policies, networking, and your observability stack to ship a service, they interact with a curated interface — a CLI, a portal, a set of templates — that provisions all of it correctly by default. The platform encodes your organization's accumulated decisions about how things should be done, so an engineer gets a production-ready service with logging, metrics, secrets, CI/CD, and security baked in, without having to assemble it by hand each time. The point isn't to hide complexity for its own sake; it's to make the paved path so obviously faster that no one wants to wander off it.",
+      },
+      {
+        heading: "Golden paths, not golden cages",
+        body: "The central concept is the golden path (or paved road): a well-supported, opinionated way to build and run a service that covers the 80% case beautifully. A team that follows the golden path gets a new service in production in an afternoon, fully instrumented and compliant. The critical design rule is that the golden path must be optional, not mandatory. The moment your platform blocks a team that has a legitimate reason to do something differently, developers route around it and trust collapses. Good platforms win by being the easiest choice, not the only one — you offer such a good default that opting out feels like extra work, and you reserve mandatory guardrails only for the genuinely non-negotiable (how secrets are handled, how you deploy to prod). This is the same instinct behind [feature flags and progressive delivery](/insights/feature-flags-progressive-delivery): make the safe thing the path of least resistance.",
+      },
+      {
+        heading: "The capabilities a platform should own",
+        body: [
+          "Service scaffolding: one command to stand up a new service from a template, wired with CI/CD, health checks, and the org's conventions already in place.",
+          "Self-service infrastructure: databases, queues, and caches provisioned through a reviewed abstraction, not a ticket to the ops team and a three-day wait.",
+          "Paved-road CI/CD: a standard build-test-deploy pipeline teams inherit rather than rebuild, with progressive rollout and rollback built in.",
+          "Observability by default: every service ships with logs, metrics, traces, and dashboards from birth — see [observability for SaaS](/insights/observability-for-saas) for what 'from birth' should include.",
+          "Guardrails as code: security, cost, and compliance policies enforced automatically in the pipeline, so doing the right thing requires no willpower.",
+        ],
+      },
+      {
+        heading: "Treat the platform as a product, or don't build it",
+        body: "The single biggest failure mode is building a platform team that behaves like an internal bureaucracy — shipping tools no one asked for, measuring success by features delivered instead of developer time saved. A platform is a product, and its users are engineers who will vote with their feet. That means it needs a roadmap driven by real developer pain, documentation people can actually follow, a support channel, and adoption metrics that matter: how long to ship a new service, how much of the org is on the golden path, how much time teams get back. If adoption is voluntary and stays low, that's not a developer problem — it's product feedback that your platform isn't good enough yet. This is also why platform engineering complements, rather than replaces, the [Kubernetes-versus-serverless](/insights/kubernetes-vs-serverless-2026) decision: the platform makes whichever substrate you chose invisible and safe.",
+      },
+      {
+        heading: "When you're too small to need one",
+        body: "Platform engineering is not for everyone, and building an IDP before you need it is a classic way to burn a year. With one or two teams sharing a codebase, a good README, a shared CI template, and a couple of well-chosen tools do the job — the coordination cost the platform solves doesn't exist yet. The signal that it's time is organizational, not technical: multiple teams solving the same infrastructure problems in incompatible ways, onboarding a service becoming a project, and 'how do I deploy this' having more than one answer. That's usually somewhere north of four or five squads. Before then, invest in conventions and a clear definition of [what production-ready actually means](/insights/what-production-ready-actually-means); the platform is how you scale those conventions once repeating them by hand stops working.",
+      },
+      {
+        heading: "How Infiniti Tech Partners builds platforms",
+        body: "We build internal developer platforms as products, starting from where your developers actually lose time rather than from a tool we want to install. That usually means a golden-path service template, self-service infrastructure behind a reviewed abstraction, a paved-road pipeline with progressive delivery, and observability and guardrails that come for free — then we measure success in developer time returned and golden-path adoption, not features shipped. We also tell growth-stage teams when they're too early and a lighter set of conventions is the right call. If shipping has started to feel slower as your team has grown, that friction is exactly what a platform is meant to remove — and where we'd start.",
+      },
+    ],
+  },
+  {
+    slug: "llm-evaluation-testing",
+    title: "LLM Evaluation: How to Test AI Features Before They Ship",
+    image: "/insights/llm-evaluation-testing.svg",
+    description:
+      "How to build an evaluation harness for LLM features so you can ship AI with confidence — eval datasets, LLM-as-judge, regression gates in CI, and catching quality drift before your users do.",
+    author: "Infiniti Tech Partners",
+    publishedAt: "2026-07-15",
+    category: "AI",
+    readMinutes: 9,
+    keywords:
+      "LLM evaluation, AI testing, eval dataset, LLM as judge, prompt regression testing, AI quality, offline evals, online evals, model evaluation, evaluating AI features, LLM eval harness",
+    sections: [
+      {
+        body: "The hardest thing about shipping an AI feature isn't building the first version — a good prompt and a capable model get you a demo in an afternoon. The hard part is knowing whether it actually works, and knowing that it still works after you tweak the prompt, swap the model, or the provider silently updates it underneath you. Traditional software is deterministic: given the same input, you assert the same output, and a passing test means the behavior is locked. LLM features are probabilistic — the same input can produce different outputs, 'correct' is often a matter of degree, and a change that helps one case can quietly break ten others. Without evaluation, you're flying blind, and you'll find out about a regression when a customer does. An eval harness is what turns 'it seemed fine when I tried it' into a number you can defend.",
+      },
+      {
+        heading: "Why you can't test AI like normal software",
+        body: "A unit test asserts equality: `expect(f(x)).toBe(y)`. That model breaks the moment the output is a paragraph of natural language where a dozen phrasings are all correct and a subtle one is wrong. You can't assert exact string matches, and eyeballing a few outputs in a playground doesn't scale, isn't repeatable, and quietly tests whatever cases happen to be on your mind that day. Evaluation replaces vibes with a systematic, repeatable measurement of quality — a way to score outputs against a known set of inputs so that 'is this good?' becomes 'this scores 0.84 on our eval set, up from 0.81 last week.' Everything else in this piece is machinery for producing that number honestly.",
+      },
+      {
+        heading: "Start with an eval dataset",
+        body: "The foundation of evaluation is a dataset of representative inputs paired with a notion of what a good output looks like. You do not need thousands to start — 50 to 100 carefully chosen cases beat a giant noisy set. Curate them from real usage where possible: the queries users actually send, the tricky ones, the ones that have failed before, and deliberate edge cases (empty input, adversarial prompts, out-of-scope questions the feature should decline). Every time you find a bug in production, add it to the set as a regression case so it can never silently return. This is your ground truth, and its quality caps the quality of everything you conclude from it — a biased or too-easy dataset produces confident, wrong numbers.",
+      },
+      {
+        heading: "How to score outputs: the three methods",
+        body: [
+          "Code-based checks: for anything with a verifiable property — valid JSON, contains a required field, matches a regex, stays under a length, avoids a banned phrase — a plain assertion is fast, free, and deterministic. Use these wherever the requirement is structural.",
+          "Human review: still the gold standard for nuanced quality (tone, helpfulness, factual correctness), and irreplaceable for calibrating the other methods — but slow and expensive, so you reserve it for periodic deep checks and for grading a sample, not every run.",
+          "LLM-as-judge: use a strong model to grade outputs against a rubric ('Is this answer faithful to the provided context? Score 1-5 with a reason'). It scales like code and captures nuance like a human — but the judge is itself fallible, so you validate that its scores agree with human judgment before you trust it, and you keep its rubric specific.",
+        ],
+      },
+      {
+        heading: "Offline evals gate releases; online evals catch drift",
+        body: "There are two moments you measure. Offline evaluation runs your eval set against a candidate change before it ships — a new prompt, a new model, a retrieval tweak — and it belongs in CI: wire it so a pull request that drops the score below a threshold fails the build, exactly like a failing test. That single gate is what lets a team iterate on prompts without fear, because a regression is caught by the pipeline, not by a user. Online evaluation measures the live system on real traffic — sampling production outputs, tracking LLM-as-judge scores and user signals (thumbs, corrections, escalations) over time — because the real world always contains inputs your eval set didn't, and model providers can shift behavior under you without warning. Offline gives you confidence to ship; online tells you the truth once you have. Both feed the same loop: production failures become tomorrow's eval cases.",
+      },
+      {
+        heading: "Evals are the difference between a demo and a product",
+        body: "This discipline is what separates teams that ship AI features confidently from teams that are afraid to touch a prompt that's working. It's the same lesson we drew in [lessons from shipping AI agents to production](/insights/ai-agents-in-production-lessons): the demo is easy and the reliability is the entire job. Evaluation also underpins every serious version of the choices around it — you can't responsibly compare [RAG versus fine-tuning versus agents](/insights/rag-vs-fine-tuning-vs-agents-2026) without an eval set to measure them against, you can't tune for [LLM cost control](/insights/llm-cost-control) without proving quality held as you moved to a cheaper model, and you can't claim your defenses against [prompt injection](/insights/securing-llm-applications-prompt-injection) hold without adversarial cases in the harness. Evals are the measurement layer the rest of your AI stack stands on.",
+      },
+      {
+        heading: "How Infiniti Tech Partners does AI evaluation",
+        body: "We build evaluation harnesses as a first-class part of any AI feature we ship — a curated eval dataset seeded from your real usage, code-based and LLM-as-judge scoring validated against human review, an offline gate wired into CI so regressions fail the build, and online monitoring that catches drift on live traffic. The deliverable is the ability to change a prompt, swap a model, or ship a new AI feature and know, with a number, whether quality went up or down. If you have an AI feature in production and no systematic way to tell whether it still works, that gap is usually the first thing we close.",
+      },
+    ],
+  },
+  {
+    slug: "software-supply-chain-security",
+    title: "Software Supply Chain Security: SBOMs, Signing, and Locking Down Your Pipeline",
+    image: "/insights/software-supply-chain-security.svg",
+    description:
+      "How growth-stage SaaS can secure the software supply chain — dependency risk, SBOMs, artifact signing, SLSA provenance, and hardening CI/CD against the attacks that hit your build, not your app.",
+    author: "Infiniti Tech Partners",
+    publishedAt: "2026-07-16",
+    category: "Security",
+    readMinutes: 9,
+    keywords:
+      "software supply chain security, SBOM, SLSA, artifact signing, sigstore, dependency security, CI/CD security, provenance, build pipeline security, npm supply chain attack, dependency confusion",
+    sections: [
+      {
+        body: "Most security programs are built to defend the application — the code you wrote, the endpoints you expose, the data you store. But some of the most damaging breaches of the last few years didn't touch the application at all. They came in through the software supply chain: a compromised dependency, a poisoned build step, a leaked CI token that let an attacker ship malicious code with your own signature on it. SolarWinds, the wave of malicious npm and PyPI packages, dependency-confusion attacks — the common thread is that the attacker compromised the way software is built and delivered, not the software itself. For a growth-stage SaaS company, this is uncomfortable because your build pipeline is often the least-defended, most-privileged system you own. Supply chain security is the practice of trusting not just your code, but everything that goes into and around it.",
+      },
+      {
+        heading: "Your dependencies are your biggest attack surface",
+        body: "A modern application is mostly other people's code. A typical service pulls in hundreds to thousands of transitive dependencies, and each one is code you run with your privileges but didn't write and rarely read. That's leverage for you and for an attacker: compromise one popular package and you compromise everyone who depends on it. The defenses are unglamorous and effective — automated dependency scanning to flag known vulnerabilities, keeping dependencies current so you're not exposed to already-patched flaws, and pinning versions with a lockfile so a build can't silently pull a different (possibly malicious) release than the one you reviewed. Be deliberate about what you add, too: every dependency is a trust decision, and 'it saved me twenty lines' is a poor reason to grant a stranger's code the run of your process.",
+      },
+      {
+        heading: "Know what's in your software: the SBOM",
+        body: "You cannot secure what you cannot see, and most teams genuinely don't know everything that ships in their product. A Software Bill of Materials (SBOM) is the fix: a complete, machine-readable inventory of every component and version in a build, generated automatically as part of your pipeline. Its value shows up on the day a critical vulnerability drops in some widely-used library — the question 'are we affected, and where?' becomes a query against your SBOMs instead of a frantic, days-long manual audit across every service. That speed is the difference between patching before exploitation and finding out from an incident. SBOMs are also increasingly a procurement and compliance expectation, so generating them is fast becoming table stakes rather than a nice-to-have.",
+      },
+      {
+        heading: "Prove your artifacts are yours: signing and provenance",
+        body: "If an attacker can slip a modified build artifact into your registry or swap what gets deployed, all your source-code security is moot. Two practices close that gap. Artifact signing cryptographically signs your build outputs — container images, packages — so that at deploy time you can verify a thing was built by your pipeline and hasn't been tampered with; tooling like Sigstore has made this dramatically easier than it used to be. Provenance goes further: a signed, verifiable record of how an artifact was built — which source commit, which pipeline, which steps — so you can trust its entire origin story. The SLSA framework gives you a graded ladder for this, letting you start with basic protections and ratchet toward tamper-proof, fully-provenanced builds as you mature. Together they answer the question 'is what we're about to run actually what we think it is?'",
+      },
+      {
+        heading: "Harden the pipeline itself",
+        body: [
+          "Least-privilege CI: build jobs run with scoped, short-lived credentials, never a long-lived god-mode token — the same discipline as [secrets management and key rotation](/insights/secrets-management-key-rotation), applied to your most privileged system.",
+          "Protect the CI configuration: pipeline definitions are code that runs with production access, so they need review, branch protection, and change control as strict as anything they deploy.",
+          "Pin and verify actions: third-party build steps and CI actions are dependencies too — pin them to a hash, not a floating tag that can be repointed at malicious code overnight.",
+          "Guard against dependency confusion: explicitly scope internal package names and registries so an attacker can't publish a public package with your internal name and have your build grab it.",
+          "Secret scanning on every commit: stop a leaked CI or cloud credential before it merges, because in the supply chain a leaked build token is a skeleton key.",
+        ],
+      },
+      {
+        heading: "Where this fits in your security program",
+        body: "Supply chain security isn't a separate initiative bolted on beside your other controls — it's the part of your program that defends the build and delivery path the rest of your controls assume is trustworthy. It slots naturally into a [SOC 2 program](/insights/soc-2-in-90-days) as change-management and integrity controls, and it complements application-layer work like defending against [prompt injection in LLM apps](/insights/securing-llm-applications-prompt-injection): one secures what your code does, the other secures what your code is made of and how it's shipped. The mindset shift is to extend 'zero trust' past your network to your software itself — verify your dependencies, verify your build, verify your artifacts, and stop assuming that because you wrote the app, everything around it is safe.",
+      },
+      {
+        heading: "How Infiniti Tech Partners secures the supply chain",
+        body: "We harden the build and delivery path most growth-stage teams have left wide open: dependency scanning and lockfile discipline, automated SBOM generation wired into the pipeline, artifact signing and SLSA-aligned provenance so you can prove what you deploy is what you built, and a CI/CD system locked down to least-privilege, reviewed configuration, and pinned build steps. The result is a pipeline you can trust as much as your code — and fast answers on the day the next critical dependency vulnerability lands. If your application is well-defended but nobody has looked hard at how it's built and shipped, that's the gap we close.",
+      },
+    ],
+  },
+  {
+    slug: "caching-strategies-saas",
+    title: "Caching Strategies for SaaS: Speed Without the Stale Data",
+    image: "/insights/caching-strategies-saas.svg",
+    description:
+      "A practical guide to caching for growth-stage SaaS — where to cache, cache-aside vs write-through, TTLs and invalidation, the thundering herd, and how to add caching without serving wrong data.",
+    author: "Infiniti Tech Partners",
+    publishedAt: "2026-07-17",
+    category: "Cloud",
+    readMinutes: 8,
+    keywords:
+      "caching strategies, Redis cache, cache invalidation, cache-aside, write-through cache, CDN caching, TTL, thundering herd, SaaS performance, database load, application caching",
+    sections: [
+      {
+        body: "Caching is the highest-leverage performance tool most teams have, and the one they most often reach for too late or wire up wrong. The premise is simple: keep a copy of expensive-to-produce data somewhere fast and close, so you don't recompute or re-fetch it every time. Do it well and you cut database load dramatically, drop response times from hundreds of milliseconds to single digits, and absorb traffic spikes that would otherwise take you down. Do it carelessly and you get the failure mode that ruined someone's afternoon: users seeing stale data, a customer looking at another tenant's cached response, or a cache stampede that hammers your database at exactly the wrong moment. The famous quip that the two hard problems in computer science are naming things and cache invalidation exists for a reason. This is a guide to getting the benefit without the pain.",
+      },
+      {
+        heading: "Cache at the layer that matches the problem",
+        body: "Caching isn't one thing — it's a series of layers, and the right one depends on what's slow. A CDN caches static assets and increasingly whole API responses at the edge, close to users, and is the cheapest big win for anything that doesn't change per-user; it pairs naturally with [edge computing](/insights/edge-computing-for-saas). An application-level cache — typically Redis or Memcached — holds computed results, session data, and hot database rows in memory, and is where most SaaS caching lives. Below that, the database itself caches query plans and pages, and your ORM may cache within a request. The discipline is to cache as close to the consumer as the data's freshness requirements allow: the closer to the user you can safely cache, the more work you skip — but the harder it is to invalidate. Match the layer to the data.",
+      },
+      {
+        heading: "The patterns: cache-aside vs write-through",
+        body: [
+          "Cache-aside (lazy loading): the application checks the cache first; on a miss it reads the database, populates the cache, and returns. Simple, robust, and the sensible default — the cache only ever holds data that's actually been requested. The tradeoff is a slower first request per key and a window where the cache can be stale after a write.",
+          "Write-through: writes go to the cache and the database together, so the cache is always current. Reads are always fast and fresh, at the cost of slower writes and cache churn for data that may never be read.",
+          "Write-behind and refresh-ahead are further up the curve — writing to cache first and flushing to the database asynchronously, or proactively refreshing hot keys before they expire — powerful but with real complexity and failure modes. Start with cache-aside; reach for the others only when a specific access pattern demands it.",
+        ],
+      },
+      {
+        heading: "Invalidation: the actual hard part",
+        body: "Adding a cache is easy; keeping it correct is the whole job. There are two ways to keep cached data from going stale, and you'll use both. Time-based expiry (TTL) is the workhorse — every entry expires after a set interval, so staleness is bounded and self-healing; the art is choosing a TTL that matches how fresh the data must be, seconds for a volatile counter, hours for a rarely-changing config. Explicit invalidation actively evicts or updates an entry the moment the underlying data changes — necessary when even brief staleness is unacceptable, and the source of most caching bugs because you have to remember every place a given piece of data can change. A pragmatic rule: lean on TTLs for the common case and reserve explicit invalidation for the data where being wrong for thirty seconds actually matters. And in multi-tenant systems, make tenant identity part of every cache key — a cache that serves one tenant's data to another isn't a performance bug, it's a [multi-tenant isolation](/insights/multi-tenant-saas-architecture) breach.",
+      },
+      {
+        heading: "The traps that bite in production",
+        body: [
+          "Thundering herd (cache stampede): a popular key expires and a thousand concurrent requests all miss and slam the database at once. Mitigate with locking so one request repopulates while others wait, staggered/jittered TTLs, or refreshing hot keys before they expire.",
+          "Caching errors and empties: cache a failed lookup or an error response and you'll happily serve it for the whole TTL. Decide deliberately whether and how briefly to cache negatives.",
+          "Unbounded growth: a cache without an eviction policy becomes a memory leak. Configure eviction (LRU is a sane default) and size it on purpose.",
+          "Stale-after-deploy: cached data whose shape changed with a new release. Version your cache keys so a deploy doesn't read yesterday's structure.",
+          "Caching the un-cacheable: per-user, always-changing, or security-sensitive data often shouldn't be cached at all. Caching isn't free correctness — some data has to be computed fresh.",
+        ],
+      },
+      {
+        heading: "Add caching for the right reason",
+        body: "The mistake that undoes all of this is caching by reflex instead of by evidence. Caching adds a source of truth you now have to keep consistent, and that complexity is only worth it against a measured problem — a slow endpoint, a hot query, a database near its ceiling. So measure first: [observability](/insights/observability-for-saas) tells you which queries and endpoints actually hurt, and caching those is a scalpel, not a shotgun. Frequently, the right move isn't a cache at all but fixing the underlying query or index — see [scaling PostgreSQL](/insights/scaling-postgresql-saas) — and a cache bolted over a pathological query just hides the problem until traffic doubles. Cache deliberately, cache what's measurably hot, and remember that every cache is a small consistency liability you're taking on in exchange for speed.",
+      },
+      {
+        heading: "How Infiniti Tech Partners approaches caching",
+        body: "We treat caching as a targeted intervention, not a default: we measure first to find the endpoints and queries that actually hurt, then apply the right layer — CDN, application cache, or a query fix — with an invalidation strategy chosen for how fresh the data has to be. We build in the guardrails that keep it correct at scale: tenant-scoped keys, bounded eviction, stampede protection, and versioned keys that survive deploys. The result is the speed and database headroom caching promises, without the stale-data and cross-tenant incidents that careless caching causes. If your app is slowing down under load and you're wondering where a cache should go, that's exactly the question we help answer.",
+      },
+    ],
+  },
+  {
+    slug: "passwordless-auth-passkeys",
+    title: "Passwordless Authentication and Passkeys: A SaaS Migration Guide",
+    image: "/insights/passwordless-auth-passkeys.svg",
+    description:
+      "Why growth-stage SaaS is moving to passkeys and passwordless auth — how WebAuthn works, what it kills (phishing, credential stuffing, password resets), and how to migrate without locking users out.",
+    author: "Infiniti Tech Partners",
+    publishedAt: "2026-07-18",
+    category: "Security",
+    readMinutes: 8,
+    keywords:
+      "passwordless authentication, passkeys, WebAuthn, FIDO2, phishing-resistant MFA, credential stuffing, passkey migration, SaaS authentication, account security, passwordless login",
+    sections: [
+      {
+        body: "The password has been the weakest link in application security for as long as applications have had users, and the industry has finally committed to replacing it. Passwords get phished, reused across sites, stuffed from breach dumps, and guessed; every mitigation we've bolted on — complexity rules, forced rotation, SMS codes — has added friction without fixing the root problem, which is that a password is a shared secret a human has to remember and can be tricked into giving away. Passkeys change the model entirely. Built on the WebAuthn and FIDO2 standards and now supported across every major browser and platform, they replace the shared secret with public-key cryptography, and in doing so eliminate whole categories of attack rather than making them marginally harder. For a growth-stage SaaS company, moving to passwordless is both a real security upgrade and, increasingly, a competitive and enterprise-sales expectation.",
+      },
+      {
+        heading: "How passkeys actually work",
+        body: "A passkey is a cryptographic key pair. When a user registers, their device generates a private key that never leaves the device (protected by the device's secure hardware) and hands your server the matching public key. To log in, your server sends a challenge; the device signs it with the private key, gated behind a local biometric or PIN, and your server verifies the signature with the public key it stored. The consequences fall out of the math. There is no shared secret to steal — your database holds only public keys, which are useless to an attacker. There is nothing for the user to type, so there is nothing to phish. And crucially, a passkey is cryptographically bound to your domain, so a user cannot be tricked into using it on a look-alike phishing site — the browser simply won't offer it. This is why passkeys are described as phishing-resistant, a property no password-plus-code scheme can claim.",
+      },
+      {
+        heading: "What passwordless kills",
+        body: [
+          "Phishing: the single biggest one. A domain-bound passkey can't be replayed on an attacker's site, which neuters the credential-harvesting playbook that drives most breaches.",
+          "Credential stuffing and reuse: there's no reusable secret to spray from a breach dump, so the attacks that turn one company's leak into everyone's problem simply don't apply.",
+          "Password database risk: you're no longer storing password hashes that become a liability the moment they leak. Public keys are safe to store in the clear.",
+          "Password-reset overhead: no passwords means no 'forgot password' flow, which is both a support-cost sink and, via account-recovery, one of the most attacked paths in any app.",
+          "MFA-fatigue and SMS interception: passkeys fold strong second-factor assurance into a single gesture, retiring the push-spam and SIM-swap weaknesses of SMS and push MFA.",
+        ],
+      },
+      {
+        heading: "Migrate gradually, not overnight",
+        body: "You do not flip a switch and delete passwords on Monday — a forced cutover locks out anyone whose device or habits aren't ready and generates a support fire. The proven path is incremental. First, add passkeys as an option alongside existing login, and let security-conscious and mobile users adopt them voluntarily. Then actively encourage enrollment — prompt users to add a passkey after a successful password login, framing it as faster and safer, which it genuinely is. Over time, make passwordless the default for new accounts, so the password path withers rather than being ripped out. Only once adoption is high do you consider retiring passwords for a given cohort. Throughout, meet users where their devices are: passkeys sync across a user's ecosystem (Apple, Google, Microsoft, and password managers all support this now), which resolved the old objection that losing a device meant losing access.",
+      },
+      {
+        heading: "The parts teams underestimate",
+        body: "Two areas deserve more design attention than they usually get. The first is account recovery, which quietly becomes your new security frontier: once passkeys are strong, attackers pivot to the recovery flow, so a weak 'email me a reset link' backdoor undermines the whole scheme — recovery needs to be as thoughtfully secured as login itself, often with a second registered passkey or a hardware key as backup. The second is cross-device and enterprise reality: users have multiple devices, shared and managed devices exist, and enterprise buyers will expect passkeys to slot into their SSO and identity provider — so passwordless is not a bolt-on but a design consideration that touches your whole [multi-tenant](/insights/multi-tenant-saas-architecture) auth model. Getting these right is also what makes passwordless credible in a compliance context: phishing-resistant authentication is exactly the kind of control that strengthens a [SOC 2](/insights/soc-2-in-90-days) or [HIPAA](/insights/hipaa-compliant-software-architecture) posture rather than just improving UX.",
+      },
+      {
+        heading: "How Infiniti Tech Partners handles passwordless",
+        body: "We implement passkeys and WebAuthn as a phased migration, not a risky big-bang cutover: passkeys added alongside your existing login, enrollment prompts that drive real adoption, passwordless as the default for new accounts, and passwords retired only once a cohort is ready. We give the same care to the parts teams skip — hardened account recovery, cross-device sync, and clean integration with enterprise SSO and your multi-tenant model. The outcome is authentication that eliminates phishing and credential-stuffing instead of just slowing them down, with a login experience users actually prefer. If password resets and account-takeover risk have become a tax you're tired of paying, passwordless is how you stop paying it.",
+      },
+    ],
+  },
 ];
 
 export const getInsight = (slug: string): Insight | undefined =>

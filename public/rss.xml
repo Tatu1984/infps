@@ -6,7 +6,87 @@
     <description>Engineering, cloud, security and AI insights for growth-stage CTOs in the US and UK.</description>
     <language>en-us</language>
     <atom:link href="https://www.infinititechpartners.com/rss.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Mon, 06 Jul 2026 09:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 18 Jul 2026 09:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Passwordless Authentication and Passkeys: A SaaS Migration Guide</title>
+      <link>https://www.infinititechpartners.com/insights/passwordless-auth-passkeys</link>
+      <guid isPermaLink="true">https://www.infinititechpartners.com/insights/passwordless-auth-passkeys</guid>
+      <pubDate>Sat, 18 Jul 2026 09:00:00 GMT</pubDate>
+      <category>Security</category>
+      <description>Why growth-stage SaaS is moving to passkeys and passwordless auth — how WebAuthn works, what it kills (phishing, credential stuffing, password resets), and how to migrate without locking users out.</description>
+    </item>
+    <item>
+      <title>Caching Strategies for SaaS: Speed Without the Stale Data</title>
+      <link>https://www.infinititechpartners.com/insights/caching-strategies-saas</link>
+      <guid isPermaLink="true">https://www.infinititechpartners.com/insights/caching-strategies-saas</guid>
+      <pubDate>Fri, 17 Jul 2026 09:00:00 GMT</pubDate>
+      <category>Cloud</category>
+      <description>A practical guide to caching for growth-stage SaaS — where to cache, cache-aside vs write-through, TTLs and invalidation, the thundering herd, and how to add caching without serving wrong data.</description>
+    </item>
+    <item>
+      <title>Software Supply Chain Security: SBOMs, Signing, and Locking Down Your Pipeline</title>
+      <link>https://www.infinititechpartners.com/insights/software-supply-chain-security</link>
+      <guid isPermaLink="true">https://www.infinititechpartners.com/insights/software-supply-chain-security</guid>
+      <pubDate>Thu, 16 Jul 2026 09:00:00 GMT</pubDate>
+      <category>Security</category>
+      <description>How growth-stage SaaS can secure the software supply chain — dependency risk, SBOMs, artifact signing, SLSA provenance, and hardening CI/CD against the attacks that hit your build, not your app.</description>
+    </item>
+    <item>
+      <title>LLM Evaluation: How to Test AI Features Before They Ship</title>
+      <link>https://www.infinititechpartners.com/insights/llm-evaluation-testing</link>
+      <guid isPermaLink="true">https://www.infinititechpartners.com/insights/llm-evaluation-testing</guid>
+      <pubDate>Wed, 15 Jul 2026 09:00:00 GMT</pubDate>
+      <category>AI</category>
+      <description>How to build an evaluation harness for LLM features so you can ship AI with confidence — eval datasets, LLM-as-judge, regression gates in CI, and catching quality drift before your users do.</description>
+    </item>
+    <item>
+      <title>Platform Engineering: Building an Internal Developer Platform That Pays Off</title>
+      <link>https://www.infinititechpartners.com/insights/platform-engineering-idp</link>
+      <guid isPermaLink="true">https://www.infinititechpartners.com/insights/platform-engineering-idp</guid>
+      <pubDate>Tue, 14 Jul 2026 09:00:00 GMT</pubDate>
+      <category>Engineering</category>
+      <description>What platform engineering and internal developer platforms actually solve for growth-stage SaaS — golden paths, self-service, and paved roads — and how to build one without creating a bottleneck team.</description>
+    </item>
+    <item>
+      <title>FinOps for SaaS: Turning Cloud Spend Into Unit Economics</title>
+      <link>https://www.infinititechpartners.com/insights/finops-for-saas</link>
+      <guid isPermaLink="true">https://www.infinititechpartners.com/insights/finops-for-saas</guid>
+      <pubDate>Mon, 13 Jul 2026 09:00:00 GMT</pubDate>
+      <category>Cloud</category>
+      <description>How FinOps gives growth-stage SaaS control of cloud spend — cost allocation and showback, cost per customer, gross-margin visibility, and making engineers cost-aware without slowing them down.</description>
+    </item>
+    <item>
+      <title>Secrets Management and Key Rotation: Stop Leaking Credentials</title>
+      <link>https://www.infinititechpartners.com/insights/secrets-management-key-rotation</link>
+      <guid isPermaLink="true">https://www.infinititechpartners.com/insights/secrets-management-key-rotation</guid>
+      <pubDate>Fri, 10 Jul 2026 09:00:00 GMT</pubDate>
+      <category>Security</category>
+      <description>How to store, rotate, and control access to secrets in a SaaS environment — why credentials belong in a vault not a .env file, what real rotation looks like, and how to contain a leak.</description>
+    </item>
+    <item>
+      <title>Incident Management and Blameless Postmortems: Turning Outages Into Reliability</title>
+      <link>https://www.infinititechpartners.com/insights/incident-management-postmortems</link>
+      <guid isPermaLink="true">https://www.infinititechpartners.com/insights/incident-management-postmortems</guid>
+      <pubDate>Thu, 09 Jul 2026 09:00:00 GMT</pubDate>
+      <category>Engineering</category>
+      <description>A practical incident management playbook for growth-stage SaaS: severity levels, the incident commander role, on-call that doesn&apos;t burn people out, and blameless postmortems that actually prevent repeats.</description>
+    </item>
+    <item>
+      <title>Model Context Protocol: Building Agentic Integrations That Don&apos;t Break</title>
+      <link>https://www.infinititechpartners.com/insights/mcp-agentic-integrations</link>
+      <guid isPermaLink="true">https://www.infinititechpartners.com/insights/mcp-agentic-integrations</guid>
+      <pubDate>Wed, 08 Jul 2026 09:00:00 GMT</pubDate>
+      <category>AI</category>
+      <description>What the Model Context Protocol (MCP) is, why it&apos;s becoming the USB-C of AI integrations, and how to build and secure MCP servers that connect your agents to real tools and data.</description>
+    </item>
+    <item>
+      <title>Feature Flags and Progressive Delivery: Ship Faster Without the Blast Radius</title>
+      <link>https://www.infinititechpartners.com/insights/feature-flags-progressive-delivery</link>
+      <guid isPermaLink="true">https://www.infinititechpartners.com/insights/feature-flags-progressive-delivery</guid>
+      <pubDate>Tue, 07 Jul 2026 09:00:00 GMT</pubDate>
+      <category>Engineering</category>
+      <description>How feature flags and progressive delivery let you deploy continuously and release safely — canaries, percentage rollouts, kill switches, and the flag debt that quietly rots a codebase.</description>
+    </item>
     <item>
       <title>PCI DSS for SaaS: What You Actually Need to Handle Card Payments</title>
       <link>https://www.infinititechpartners.com/insights/pci-dss-for-saas</link>
