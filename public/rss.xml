@@ -6,7 +6,87 @@
     <description>Engineering, cloud, security and AI insights for growth-stage CTOs in the US and UK.</description>
     <language>en-us</language>
     <atom:link href="https://www.infinititechpartners.com/rss.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Sat, 18 Jul 2026 09:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 31 Aug 2026 09:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Container and Kubernetes Security: Hardening Your Workloads</title>
+      <link>https://www.infinititechpartners.com/insights/container-kubernetes-security</link>
+      <guid isPermaLink="true">https://www.infinititechpartners.com/insights/container-kubernetes-security</guid>
+      <pubDate>Mon, 31 Aug 2026 09:00:00 GMT</pubDate>
+      <category>Security</category>
+      <description>The container and Kubernetes security work that actually reduces risk — minimal hardened images, dropping root and capabilities, RBAC and network policy, secrets done right, and catching misconfigurations before they ship.</description>
+    </item>
+    <item>
+      <title>Guardrails for LLM Agents in Production: Shipping AI That Can Act</title>
+      <link>https://www.infinititechpartners.com/insights/llm-agent-guardrails</link>
+      <guid isPermaLink="true">https://www.infinititechpartners.com/insights/llm-agent-guardrails</guid>
+      <pubDate>Sun, 30 Aug 2026 09:00:00 GMT</pubDate>
+      <category>AI</category>
+      <description>How to safely ship LLM agents that take real actions — scoping tools and permissions, validating inputs and outputs, bounding loops and cost, keeping humans in the loop for high-stakes steps, and the observability agents demand.</description>
+    </item>
+    <item>
+      <title>Autoscaling That Actually Works: Right-Sizing for Spiky Traffic</title>
+      <link>https://www.infinititechpartners.com/insights/autoscaling-for-saas</link>
+      <guid isPermaLink="true">https://www.infinititechpartners.com/insights/autoscaling-for-saas</guid>
+      <pubDate>Sat, 29 Aug 2026 09:00:00 GMT</pubDate>
+      <category>Cloud</category>
+      <description>Why autoscaling so often fails to save money or hold up under load — picking the right scaling signal, handling cold starts and slow scale-up, scaling stateful dependencies, and testing that it works before the spike does.</description>
+    </item>
+    <item>
+      <title>GraphQL vs REST: Choosing the Right API Paradigm</title>
+      <link>https://www.infinititechpartners.com/insights/graphql-vs-rest-api</link>
+      <guid isPermaLink="true">https://www.infinititechpartners.com/insights/graphql-vs-rest-api</guid>
+      <pubDate>Fri, 28 Aug 2026 09:00:00 GMT</pubDate>
+      <category>Engineering</category>
+      <description>A practitioner&apos;s comparison of GraphQL and REST for growth-stage SaaS — where each genuinely wins, the hidden costs of GraphQL (caching, N+1, query complexity, auth), and how to decide without cargo-culting.</description>
+    </item>
+    <item>
+      <title>Zero Trust Architecture for SaaS: Beyond the Network Perimeter</title>
+      <link>https://www.infinititechpartners.com/insights/zero-trust-architecture-saas</link>
+      <guid isPermaLink="true">https://www.infinititechpartners.com/insights/zero-trust-architecture-saas</guid>
+      <pubDate>Thu, 27 Aug 2026 09:00:00 GMT</pubDate>
+      <category>Security</category>
+      <description>What zero trust actually means for a growth-stage SaaS — identity as the perimeter, per-request authorization, short-lived credentials, and service-to-service auth — and a pragmatic path to adopt it without a rip-and-replace.</description>
+    </item>
+    <item>
+      <title>Infrastructure as Code That Scales: Terraform Beyond the Tutorial</title>
+      <link>https://www.infinititechpartners.com/insights/infrastructure-as-code-at-scale</link>
+      <guid isPermaLink="true">https://www.infinititechpartners.com/insights/infrastructure-as-code-at-scale</guid>
+      <pubDate>Fri, 24 Jul 2026 09:00:00 GMT</pubDate>
+      <category>Cloud</category>
+      <description>Why Terraform that worked for one environment falls apart across teams and accounts — managing state safely, structuring modules and environments, controlling drift, and adding policy and CI/CD so infrastructure changes are reviewed like code.</description>
+    </item>
+    <item>
+      <title>API Security: Defending Against the OWASP API Top 10</title>
+      <link>https://www.infinititechpartners.com/insights/api-security-owasp</link>
+      <guid isPermaLink="true">https://www.infinititechpartners.com/insights/api-security-owasp</guid>
+      <pubDate>Thu, 23 Jul 2026 09:00:00 GMT</pubDate>
+      <category>Security</category>
+      <description>The real-world API attacks that breach growth-stage SaaS — broken object-level authorization, broken authentication, excessive data exposure, and unrestricted resource consumption — and the concrete defenses for each.</description>
+    </item>
+    <item>
+      <title>Event-Driven Architecture: Queues, Streams, and When Async Actually Helps</title>
+      <link>https://www.infinititechpartners.com/insights/event-driven-architecture</link>
+      <guid isPermaLink="true">https://www.infinititechpartners.com/insights/event-driven-architecture</guid>
+      <pubDate>Wed, 22 Jul 2026 09:00:00 GMT</pubDate>
+      <category>Engineering</category>
+      <description>When to reach for queues and event streams instead of synchronous calls — the difference between a queue and a log, the patterns that make async reliable (outbox, idempotency, dead-letter queues), and the failure modes teams underestimate.</description>
+    </item>
+    <item>
+      <title>Vector Databases for RAG: Choosing and Scaling Your Embedding Store</title>
+      <link>https://www.infinititechpartners.com/insights/vector-databases-for-rag</link>
+      <guid isPermaLink="true">https://www.infinititechpartners.com/insights/vector-databases-for-rag</guid>
+      <pubDate>Tue, 21 Jul 2026 09:00:00 GMT</pubDate>
+      <category>AI</category>
+      <description>How the embedding store actually decides whether your RAG system is accurate — how vector search works, when pgvector is enough versus a dedicated vector database, and how chunking, hybrid search, and reranking drive retrieval quality.</description>
+    </item>
+    <item>
+      <title>API Design and Versioning: Building Interfaces You Won&apos;t Regret</title>
+      <link>https://www.infinititechpartners.com/insights/api-design-versioning</link>
+      <guid isPermaLink="true">https://www.infinititechpartners.com/insights/api-design-versioning</guid>
+      <pubDate>Mon, 20 Jul 2026 09:00:00 GMT</pubDate>
+      <category>Engineering</category>
+      <description>How to design APIs that survive contact with real integrators — resource modeling, consistency, pagination, and a versioning and deprecation strategy that lets you evolve without breaking every customer.</description>
+    </item>
     <item>
       <title>Passwordless Authentication and Passkeys: A SaaS Migration Guide</title>
       <link>https://www.infinititechpartners.com/insights/passwordless-auth-passkeys</link>

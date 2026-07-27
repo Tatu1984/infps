@@ -35,6 +35,8 @@ AI & LLM engineering:
 - [The EU AI Act for US and UK SaaS: A Practical Compliance Guide](https://www.infinititechpartners.com/insights/eu-ai-act-for-saas)
 - [Model Context Protocol: Building Agentic Integrations That Don't Break](https://www.infinititechpartners.com/insights/mcp-agentic-integrations)
 - [LLM Evaluation: How to Test AI Features Before They Ship](https://www.infinititechpartners.com/insights/llm-evaluation-testing)
+- [Vector Databases for RAG: Choosing and Scaling Your Embedding Store](https://www.infinititechpartners.com/insights/vector-databases-for-rag)
+- [Guardrails for LLM Agents in Production: Shipping AI That Can Act](https://www.infinititechpartners.com/insights/llm-agent-guardrails)
 
 Cloud & architecture:
 - [AWS Cost Optimization: 12 Levers for SaaS at $5M–$50M ARR](https://www.infinititechpartners.com/insights/aws-cost-optimization-saas)
@@ -52,6 +54,11 @@ Cloud & architecture:
 - [FinOps for SaaS: Turning Cloud Spend Into Unit Economics](https://www.infinititechpartners.com/insights/finops-for-saas)
 - [Platform Engineering: Building an Internal Developer Platform That Pays Off](https://www.infinititechpartners.com/insights/platform-engineering-idp)
 - [Caching Strategies for SaaS: Speed Without the Stale Data](https://www.infinititechpartners.com/insights/caching-strategies-saas)
+- [API Design and Versioning: Building Interfaces You Won't Regret](https://www.infinititechpartners.com/insights/api-design-versioning)
+- [Event-Driven Architecture: Queues, Streams, and When Async Actually Helps](https://www.infinititechpartners.com/insights/event-driven-architecture)
+- [Infrastructure as Code That Scales: Terraform Beyond the Tutorial](https://www.infinititechpartners.com/insights/infrastructure-as-code-at-scale)
+- [GraphQL vs REST: Choosing the Right API Paradigm](https://www.infinititechpartners.com/insights/graphql-vs-rest-api)
+- [Autoscaling That Actually Works: Right-Sizing for Spiky Traffic](https://www.infinititechpartners.com/insights/autoscaling-for-saas)
 
 Security & compliance:
 - [SOC 2 in 90 Days: The Engineering-Led Playbook](https://www.infinititechpartners.com/insights/soc-2-in-90-days)
@@ -62,6 +69,9 @@ Security & compliance:
 - [Secrets Management and Key Rotation: Stop Leaking Credentials](https://www.infinititechpartners.com/insights/secrets-management-key-rotation)
 - [Software Supply Chain Security: SBOMs, Signing, and Locking Down Your Pipeline](https://www.infinititechpartners.com/insights/software-supply-chain-security)
 - [Passwordless Authentication and Passkeys: A SaaS Migration Guide](https://www.infinititechpartners.com/insights/passwordless-auth-passkeys)
+- [API Security: Defending Against the OWASP API Top 10](https://www.infinititechpartners.com/insights/api-security-owasp)
+- [Zero Trust Architecture for SaaS: Beyond the Network Perimeter](https://www.infinititechpartners.com/insights/zero-trust-architecture-saas)
+- [Container and Kubernetes Security: Hardening Your Workloads](https://www.infinititechpartners.com/insights/container-kubernetes-security)
 
 ## Proof of work (case studies)
 
