@@ -6,12 +6,52 @@
     <description>Engineering, cloud, security and AI insights for growth-stage CTOs in the US and UK.</description>
     <language>en-us</language>
     <atom:link href="https://www.infinititechpartners.com/rss.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Mon, 31 Aug 2026 09:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 14 Aug 2026 09:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Third-Party and Vendor Risk: Securing What You Don&apos;t Control</title>
+      <link>https://www.infinititechpartners.com/insights/vendor-risk-management</link>
+      <guid isPermaLink="true">https://www.infinititechpartners.com/insights/vendor-risk-management</guid>
+      <pubDate>Fri, 14 Aug 2026 09:00:00 GMT</pubDate>
+      <category>Security</category>
+      <description>Why your security is only as strong as your vendors&apos; — how growth-stage SaaS should inventory third parties, tier them by risk, review them proportionately, and manage the ongoing exposure of every tool with access to your data.</description>
+    </item>
+    <item>
+      <title>Keeping Customer Data Safe in AI Features</title>
+      <link>https://www.infinititechpartners.com/insights/data-privacy-in-ai-features</link>
+      <guid isPermaLink="true">https://www.infinititechpartners.com/insights/data-privacy-in-ai-features</guid>
+      <pubDate>Thu, 13 Aug 2026 09:00:00 GMT</pubDate>
+      <category>AI</category>
+      <description>How to ship AI features without leaking customer data — where your data really goes with third-party models, what gets logged and trained on, minimizing and redacting PII, tenant isolation in RAG, and giving customers honest answers.</description>
+    </item>
+    <item>
+      <title>Cloud Migration: Lift-and-Shift or Re-Architect?</title>
+      <link>https://www.infinititechpartners.com/insights/cloud-migration-strategy</link>
+      <guid isPermaLink="true">https://www.infinititechpartners.com/insights/cloud-migration-strategy</guid>
+      <pubDate>Wed, 12 Aug 2026 09:00:00 GMT</pubDate>
+      <category>Cloud</category>
+      <description>How to move to the cloud without overspending or stalling — the real tradeoffs between lift-and-shift and re-architecting, why &apos;the cloud is cheaper&apos; is a trap, and a pragmatic phased path most growth-stage teams should take.</description>
+    </item>
+    <item>
+      <title>SQL vs NoSQL: Choosing the Right Database for Your SaaS</title>
+      <link>https://www.infinititechpartners.com/insights/sql-vs-nosql-saas</link>
+      <guid isPermaLink="true">https://www.infinititechpartners.com/insights/sql-vs-nosql-saas</guid>
+      <pubDate>Tue, 11 Aug 2026 09:00:00 GMT</pubDate>
+      <category>Engineering</category>
+      <description>A practitioner&apos;s guide to choosing between relational and NoSQL databases for growth-stage SaaS — what each is genuinely good at, why &apos;NoSQL scales better&apos; is misleading, and why a boring relational default is usually right.</description>
+    </item>
+    <item>
+      <title>SLOs and Error Budgets: Making Reliability a Number You Manage</title>
+      <link>https://www.infinititechpartners.com/insights/slos-and-error-budgets</link>
+      <guid isPermaLink="true">https://www.infinititechpartners.com/insights/slos-and-error-budgets</guid>
+      <pubDate>Mon, 10 Aug 2026 09:00:00 GMT</pubDate>
+      <category>Engineering</category>
+      <description>How growth-stage SaaS turns &apos;the site should be up&apos; into a number the whole company can act on — choosing SLIs that reflect user experience, setting honest SLOs, and using error budgets to balance reliability against shipping speed.</description>
+    </item>
     <item>
       <title>Container and Kubernetes Security: Hardening Your Workloads</title>
       <link>https://www.infinititechpartners.com/insights/container-kubernetes-security</link>
       <guid isPermaLink="true">https://www.infinititechpartners.com/insights/container-kubernetes-security</guid>
-      <pubDate>Mon, 31 Aug 2026 09:00:00 GMT</pubDate>
+      <pubDate>Fri, 07 Aug 2026 09:00:00 GMT</pubDate>
       <category>Security</category>
       <description>The container and Kubernetes security work that actually reduces risk — minimal hardened images, dropping root and capabilities, RBAC and network policy, secrets done right, and catching misconfigurations before they ship.</description>
     </item>
@@ -19,7 +59,7 @@
       <title>Guardrails for LLM Agents in Production: Shipping AI That Can Act</title>
       <link>https://www.infinititechpartners.com/insights/llm-agent-guardrails</link>
       <guid isPermaLink="true">https://www.infinititechpartners.com/insights/llm-agent-guardrails</guid>
-      <pubDate>Sun, 30 Aug 2026 09:00:00 GMT</pubDate>
+      <pubDate>Thu, 06 Aug 2026 09:00:00 GMT</pubDate>
       <category>AI</category>
       <description>How to safely ship LLM agents that take real actions — scoping tools and permissions, validating inputs and outputs, bounding loops and cost, keeping humans in the loop for high-stakes steps, and the observability agents demand.</description>
     </item>
@@ -27,7 +67,7 @@
       <title>Autoscaling That Actually Works: Right-Sizing for Spiky Traffic</title>
       <link>https://www.infinititechpartners.com/insights/autoscaling-for-saas</link>
       <guid isPermaLink="true">https://www.infinititechpartners.com/insights/autoscaling-for-saas</guid>
-      <pubDate>Sat, 29 Aug 2026 09:00:00 GMT</pubDate>
+      <pubDate>Wed, 05 Aug 2026 09:00:00 GMT</pubDate>
       <category>Cloud</category>
       <description>Why autoscaling so often fails to save money or hold up under load — picking the right scaling signal, handling cold starts and slow scale-up, scaling stateful dependencies, and testing that it works before the spike does.</description>
     </item>
@@ -35,7 +75,7 @@
       <title>GraphQL vs REST: Choosing the Right API Paradigm</title>
       <link>https://www.infinititechpartners.com/insights/graphql-vs-rest-api</link>
       <guid isPermaLink="true">https://www.infinititechpartners.com/insights/graphql-vs-rest-api</guid>
-      <pubDate>Fri, 28 Aug 2026 09:00:00 GMT</pubDate>
+      <pubDate>Tue, 04 Aug 2026 09:00:00 GMT</pubDate>
       <category>Engineering</category>
       <description>A practitioner&apos;s comparison of GraphQL and REST for growth-stage SaaS — where each genuinely wins, the hidden costs of GraphQL (caching, N+1, query complexity, auth), and how to decide without cargo-culting.</description>
     </item>
@@ -43,7 +83,7 @@
       <title>Zero Trust Architecture for SaaS: Beyond the Network Perimeter</title>
       <link>https://www.infinititechpartners.com/insights/zero-trust-architecture-saas</link>
       <guid isPermaLink="true">https://www.infinititechpartners.com/insights/zero-trust-architecture-saas</guid>
-      <pubDate>Thu, 27 Aug 2026 09:00:00 GMT</pubDate>
+      <pubDate>Mon, 03 Aug 2026 09:00:00 GMT</pubDate>
       <category>Security</category>
       <description>What zero trust actually means for a growth-stage SaaS — identity as the perimeter, per-request authorization, short-lived credentials, and service-to-service auth — and a pragmatic path to adopt it without a rip-and-replace.</description>
     </item>

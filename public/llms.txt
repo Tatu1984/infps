@@ -37,6 +37,7 @@ AI & LLM engineering:
 - [LLM Evaluation: How to Test AI Features Before They Ship](https://www.infinititechpartners.com/insights/llm-evaluation-testing)
 - [Vector Databases for RAG: Choosing and Scaling Your Embedding Store](https://www.infinititechpartners.com/insights/vector-databases-for-rag)
 - [Guardrails for LLM Agents in Production: Shipping AI That Can Act](https://www.infinititechpartners.com/insights/llm-agent-guardrails)
+- [Keeping Customer Data Safe in AI Features](https://www.infinititechpartners.com/insights/data-privacy-in-ai-features)
 
 Cloud & architecture:
 - [AWS Cost Optimization: 12 Levers for SaaS at $5M–$50M ARR](https://www.infinititechpartners.com/insights/aws-cost-optimization-saas)
@@ -59,6 +60,9 @@ Cloud & architecture:
 - [Infrastructure as Code That Scales: Terraform Beyond the Tutorial](https://www.infinititechpartners.com/insights/infrastructure-as-code-at-scale)
 - [GraphQL vs REST: Choosing the Right API Paradigm](https://www.infinititechpartners.com/insights/graphql-vs-rest-api)
 - [Autoscaling That Actually Works: Right-Sizing for Spiky Traffic](https://www.infinititechpartners.com/insights/autoscaling-for-saas)
+- [SLOs and Error Budgets: Making Reliability a Number You Manage](https://www.infinititechpartners.com/insights/slos-and-error-budgets)
+- [SQL vs NoSQL: Choosing the Right Database for Your SaaS](https://www.infinititechpartners.com/insights/sql-vs-nosql-saas)
+- [Cloud Migration: Lift-and-Shift or Re-Architect?](https://www.infinititechpartners.com/insights/cloud-migration-strategy)
 
 Security & compliance:
 - [SOC 2 in 90 Days: The Engineering-Led Playbook](https://www.infinititechpartners.com/insights/soc-2-in-90-days)
@@ -72,6 +76,7 @@ Security & compliance:
 - [API Security: Defending Against the OWASP API Top 10](https://www.infinititechpartners.com/insights/api-security-owasp)
 - [Zero Trust Architecture for SaaS: Beyond the Network Perimeter](https://www.infinititechpartners.com/insights/zero-trust-architecture-saas)
 - [Container and Kubernetes Security: Hardening Your Workloads](https://www.infinititechpartners.com/insights/container-kubernetes-security)
+- [Third-Party and Vendor Risk: Securing What You Don't Control](https://www.infinititechpartners.com/insights/vendor-risk-management)
 
 ## Proof of work (case studies)
 
