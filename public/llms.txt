@@ -25,6 +25,8 @@ Hiring & operating model:
 - [The 2026 Build vs Buy Decision Framework for Growth-Stage CTOs](https://www.infinititechpartners.com/insights/build-vs-buy-software-2026)
 - [How to Hire an AI Consulting Partner: A Buyer's Guide for 2026](https://www.infinititechpartners.com/insights/how-to-hire-ai-consulting-partner)
 - [Technical Due Diligence for a Series B Raise](https://www.infinititechpartners.com/insights/technical-due-diligence-series-b)
+- [How to Choose an Engineering Partner: Red Flags, Green Flags, and the Questions That Matter](https://www.infinititechpartners.com/insights/choosing-engineering-partner-red-flags)
+- [Hiring Senior Engineers: An Interview Loop That Predicts Performance](https://www.infinititechpartners.com/insights/hiring-senior-engineers-interview-process)
 
 AI & LLM engineering:
 - [RAG vs Fine-Tuning vs Agents: Choosing the Right LLM Pattern in 2026](https://www.infinititechpartners.com/insights/rag-vs-fine-tuning-vs-agents-2026)
@@ -38,6 +40,8 @@ AI & LLM engineering:
 - [Vector Databases for RAG: Choosing and Scaling Your Embedding Store](https://www.infinititechpartners.com/insights/vector-databases-for-rag)
 - [Guardrails for LLM Agents in Production: Shipping AI That Can Act](https://www.infinititechpartners.com/insights/llm-agent-guardrails)
 - [Keeping Customer Data Safe in AI Features](https://www.infinititechpartners.com/insights/data-privacy-in-ai-features)
+- [Is Your Data Ready for AI? A Practical Readiness Assessment](https://www.infinititechpartners.com/insights/ai-readiness-assessment)
+- [AI Coding Assistants in the SDLC: Where They Pay Off and Where They Cost You](https://www.infinititechpartners.com/insights/ai-coding-assistants-sdlc)
 
 Cloud & architecture:
 - [AWS Cost Optimization: 12 Levers for SaaS at $5M–$50M ARR](https://www.infinititechpartners.com/insights/aws-cost-optimization-saas)
@@ -63,6 +67,15 @@ Cloud & architecture:
 - [SLOs and Error Budgets: Making Reliability a Number You Manage](https://www.infinititechpartners.com/insights/slos-and-error-budgets)
 - [SQL vs NoSQL: Choosing the Right Database for Your SaaS](https://www.infinititechpartners.com/insights/sql-vs-nosql-saas)
 - [Cloud Migration: Lift-and-Shift or Re-Architect?](https://www.infinititechpartners.com/insights/cloud-migration-strategy)
+- [Technical Debt: How to Quantify It and Actually Pay It Down](https://www.infinititechpartners.com/insights/technical-debt-quantify-paydown)
+- [DORA Metrics: Measuring Engineering Velocity Without Gaming It](https://www.infinititechpartners.com/insights/dora-metrics-engineering-velocity)
+- [Accessibility for SaaS: WCAG, VPATs, and the Deal Blocker Nobody Plans For](https://www.infinititechpartners.com/insights/accessibility-wcag-vpat-saas)
+- [A Testing Strategy That Survives Growth: What to Automate and What to Skip](https://www.infinititechpartners.com/insights/testing-strategy-saas)
+- [Usage-Based Billing: Building a Metering System Customers Trust](https://www.infinititechpartners.com/insights/usage-based-billing-metering)
+- [Multi-Region Architecture: When You Actually Need It, and What It Costs](https://www.infinititechpartners.com/insights/multi-region-architecture-saas)
+- [Webhooks That Don't Lose Events: Building Outbound Events Customers Trust](https://www.infinititechpartners.com/insights/webhooks-for-saas-platforms)
+- [Search in Your SaaS: Postgres, OpenSearch, or a Vector Store](https://www.infinititechpartners.com/insights/search-in-saas-applications)
+- [Load Testing and Capacity Planning: Find the Breaking Point First](https://www.infinititechpartners.com/insights/load-testing-capacity-planning)
 
 Security & compliance:
 - [SOC 2 in 90 Days: The Engineering-Led Playbook](https://www.infinititechpartners.com/insights/soc-2-in-90-days)
@@ -77,6 +90,8 @@ Security & compliance:
 - [Zero Trust Architecture for SaaS: Beyond the Network Perimeter](https://www.infinititechpartners.com/insights/zero-trust-architecture-saas)
 - [Container and Kubernetes Security: Hardening Your Workloads](https://www.infinititechpartners.com/insights/container-kubernetes-security)
 - [Third-Party and Vendor Risk: Securing What You Don't Control](https://www.infinititechpartners.com/insights/vendor-risk-management)
+- [Enterprise-Ready Authentication: SSO, SAML, SCIM, and the Deals They Unlock](https://www.infinititechpartners.com/insights/enterprise-sso-saml-scim)
+- [Audit Logging for Enterprise SaaS: What Buyers Actually Require](https://www.infinititechpartners.com/insights/audit-logging-enterprise-saas)
 
 ## Proof of work (case studies)
 

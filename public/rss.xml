@@ -6,7 +6,87 @@
     <description>Engineering, cloud, security and AI insights for growth-stage CTOs in the US and UK.</description>
     <language>en-us</language>
     <atom:link href="https://www.infinititechpartners.com/rss.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Fri, 14 Aug 2026 09:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 28 Aug 2026 09:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Hiring Senior Engineers: An Interview Loop That Predicts Performance</title>
+      <link>https://www.infinititechpartners.com/insights/hiring-senior-engineers-interview-process</link>
+      <guid isPermaLink="true">https://www.infinititechpartners.com/insights/hiring-senior-engineers-interview-process</guid>
+      <pubDate>Fri, 28 Aug 2026 09:00:00 GMT</pubDate>
+      <category>Hiring</category>
+      <description>Most senior loops measure recall and interviewing stamina. What to assess instead, how long the process should take, and where good candidates leave.</description>
+    </item>
+    <item>
+      <title>Load Testing and Capacity Planning: Find the Breaking Point First</title>
+      <link>https://www.infinititechpartners.com/insights/load-testing-capacity-planning</link>
+      <guid isPermaLink="true">https://www.infinititechpartners.com/insights/load-testing-capacity-planning</guid>
+      <pubDate>Thu, 27 Aug 2026 09:00:00 GMT</pubDate>
+      <category>Cloud</category>
+      <description>Autoscaling doesn&apos;t tell you where your system breaks. How to run load tests that produce a number you can plan with, and what usually fails first.</description>
+    </item>
+    <item>
+      <title>Search in Your SaaS: Postgres, OpenSearch, or a Vector Store</title>
+      <link>https://www.infinititechpartners.com/insights/search-in-saas-applications</link>
+      <guid isPermaLink="true">https://www.infinititechpartners.com/insights/search-in-saas-applications</guid>
+      <pubDate>Wed, 26 Aug 2026 09:00:00 GMT</pubDate>
+      <category>Engineering</category>
+      <description>Most teams reach for a search cluster too early and a vector database too eagerly. How to tell which search problem you have before you operate one.</description>
+    </item>
+    <item>
+      <title>Audit Logging for Enterprise SaaS: What Buyers Actually Require</title>
+      <link>https://www.infinititechpartners.com/insights/audit-logging-enterprise-saas</link>
+      <guid isPermaLink="true">https://www.infinititechpartners.com/insights/audit-logging-enterprise-saas</guid>
+      <pubDate>Tue, 25 Aug 2026 09:00:00 GMT</pubDate>
+      <category>Security</category>
+      <description>Application logs are not audit logs. What enterprise security reviews ask for, why immutability matters, and how to build it before a deal depends on it.</description>
+    </item>
+    <item>
+      <title>Webhooks That Don&apos;t Lose Events: Building Outbound Events Customers Trust</title>
+      <link>https://www.infinititechpartners.com/insights/webhooks-for-saas-platforms</link>
+      <guid isPermaLink="true">https://www.infinititechpartners.com/insights/webhooks-for-saas-platforms</guid>
+      <pubDate>Mon, 24 Aug 2026 09:00:00 GMT</pubDate>
+      <category>Engineering</category>
+      <description>A webhook looks like a POST request and behaves like a distributed system. Delivery guarantees, signing, retries, and the ops surface nobody budgets for.</description>
+    </item>
+    <item>
+      <title>Multi-Region Architecture: When You Actually Need It, and What It Costs</title>
+      <link>https://www.infinititechpartners.com/insights/multi-region-architecture-saas</link>
+      <guid isPermaLink="true">https://www.infinititechpartners.com/insights/multi-region-architecture-saas</guid>
+      <pubDate>Fri, 21 Aug 2026 09:00:00 GMT</pubDate>
+      <category>Cloud</category>
+      <description>Multi-region gets proposed for latency, availability, or data residency — three different problems needing three different architectures. How to tell which one you have before you rebuild.</description>
+    </item>
+    <item>
+      <title>AI Coding Assistants in the SDLC: Where They Pay Off and Where They Cost You</title>
+      <link>https://www.infinititechpartners.com/insights/ai-coding-assistants-sdlc</link>
+      <guid isPermaLink="true">https://www.infinititechpartners.com/insights/ai-coding-assistants-sdlc</guid>
+      <pubDate>Thu, 20 Aug 2026 09:00:00 GMT</pubDate>
+      <category>AI</category>
+      <description>A grounded look at AI-assisted development for engineering leaders — the work where it genuinely compounds, the second-order costs in review and security, and the guardrails worth setting.</description>
+    </item>
+    <item>
+      <title>Usage-Based Billing: Building a Metering System Customers Trust</title>
+      <link>https://www.infinititechpartners.com/insights/usage-based-billing-metering</link>
+      <guid isPermaLink="true">https://www.infinititechpartners.com/insights/usage-based-billing-metering</guid>
+      <pubDate>Wed, 19 Aug 2026 09:00:00 GMT</pubDate>
+      <category>Engineering</category>
+      <description>Usage pricing turns billing into a distributed system with financial consequences. How to meter, aggregate, and invoice accurately — and why in-product usage visibility is the real deliverable.</description>
+    </item>
+    <item>
+      <title>A Testing Strategy That Survives Growth: What to Automate and What to Skip</title>
+      <link>https://www.infinititechpartners.com/insights/testing-strategy-saas</link>
+      <guid isPermaLink="true">https://www.infinititechpartners.com/insights/testing-strategy-saas</guid>
+      <pubDate>Tue, 18 Aug 2026 09:00:00 GMT</pubDate>
+      <category>Engineering</category>
+      <description>Most test suites fail in one of two directions — too thin to trust or too slow to run. How growth-stage teams build a suite that catches real bugs and stays fast enough to keep.</description>
+    </item>
+    <item>
+      <title>Enterprise-Ready Authentication: SSO, SAML, SCIM, and the Deals They Unlock</title>
+      <link>https://www.infinititechpartners.com/insights/enterprise-sso-saml-scim</link>
+      <guid isPermaLink="true">https://www.infinititechpartners.com/insights/enterprise-sso-saml-scim</guid>
+      <pubDate>Mon, 17 Aug 2026 09:00:00 GMT</pubDate>
+      <category>Security</category>
+      <description>What enterprise buyers actually require from your login — SAML and OIDC single sign-on, SCIM provisioning, audit logs — and the identity data model decisions that are painful to reverse.</description>
+    </item>
     <item>
       <title>Third-Party and Vendor Risk: Securing What You Don&apos;t Control</title>
       <link>https://www.infinititechpartners.com/insights/vendor-risk-management</link>
@@ -14,6 +94,14 @@
       <pubDate>Fri, 14 Aug 2026 09:00:00 GMT</pubDate>
       <category>Security</category>
       <description>Why your security is only as strong as your vendors&apos; — how growth-stage SaaS should inventory third parties, tier them by risk, review them proportionately, and manage the ongoing exposure of every tool with access to your data.</description>
+    </item>
+    <item>
+      <title>Accessibility for SaaS: WCAG, VPATs, and the Deal Blocker Nobody Plans For</title>
+      <link>https://www.infinititechpartners.com/insights/accessibility-wcag-vpat-saas</link>
+      <guid isPermaLink="true">https://www.infinititechpartners.com/insights/accessibility-wcag-vpat-saas</guid>
+      <pubDate>Fri, 14 Aug 2026 09:00:00 GMT</pubDate>
+      <category>Engineering</category>
+      <description>Why accessibility shows up as a procurement gate rather than a nice-to-have — what WCAG conformance actually requires, what a VPAT is, and how to build it in rather than remediate under deadline.</description>
     </item>
     <item>
       <title>Keeping Customer Data Safe in AI Features</title>
@@ -24,12 +112,28 @@
       <description>How to ship AI features without leaking customer data — where your data really goes with third-party models, what gets logged and trained on, minimizing and redacting PII, tenant isolation in RAG, and giving customers honest answers.</description>
     </item>
     <item>
+      <title>Is Your Data Ready for AI? A Practical Readiness Assessment</title>
+      <link>https://www.infinititechpartners.com/insights/ai-readiness-assessment</link>
+      <guid isPermaLink="true">https://www.infinititechpartners.com/insights/ai-readiness-assessment</guid>
+      <pubDate>Thu, 13 Aug 2026 09:00:00 GMT</pubDate>
+      <category>AI</category>
+      <description>Most AI projects fail on data, not models. The five things to audit before you build — access, quality, permissions, freshness, and a use case narrow enough to measure.</description>
+    </item>
+    <item>
       <title>Cloud Migration: Lift-and-Shift or Re-Architect?</title>
       <link>https://www.infinititechpartners.com/insights/cloud-migration-strategy</link>
       <guid isPermaLink="true">https://www.infinititechpartners.com/insights/cloud-migration-strategy</guid>
       <pubDate>Wed, 12 Aug 2026 09:00:00 GMT</pubDate>
       <category>Cloud</category>
       <description>How to move to the cloud without overspending or stalling — the real tradeoffs between lift-and-shift and re-architecting, why &apos;the cloud is cheaper&apos; is a trap, and a pragmatic phased path most growth-stage teams should take.</description>
+    </item>
+    <item>
+      <title>DORA Metrics: Measuring Engineering Velocity Without Gaming It</title>
+      <link>https://www.infinititechpartners.com/insights/dora-metrics-engineering-velocity</link>
+      <guid isPermaLink="true">https://www.infinititechpartners.com/insights/dora-metrics-engineering-velocity</guid>
+      <pubDate>Wed, 12 Aug 2026 09:00:00 GMT</pubDate>
+      <category>Engineering</category>
+      <description>The four DORA metrics, what each one actually tells you, why they only work as a set, and how to instrument them in weeks rather than months.</description>
     </item>
     <item>
       <title>SQL vs NoSQL: Choosing the Right Database for Your SaaS</title>
@@ -40,12 +144,28 @@
       <description>A practitioner&apos;s guide to choosing between relational and NoSQL databases for growth-stage SaaS — what each is genuinely good at, why &apos;NoSQL scales better&apos; is misleading, and why a boring relational default is usually right.</description>
     </item>
     <item>
+      <title>Technical Debt: How to Quantify It and Actually Pay It Down</title>
+      <link>https://www.infinititechpartners.com/insights/technical-debt-quantify-paydown</link>
+      <guid isPermaLink="true">https://www.infinititechpartners.com/insights/technical-debt-quantify-paydown</guid>
+      <pubDate>Tue, 11 Aug 2026 09:00:00 GMT</pubDate>
+      <category>Engineering</category>
+      <description>How to turn &apos;the codebase is a mess&apos; into numbers your board understands — measuring technical debt in money and time, and paying it down without stopping the roadmap.</description>
+    </item>
+    <item>
       <title>SLOs and Error Budgets: Making Reliability a Number You Manage</title>
       <link>https://www.infinititechpartners.com/insights/slos-and-error-budgets</link>
       <guid isPermaLink="true">https://www.infinititechpartners.com/insights/slos-and-error-budgets</guid>
       <pubDate>Mon, 10 Aug 2026 09:00:00 GMT</pubDate>
       <category>Engineering</category>
       <description>How growth-stage SaaS turns &apos;the site should be up&apos; into a number the whole company can act on — choosing SLIs that reflect user experience, setting honest SLOs, and using error budgets to balance reliability against shipping speed.</description>
+    </item>
+    <item>
+      <title>How to Choose an Engineering Partner: Red Flags, Green Flags, and the Questions That Matter</title>
+      <link>https://www.infinititechpartners.com/insights/choosing-engineering-partner-red-flags</link>
+      <guid isPermaLink="true">https://www.infinititechpartners.com/insights/choosing-engineering-partner-red-flags</guid>
+      <pubDate>Mon, 10 Aug 2026 09:00:00 GMT</pubDate>
+      <category>Hiring</category>
+      <description>A buyer&apos;s guide to evaluating engineering partners — the signals that predict a good engagement, the red flags worth walking away from, and how to structure the first 90 days so you find out early.</description>
     </item>
     <item>
       <title>Container and Kubernetes Security: Hardening Your Workloads</title>

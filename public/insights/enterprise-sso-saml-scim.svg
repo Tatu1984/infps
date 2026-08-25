@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#070b13"/><stop offset="0.55" stop-color="#0f0d12"/><stop offset="1" stop-color="#170f0b"/>
+    </linearGradient>
+    <linearGradient id="acc" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff8f5e"/><stop offset="1" stop-color="#ff6b35"/></linearGradient>
+    <radialGradient id="g1" cx="0.80" cy="0.22" r="0.6"><stop stop-color="#ff6b35" stop-opacity="0.26"/><stop offset="1" stop-color="#ff6b35" stop-opacity="0"/></radialGradient>
+    <radialGradient id="g2" cx="0.10" cy="0.95" r="0.7"><stop stop-color="#ff8f5e" stop-opacity="0.14"/><stop offset="1" stop-color="#ff8f5e" stop-opacity="0"/></radialGradient>
+    <radialGradient id="panelGlow" cx="0.5" cy="0.3" r="0.8"><stop stop-color="#ff6b35" stop-opacity="0.14"/><stop offset="1" stop-color="#ff6b35" stop-opacity="0"/></radialGradient>
+    <pattern id="dots" width="34" height="34" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#ffffff" fill-opacity="0.05"/></pattern>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffffff" stop-opacity="0.07"/><stop offset="1" stop-color="#ffffff" stop-opacity="0.012"/></linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#dots)"/>
+  <circle cx="930" cy="150" r="430" fill="none" stroke="#ff6b35" stroke-opacity="0.10" stroke-width="1.5"/>
+  <circle cx="930" cy="150" r="300" fill="none" stroke="#ff6b35" stroke-opacity="0.07" stroke-width="1.5"/>
+  <rect width="1200" height="630" fill="url(#g1)"/>
+  <rect width="1200" height="630" fill="url(#g2)"/>
+
+  <g transform="translate(716 119)">
+    <rect x="0" y="0" width="404" height="392" rx="30" fill="url(#glass)" stroke="#ff6b35" stroke-width="1.5" stroke-opacity="0.45"/>
+    <rect x="0" y="0" width="404" height="392" rx="30" fill="url(#panelGlow)"/>
+
+    <!-- IdP  →  your app federation -->
+    <g transform="translate(38 42)">
+      <rect x="0" y="0" width="138" height="94" rx="16" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.5"/>
+      <text x="69" y="38" text-anchor="middle" fill="#ffffff" fill-opacity="0.82" font-size="17" font-weight="700" font-family="Space Grotesk, Segoe UI, Arial, sans-serif">Identity</text>
+      <text x="69" y="58" text-anchor="middle" fill="#ffffff" fill-opacity="0.82" font-size="17" font-weight="700" font-family="Space Grotesk, Segoe UI, Arial, sans-serif">provider</text>
+      <rect x="38" y="72" width="62" height="8" rx="4" fill="#ffffff" fill-opacity="0.16"/>
+
+      <path d="M 150 40 L 178 40" stroke="url(#acc)" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M 176 34 L 188 40 L 176 46 Z" fill="#ff6b35"/>
+      <path d="M 188 62 L 160 62" stroke="#ffffff" stroke-opacity="0.28" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="5 5"/>
+      <path d="M 162 56 L 150 62 L 162 68 Z" fill="#ffffff" fill-opacity="0.28"/>
+
+      <rect x="190" y="0" width="138" height="94" rx="16" fill="#ffffff" fill-opacity="0.045" stroke="#ff6b35" stroke-opacity="0.55" stroke-width="1.5"/>
+      <text x="259" y="38" text-anchor="middle" fill="#ff8f5e" font-size="17" font-weight="700" font-family="Space Grotesk, Segoe UI, Arial, sans-serif">Your</text>
+      <text x="259" y="58" text-anchor="middle" fill="#ff8f5e" font-size="17" font-weight="700" font-family="Space Grotesk, Segoe UI, Arial, sans-serif">product</text>
+      <rect x="228" y="72" width="62" height="8" rx="4" fill="url(#acc)" fill-opacity="0.6"/>
+
+      <text x="164" y="22" text-anchor="middle" fill="#ffffff" fill-opacity="0.5" font-size="13" font-weight="700" letter-spacing="1.5" font-family="Space Grotesk, Segoe UI, Arial, sans-serif">SAML</text>
+      <text x="164" y="92" text-anchor="middle" fill="#ffffff" fill-opacity="0.42" font-size="13" font-weight="700" letter-spacing="1.5" font-family="Space Grotesk, Segoe UI, Arial, sans-serif">SCIM</text>
+    </g>
+
+    <!-- provisioning lifecycle rows -->
+    <g transform="translate(38 178)">
+      <rect x="0" y="0" width="328" height="42" rx="12" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1.4"/>
+      <circle cx="26" cy="21" r="9" fill="url(#acc)" fill-opacity="0.9"/>
+      <rect x="48" y="16" width="132" height="10" rx="5" fill="#ffffff" fill-opacity="0.32"/>
+      <rect x="240" y="10" width="72" height="22" rx="11" fill="#ff6b35" fill-opacity="0.16" stroke="#ff6b35" stroke-opacity="0.5" stroke-width="1.2"/>
+      <text x="276" y="26" text-anchor="middle" fill="#ff8f5e" font-size="12" font-weight="700" letter-spacing="1" font-family="Space Grotesk, Segoe UI, Arial, sans-serif">ACTIVE</text>
+
+      <rect x="0" y="54" width="328" height="42" rx="12" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1.4"/>
+      <circle cx="26" cy="75" r="9" fill="url(#acc)" fill-opacity="0.9"/>
+      <rect x="48" y="70" width="108" height="10" rx="5" fill="#ffffff" fill-opacity="0.32"/>
+      <rect x="240" y="64" width="72" height="22" rx="11" fill="#ff6b35" fill-opacity="0.16" stroke="#ff6b35" stroke-opacity="0.5" stroke-width="1.2"/>
+      <text x="276" y="80" text-anchor="middle" fill="#ff8f5e" font-size="12" font-weight="700" letter-spacing="1" font-family="Space Grotesk, Segoe UI, Arial, sans-serif">ACTIVE</text>
+
+      <rect x="0" y="108" width="328" height="42" rx="12" fill="#ffffff" fill-opacity="0.02" stroke="#ffffff" stroke-opacity="0.09" stroke-width="1.4"/>
+      <circle cx="26" cy="129" r="9" fill="#ffffff" fill-opacity="0.12"/>
+      <rect x="48" y="124" width="124" height="10" rx="5" fill="#ffffff" fill-opacity="0.12"/>
+      <line x1="44" y1="129" x2="176" y2="129" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1.6"/>
+      <rect x="230" y="118" width="82" height="22" rx="11" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.2"/>
+      <text x="271" y="134" text-anchor="middle" fill="#ffffff" fill-opacity="0.4" font-size="12" font-weight="700" letter-spacing="1" font-family="Space Grotesk, Segoe UI, Arial, sans-serif">REVOKED</text>
+    </g>
+  </g>
+
+  <g transform="translate(80 96)">
+    <rect x="0" y="0" width="126" height="40" rx="20" fill="#ff6b35" fill-opacity="0.12" stroke="#ff6b35" stroke-opacity="0.5" stroke-width="1.2"/>
+    <circle cx="22" cy="20" r="4.5" fill="url(#acc)"/>
+    <text x="38" y="27" fill="#ff8f5e" font-size="19" font-weight="700" letter-spacing="2.5" font-family="Space Grotesk, Segoe UI, Arial, sans-serif">SECURITY</text>
+  </g>
+  <text x="80" y="226" fill="#ffffff" font-size="50" font-weight="700" letter-spacing="-1" font-family="Space Grotesk, Segoe UI, Arial, sans-serif">Enterprise SSO,</text>
+  <text x="80" y="286" fill="#ffffff" font-size="50" font-weight="700" letter-spacing="-1" font-family="Space Grotesk, Segoe UI, Arial, sans-serif">SAML &amp; SCIM</text>
+  <rect x="80" y="312" width="92" height="6" rx="3" fill="url(#acc)"/>
+  <text x="80" y="376" fill="#ffffff" fill-opacity="0.7" font-size="24" font-weight="500" font-family="Space Grotesk, Segoe UI, Arial, sans-serif">The login that unlocks the deal.</text>
+
+  <line x1="80" y1="556" x2="1120" y2="556" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1"/>
+  <g transform="translate(98 584)">
+    <path d="M -18 0 C -18 -11 -6 -11 0 0 C 6 11 18 11 18 0 C 18 -11 6 -11 0 0 C -6 11 -18 11 -18 0 Z" fill="none" stroke="url(#acc)" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <text x="128" y="592" fill="#ffffff" fill-opacity="0.6" font-size="21" font-weight="700" letter-spacing="2.5" font-family="Space Grotesk, Segoe UI, Arial, sans-serif">INFINITI TECH PARTNERS</text>
+  <text x="1120" y="592" text-anchor="end" fill="#ff6b35" fill-opacity="0.8" font-size="19" font-weight="600" font-family="Space Grotesk, Segoe UI, Arial, sans-serif">infinititechpartners.com</text>
+</svg>
