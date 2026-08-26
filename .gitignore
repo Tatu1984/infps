@@ -33,6 +33,8 @@ prev/
 # Personal marketing assets (regenerable, not part of the site build)
 /linkedin-assets/
 /LinkedIn-*.docx
+/x-assets/
+/X-Posts-*.docx
 /prompt.md
 # SEO keyword tracker (local tooling + private Search Console data)
 /seo/
