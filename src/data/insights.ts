@@ -3573,8 +3573,21 @@ const todayISO = (): string => {
 export const isPublished = (insight: Insight): boolean =>
   insight.publishedAt <= todayISO();
 
-/** Insights whose publish date has arrived, for public listing (array order preserved). */
-export const getPublishedInsights = (): Insight[] => insights.filter(isPublished);
+/**
+ * Insights whose publish date has arrived, newest first, for the public listing.
+ * Ties on `publishedAt` (several batches share dates) fall back to array
+ * position, latest-added first, so the most recent post is always on top.
+ */
+export const getPublishedInsights = (): Insight[] =>
+  insights
+    .map((insight, index) => ({ insight, index }))
+    .filter(({ insight }) => isPublished(insight))
+    .sort(
+      (a, b) =>
+        b.insight.publishedAt.localeCompare(a.insight.publishedAt) ||
+        b.index - a.index
+    )
+    .map(({ insight }) => insight);
 
 /**
  * Topically-related posts for internal linking. Same category scores highest,
