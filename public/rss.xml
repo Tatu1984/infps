@@ -6,7 +6,47 @@
     <description>Engineering, cloud, security and AI insights for growth-stage CTOs in the US and UK.</description>
     <language>en-us</language>
     <atom:link href="https://www.infinititechpartners.com/rss.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Fri, 28 Aug 2026 09:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 04 Sep 2026 09:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Onboarding Engineers: What the First 90 Days Should Actually Produce</title>
+      <link>https://www.infinititechpartners.com/insights/engineering-onboarding-90-days</link>
+      <guid isPermaLink="true">https://www.infinititechpartners.com/insights/engineering-onboarding-90-days</guid>
+      <pubDate>Fri, 04 Sep 2026 09:00:00 GMT</pubDate>
+      <category>Hiring</category>
+      <description>Ramp time is the most expensive unmeasured number in engineering. What good onboarding produces week by week, and the documentation that actually matters.</description>
+    </item>
+    <item>
+      <title>Customer-Facing Analytics Without Wrecking Your Production Database</title>
+      <link>https://www.infinititechpartners.com/insights/customer-facing-analytics-saas</link>
+      <guid isPermaLink="true">https://www.infinititechpartners.com/insights/customer-facing-analytics-saas</guid>
+      <pubDate>Thu, 03 Sep 2026 09:00:00 GMT</pubDate>
+      <category>Engineering</category>
+      <description>In-app dashboards are the feature most likely to take your site down. How to separate the read path, pre-aggregate, and decide whether to build or embed.</description>
+    </item>
+    <item>
+      <title>Model Routing and Provider Failover: Not Betting the Product on One Model</title>
+      <link>https://www.infinititechpartners.com/insights/llm-provider-strategy-model-routing</link>
+      <guid isPermaLink="true">https://www.infinititechpartners.com/insights/llm-provider-strategy-model-routing</guid>
+      <pubDate>Wed, 02 Sep 2026 09:00:00 GMT</pubDate>
+      <category>AI</category>
+      <description>Hardcoding one model is an availability, cost, and quality risk. How to build routing and failover without an abstraction that costs more than it saves.</description>
+    </item>
+    <item>
+      <title>Production Access: Who Can Touch the Database at 2am</title>
+      <link>https://www.infinititechpartners.com/insights/production-access-control</link>
+      <guid isPermaLink="true">https://www.infinititechpartners.com/insights/production-access-control</guid>
+      <pubDate>Tue, 01 Sep 2026 09:00:00 GMT</pubDate>
+      <category>Security</category>
+      <description>Standing production access is what auditors and enterprise buyers probe hardest. How to move to just-in-time access without slowing incident response.</description>
+    </item>
+    <item>
+      <title>Background Jobs and Queues: The Half of Your System Nobody Designs</title>
+      <link>https://www.infinititechpartners.com/insights/background-jobs-and-queues</link>
+      <guid isPermaLink="true">https://www.infinititechpartners.com/insights/background-jobs-and-queues</guid>
+      <pubDate>Mon, 31 Aug 2026 09:00:00 GMT</pubDate>
+      <category>Engineering</category>
+      <description>Async work quietly becomes the least reliable part of a SaaS platform. The properties that matter, the failure modes, and how to choose the technology.</description>
+    </item>
     <item>
       <title>Hiring Senior Engineers: An Interview Loop That Predicts Performance</title>
       <link>https://www.infinititechpartners.com/insights/hiring-senior-engineers-interview-process</link>

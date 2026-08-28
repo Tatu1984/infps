@@ -3275,6 +3275,283 @@ export const insights: Insight[] = [
       },
     ],
   },
+  {
+    slug: "background-jobs-and-queues",
+    title: "Background Jobs and Queues: The Half of Your System Nobody Designs",
+    image: "/insights/background-jobs-and-queues.svg",
+    description:
+      "Async work quietly becomes the least reliable part of a SaaS platform. The properties that matter, the failure modes, and how to choose the technology.",
+    author: "Infiniti Tech Partners",
+    publishedAt: "2026-08-31",
+    category: "Engineering",
+    readMinutes: 9,
+    keywords:
+      "background jobs, job queue architecture, async processing saas, idempotent workers, dead letter queue, retry with backoff, transactional outbox, sqs vs redis vs postgres queue, worker scaling",
+    sections: [
+      {
+        body: "Almost every part of a SaaS platform gets designed. The API has a spec, the data model has a review, the frontend has a figma file. The background job system has none of that — it starts as one function called after a request, gets a queue library bolted on in month four, and accumulates thirty job types over two years without anyone ever writing down what happens when one of them fails. Then a customer reports that an export never arrived, or an invoice was generated twice, or a welcome email went out nine days late, and the team discovers that the least-designed part of the system is now responsible for most of the things customers actually notice.",
+      },
+      {
+        heading: "Why async work becomes the fragile part",
+        body: "The reason is structural, not cultural. A synchronous request has a client waiting on the other end, so failure is immediate, visible, and attributed — someone sees a 500 and someone gets paged. A background job fails into silence. Nobody is holding the connection, the error lands in a log that nobody reads unless they are already looking, and the business consequence surfaces days later through a support ticket that does not mention the job at all. On top of that, jobs run in a fundamentally harsher environment than request handlers: they get retried, they run concurrently with themselves, they execute against data that has changed since they were enqueued, they get killed mid-flight when a worker is redeployed, and they run at three in the morning when the third-party API they depend on is in a maintenance window. Code that is perfectly correct as a request handler is frequently incorrect as a job, and the difference only shows up under conditions that are hard to reproduce locally.",
+      },
+      {
+        heading: "The properties that actually matter",
+        body: [
+          "Idempotency. Every job will run more than once — after a retry, after a worker crash between doing the work and acknowledging it, after an operator replays a dead-letter queue. A job that charges a card, sends an email, or increments a counter must carry a key that makes the second execution a no-op.",
+          "At-least-once delivery, assumed explicitly. Exactly-once is not available to you, and designing as though it were is the single most common source of duplicate side effects.",
+          "Bounded retries with exponential backoff and jitter. Unbounded retries turn a downstream outage into a self-inflicted denial of service; simultaneous retries without jitter turn it into a thundering herd.",
+          "A dead-letter destination with a replay path. Jobs that exhaust their retries must land somewhere a human can inspect, fix, and re-run — not vanish.",
+          "Visibility timeouts longer than the worst-case job duration. A timeout shorter than the job means two workers run it concurrently, which is how a slow job becomes a duplicate-charge incident.",
+          "Per-entity ordering where the domain requires it, and no global ordering promise anywhere else. Global ordering costs throughput and is almost never what the business actually needs.",
+          "Isolation between workloads, so that a slow bulk-import job cannot starve password-reset emails.",
+        ],
+      },
+      {
+        heading: "One queue is one shared failure",
+        body: "The default arrangement — a single default queue with a pool of generic workers — works until the day a customer triggers a fifty-thousand-row import. Those jobs are slow, they occupy every worker, and everything else in the system now sits behind them: the password reset that a user is waiting on, the webhook delivery a customer's integration depends on, the nightly billing run. This is a resource-isolation failure dressed up as a performance problem, and adding workers only postpones it. The fix is to separate queues by the characteristic that actually differs, which is usually latency expectation rather than business domain. Interactive work that a human is waiting for belongs on its own queue with its own workers and a short target. Bulk and batch work belongs somewhere it can be slow without consequence. Scheduled work belongs somewhere it cannot collide with a traffic spike. A useful extra dimension in multi-tenant systems is fairness: without it, one large customer's bulk operation is indistinguishable from a system-wide outage for everyone else, and the remedy — round-robin across tenants, or a per-tenant concurrency cap — is far simpler to add before you need it than during the incident.",
+      },
+      {
+        heading: "The enqueue-inside-transaction bug",
+        body: "There is one bug in this space that nearly every team ships at least once, and it is worth naming precisely because it is invisible in testing. You write a record to the database and enqueue a job to process it, in that order, inside a request. Sometimes the transaction has not committed when the worker picks the job up, and the worker cannot find the row — a race that appears only under load and looks like phantom data corruption. Or you enqueue first and the transaction then rolls back, so a job now exists for a record that does not. The standard remedy is the transactional outbox: write the intent to an outbox table in the same transaction as the business change, and have a separate relay publish from that table to the queue. The database transaction becomes the single point of truth about whether the work should happen, and the relay guarantees it eventually does. If that is more machinery than the situation warrants, the lightweight version is to make the queue itself part of the transaction — which is exactly what a database-backed queue gives you for free, and one of the strongest arguments for using one for as long as you can.",
+      },
+      {
+        heading: "Choosing the technology",
+        body: "The honest default for most growth-stage teams is a queue backed by the database you already run. Postgres with SKIP LOCKED handles thousands of jobs per second, keeps enqueue transactional with your writes, gives you SQL to inspect and fix the queue during an incident, and adds no new operational surface. That is a genuinely large set of advantages, and teams usually leave it too early. A dedicated broker earns its place at higher volume or when the durability model matters: a managed queue such as SQS removes the operational burden entirely and is hard to beat for straightforward work distribution, at the cost of losing transactional enqueue and any ability to query the queue. Redis-backed queues are fast and pleasant to work with but require care about persistence semantics, because the default configuration can lose jobs on failover and most teams discover this during their first failover. A log such as Kafka is a different tool solving a different problem — it is for event streams with multiple independent consumers and replay, not for task distribution, and adopting it as a job queue means inheriting partition management and consumer-group semantics you did not need. The right question is not which is best but which failure you would rather operate: losing a job, running one twice, or running an extra database you already know how to run.",
+      },
+      {
+        heading: "Operating it: the things worth monitoring",
+        body: [
+          "Queue depth per queue, with an alert threshold — the single most predictive signal that something is wrong, and usually the earliest.",
+          "Oldest-message age, which catches the case where depth looks fine because throughput matches arrival while individual jobs starve.",
+          "Job duration percentiles per job type, so a job that has quietly gone from two seconds to two minutes gets noticed before it saturates the pool.",
+          "Failure rate and dead-letter volume per job type, alerted separately — an aggregate failure rate hides a single job type failing every time.",
+          "Worker utilisation and concurrency headroom, so scaling decisions are based on saturation rather than on queue depth alone.",
+          "Scheduled-job execution confirmation. The nightly job that silently stopped running two weeks ago is a distressingly common discovery, and the only defence is alerting on absence, not on failure.",
+        ],
+      },
+      {
+        heading: "Where this connects to the rest of the system",
+        body: "Background jobs sit underneath several features people think of as separate. Reliable [webhook delivery](/insights/webhooks-for-saas-platforms) is a job queue with a specific retry policy and a customer-visible contract. [Event-driven architecture](/insights/event-driven-architecture) is a superset of the same concerns with an additional publish-subscribe dimension. Usage aggregation for [consumption billing](/insights/usage-based-billing-metering) is a scheduled job whose correctness ends up on an invoice. Search indexing, notification fan-out, report generation, and data exports are all the same machinery wearing different names. That is precisely why it is worth designing once, properly, rather than five times badly: the failure modes are identical, and a team that has solved idempotency, retries, isolation, and [observability](/insights/observability-for-saas) once can add the sixth async feature in an afternoon instead of a fortnight.",
+      },
+      {
+        heading: "How Infiniti Tech Partners approaches this",
+        body: "Async reliability work is usually prompted by a specific embarrassment — a duplicate charge, a batch of emails that never went out, an import that took the site down — and the engagement is short and unusually concrete. We start by inventorying every job type against three questions: is it idempotent, what happens when it fails, and who finds out. That inventory alone typically reveals a handful of jobs with real side effects and no protection against re-execution, and one or two that have not run successfully in weeks. From there the work is mostly mechanical: idempotency keys where money or messages are involved, an outbox where enqueue and commit can disagree, queue separation so interactive work stops queueing behind bulk work, a dead-letter path with a replay tool an on-call engineer can actually use, and the six metrics above wired into your existing monitoring. We tend to leave the technology choice alone unless it is the actual problem, because most teams do not have a queue-technology problem — they have thirty undesigned jobs on a queue that happens to work. If any of that sounds like your system, it is a well-scoped piece of work with a visible result at the end of it.",
+      },
+    ],
+  },
+  {
+    slug: "production-access-control",
+    title: "Production Access: Who Can Touch the Database at 2am",
+    image: "/insights/production-access-control.svg",
+    description:
+      "Standing production access is what auditors and enterprise buyers probe hardest. How to move to just-in-time access without slowing incident response.",
+    author: "Infiniti Tech Partners",
+    publishedAt: "2026-09-01",
+    category: "Security",
+    readMinutes: 8,
+    keywords:
+      "production access control, just-in-time access, break-glass access, least privilege engineering, database access security, support impersonation, soc 2 access controls, privileged access management saas",
+    sections: [
+      {
+        body: "Ask a growth-stage engineering team who can connect to the production database and the answer is usually a slightly uncomfortable version of 'everyone who needs to.' In practice that means every backend engineer holds credentials with read and write access to every customer's data, indefinitely, because at some point each of them needed it to debug something at an awkward hour. It is an entirely rational arrangement — it was the fastest path to a working on-call rotation — and it is also the control that enterprise security reviews probe hardest, that auditors write up, and that turns a stolen laptop or a compromised session into a company-ending incident rather than an inconvenience.",
+      },
+      {
+        heading: "Why standing access is the specific problem",
+        body: "The risk is not that your engineers are untrustworthy. It is that permanent credentials are permanently available to whoever ends up holding them, and the set of people holding them grows monotonically. An engineer who left eight months ago may still be in a group that grants database access, because offboarding removed the SSO account but not the group membership on a bastion host nobody has audited. A laptop compromised through a malicious npm package inherits every credential in that engineer's shell history and config files. A phished session token gives an attacker exactly what the engineer had, which is everything. And in each of those scenarios the blast radius is defined entirely by what access was standing at the moment of compromise, which is why reducing standing access is worth more than almost any detection control you could buy instead. The second problem is evidentiary: with permanent shared access, you frequently cannot reconstruct who did a given thing. When a support ticket asks why a customer's records changed on Tuesday, 'one of eleven people using the same database role' is not an answer that survives contact with an enterprise customer.",
+      },
+      {
+        heading: "What just-in-time access looks like",
+        body: [
+          "Nobody holds standing write access to production data. The baseline for every engineer is no access, not read-only-by-default.",
+          "Access is requested for a stated reason, tied to a ticket or incident, and granted for a bounded window — thirty minutes to a few hours — after which it expires automatically rather than requiring someone to remember to revoke it.",
+          "Approval is proportionate: read access to non-sensitive tables during an active incident can be self-service with notification, while write access or access to sensitive data requires a second person.",
+          "Every grant and every session is logged to a store the requester cannot modify, with the reason attached.",
+          "Sessions are attributable to a human identity, never a shared role. If the underlying database role is shared, the proxy in front of it must record who was using it.",
+          "The path is fast. If requesting access takes longer than the thing the engineer is trying to fix, they will build a shortcut around it and you will have a policy that exists only on paper.",
+        ],
+      },
+      {
+        heading: "Break-glass, and the failure you are actually designing for",
+        body: "Every access system needs an emergency path, and the mistake teams make is designing it for convenience rather than for the scenario that justifies it. Break-glass exists for the case where the normal path is unavailable — your SSO provider is down, the approval tool is part of the outage, or the incident is severe enough that waiting for an approver is the wrong trade. That means the emergency credential cannot depend on the systems it is meant to survive: an admin account that requires your identity provider to authenticate is not a break-glass account. The controls that make it safe are procedural rather than technical. The credential is stored somewhere retrievable under pressure but not casually — a sealed entry in a password manager with its own access list, or a physical safe for the genuinely paranoid. Its use triggers an immediate, loud, un-suppressable alert to security and engineering leadership, so that using it is impossible to do quietly. Every use is reviewed afterwards as a matter of routine and not as an accusation. And it is rotated after every use, which also gives you a natural test: if the credential has never been exercised, you do not know whether it works, so exercise it deliberately once a quarter.",
+      },
+      {
+        heading: "Support impersonation and the consent question",
+        body: "The other door into customer data is the one your product provides on purpose. Support engineers viewing a customer's account as the customer sees it is genuinely valuable, and it is also the most sensitive capability in most SaaS products, because it is used routinely by the least-monitored part of the organisation. Three rules make it defensible. Impersonation must be attributed to the support engineer and not to the impersonated user, in both your [audit log](/insights/audit-logging-enterprise-saas) and the customer's — an audit trail that records a customer performing an action they did not perform is worse than no trail at all. It should be scoped and time-boxed rather than a persistent mode someone forgets they are in, with a visible banner that makes the state obvious. And increasingly, enterprise buyers expect consent: either a per-session customer approval, or at minimum a setting that lets the customer require it and a log they can read themselves. That last item shows up in security questionnaires more often each year, and having a real answer to it is a modest engineering cost that removes a recurring objection from your sales cycle.",
+      },
+      {
+        heading: "What auditors and enterprise buyers actually ask",
+        body: "The questions are more specific than teams expect, and they are largely about evidence rather than intent. Who has production access today, and can you produce that list from the system rather than from memory. How is access granted and by whom. How quickly is it revoked when someone changes role or leaves, and can you show the revocation for the last three departures. Is access reviewed periodically, with a record of the review. Can you show every privileged session in the last quarter with the identity behind it. Is there separation between the people who write code and the people who can approve changes to production. Notice that a team with just-in-time access answers all of these almost for free, because the system produces the evidence as a by-product of doing the work, while a team with standing access has to manufacture answers by hand every audit cycle. That is the underrated argument for making this change: it is not only a security improvement, it converts a recurring compliance chore into an export. If you are heading toward [SOC 2](/insights/soc-2-in-90-days) or already answering enterprise questionnaires, access control is the area where the effort compounds most.",
+      },
+      {
+        heading: "Rolling it out without slowing the team down",
+        body: "The failure mode of this project is a security team that ships a policy and an engineering team that routes around it, so sequence matters. Start by measuring: log every production access for a month before changing anything, and you will typically find that access is far less frequent than the debate assumes — often a handful of sessions per week concentrated in two or three people. That number is what makes the change politically possible. Then remove standing access in the order of exposure: write access to customer data first, then read access to sensitive tables, then everything else, leaving read-only access to non-sensitive operational data available for as long as you need to keep goodwill. Build the request path before you close the old one, and hold it to a hard latency target — a slash command or CLI that grants access in under a minute is the difference between adoption and mutiny. Improve the alternatives at the same time, because most production access requests are really requests for information: better [observability](/insights/observability-for-saas), a read-only analytics replica, and a support tool that answers the ten most common questions will eliminate more access than any policy. Expect to keep a documented exception or two, and write them down rather than pretending they do not exist.",
+      },
+      {
+        heading: "How Infiniti Tech Partners approaches this",
+        body: "This is a piece of work we are usually asked for under external pressure — an enterprise deal with a security review attached, a first SOC 2 audit, or a near-miss that made the current arrangement feel less comfortable than it did. The engagement is short and the sequence above is roughly what we run: instrument first so the conversation is about real usage rather than fears, then remove standing access in exposure order behind a request path fast enough that engineers prefer it. In most codebases the technical work is smaller than the organisational work, and much of it is plumbing an existing identity provider into a proxy that can attribute sessions to humans and expire them on a timer. We pay particular attention to the two things that are hard to retrofit later: attribution in the [audit log](/insights/audit-logging-enterprise-saas) and a support impersonation path with real consent semantics. And we deliberately leave behind the evidence exports, because the point is that your next security questionnaire is answered from the system rather than from a spreadsheet somebody maintains by hand. If you have a questionnaire open on your desk asking who can reach production, that is usually the right week to start.",
+      },
+    ],
+  },
+  {
+    slug: "llm-provider-strategy-model-routing",
+    title: "Model Routing and Provider Failover: Not Betting the Product on One Model",
+    image: "/insights/llm-provider-strategy-model-routing.svg",
+    description:
+      "Hardcoding one model is an availability, cost, and quality risk. How to build routing and failover without an abstraction that costs more than it saves.",
+    author: "Infiniti Tech Partners",
+    publishedAt: "2026-09-02",
+    category: "AI",
+    readMinutes: 8,
+    keywords:
+      "llm model routing, provider failover, multi-model architecture, llm abstraction layer, ai feature reliability, model migration, llm fallback strategy, ai cost optimization",
+    sections: [
+      {
+        body: "The first version of every AI feature hardcodes one model. That is the correct decision — an abstraction written before you know how the feature behaves in production is an abstraction over the wrong things. But the shortcut has a shelf life, and it usually expires in one of three ways: the provider has a bad afternoon and your feature is simply down, the model you built on is deprecated with a migration window measured in weeks, or you discover that eighty percent of your calls are doing work a model costing a fifth as much would do just as well. Each of those is survivable in isolation. What makes them expensive is discovering, at the moment one of them happens, that the model identity is threaded through forty files and there is no way to evaluate whether a replacement is actually as good.",
+      },
+      {
+        heading: "The three risks, in the order they usually bite",
+        body: "Availability comes first because it is the most visible. Model providers have incidents, and the incidents that matter are usually not clean outages but elevated latency and elevated error rates that turn a two-second feature into a thirty-second one. If your feature is on a request path, that degradation is your degradation. Deprecation comes second and is more disruptive than teams expect: models are retired on the provider's schedule, and a migration you did not plan lands in the middle of a quarter with a hard date attached and no obvious way to confirm the new model behaves like the old one. Cost is third but grows fastest, because the model you chose during development is almost always the strongest one available — perfectly reasonable while proving the feature works, and clearly wasteful once you can see that most of your traffic is classification, extraction, or summarisation that a smaller model handles indistinguishably. A fourth risk is quieter and worth naming: quality changes under you. Providers update models behind a stable name, and a prompt tuned against one revision can behave measurably differently against the next, which you will only notice if you are measuring.",
+      },
+      {
+        heading: "The abstraction that works, and the one that does not",
+        body: "The instinct is to build a universal adapter that normalises every provider's API into one interface, and it is usually a mistake — you end up maintaining a lowest-common-denominator surface that hides the provider-specific features you actually wanted, and it rots every time a provider ships something new. The useful abstraction is narrower and sits one level up: your application code should call a named capability rather than a model, so that the calling code asks for something like classify-support-ticket or draft-reply, and a small routing layer owns which model, which prompt version, and which parameters serve that capability today. The prompt travels with the model in that mapping, because a prompt tuned for one model is not automatically correct for another, and separating them is what makes model swaps quietly degrade quality. Keep provider SDKs at the edge rather than wrapping them, so you can use provider-specific capabilities where they matter, and keep the routing table as configuration you can change without a deploy. The test of whether you have drawn the boundary correctly is simple: switching the model behind one capability should be a config change plus an eval run, and should touch no application code.",
+      },
+      {
+        heading: "Routing by task, not by preference",
+        body: [
+          "Classification, extraction, tagging, and routing — high volume, narrow output, objectively checkable. These are where a small fast model usually matches a large one, and where most of your unnecessary spend lives.",
+          "Summarisation and drafting where a human reviews the output. Mid-tier models are typically sufficient because the human is the quality gate; spend the savings on latency instead.",
+          "Reasoning-heavy work — multi-step analysis, code generation, anything where a subtle error is expensive and unreviewed. Use the strongest model available and do not optimise here first.",
+          "Anything on an interactive path where a user is watching a cursor blink. Latency is the dominant quality attribute; a faster model with a slightly lower score often produces a better product.",
+          "Bulk and offline work with no user waiting. Route to whatever is cheapest that passes evals, and use batch endpoints where the provider offers them.",
+        ],
+      },
+      {
+        heading: "Failover that helps rather than hurts",
+        body: "Failover between model providers is not the same as failover between database replicas, and treating it that way produces a system that fails in a more confusing way than it would have alone. A fallback model will produce different output, in a different format, at a different quality level, and if your parsing is strict or your feature depends on structured output, the fallback can fail in ways the primary never did — which means the fallback path has to be tested, not merely configured. Start with the cheap correctness controls: an aggressive timeout so a degraded provider fails fast instead of holding your request threads, a circuit breaker that stops sending traffic to a provider that is clearly unwell instead of retrying into it, and retries with backoff and jitter for transient errors only. Then decide honestly, per capability, what degradation is acceptable. For an asynchronous feature the best fallback is usually to queue and retry later rather than to answer worse. For an interactive feature a smaller or alternative-provider model behind the same capability is worth having, provided you have run the evals to know what you are getting. And for some features the right answer is a clear, honest unavailable state — an AI feature that is transparently off for eleven minutes damages trust far less than one that quietly returns worse answers for a day.",
+      },
+      {
+        heading: "Evals are what make any of this safe",
+        body: "Everything above depends on being able to answer one question: is this model, on this prompt, good enough for this task. Without that, routing decisions are guesses, failover is a gamble, and a forced migration becomes a month of anxiety. This is why an [evaluation harness](/insights/llm-evaluation-testing) is the highest-leverage thing to build in an AI product and the thing most teams postpone. It does not need to be elaborate at the start: a few hundred representative inputs per capability, with expected outputs or a grading rubric, and a script that scores any model-and-prompt combination against them. Once that exists, swapping a model stops being a leap of faith and becomes an experiment with a number attached, cost optimisation becomes a series of cheap tests rather than a debate, and provider quality drift becomes something you detect rather than something a customer reports. Add a small production sample review — a handful of real outputs graded weekly — because offline evals drift from reality, and the gap between them is where most quality regressions hide.",
+      },
+      {
+        heading: "The honest trade",
+        body: "None of this is free, and multi-model architecture has a real cost: more configuration, more prompt variants to maintain, more paths to test, and a genuine risk of building an elaborate routing system for a feature that has one model and forty users. The proportionate version scales with the stakes. If you have one AI feature in beta, hardcode the model, keep the model name in one place, and write down what you would do if the provider went down for an hour — that is enough. If the feature is on a paying customer's critical path, invest in the capability abstraction, the eval harness, and a tested fallback for the specific capabilities that cannot be unavailable. If AI is your product and inference is a material line in your [cost structure](/insights/llm-cost-control), routing by task is where the money is and it is worth doing carefully. The mistake to avoid at every size is the one that is hardest to reverse: letting model identity and prompt text spread through the codebase so that any future change requires touching everything.",
+      },
+      {
+        heading: "How Infiniti Tech Partners approaches this",
+        body: "We are usually brought into this after a forcing event — a deprecation notice, an inference bill that grew faster than usage, or an outage that made an AI feature's single point of failure impossible to ignore. The work starts with an inventory of every model call in the codebase, which frequently surprises the team, and a per-call judgement about what the task actually requires versus what it currently uses. From there we build the capability boundary and the routing configuration, port prompts across with their models rather than independently, and stand up the eval harness first because every subsequent decision depends on it. Where a feature genuinely cannot be unavailable we build and test the fallback path properly, including the failure modes the fallback introduces, and where it can we usually recommend queueing over degrading. Cost work tends to fund the rest of it: routing high-volume narrow tasks to smaller models typically removes a large fraction of spend without a measurable quality change, and now you have the evals to prove that rather than assert it. If you are staring at a migration deadline or an inference bill that has stopped making sense, this is a well-bounded engagement with a number at the end.",
+      },
+    ],
+  },
+  {
+    slug: "customer-facing-analytics-saas",
+    title: "Customer-Facing Analytics Without Wrecking Your Production Database",
+    image: "/insights/customer-facing-analytics-saas.svg",
+    description:
+      "In-app dashboards are the feature most likely to take your site down. How to separate the read path, pre-aggregate, and decide whether to build or embed.",
+    author: "Infiniti Tech Partners",
+    publishedAt: "2026-09-03",
+    category: "Engineering",
+    readMinutes: 9,
+    keywords:
+      "customer facing analytics, in-app dashboards, embedded analytics saas, read replica reporting, pre-aggregation rollups, multi-tenant reporting, olap for saas, data warehouse for product analytics",
+    sections: [
+      {
+        body: "Reporting is the feature customers ask for constantly, that sells well in demos, and that quietly does more damage to a SaaS platform's reliability than anything else in the product. The reason is that every other feature touches a handful of rows belonging to one user, while a dashboard touches every row that customer has ever created, aggregates it, and does so against the same database that is serving logins. It ships in a sprint, works beautifully for eleven months, and then your largest customer opens the dashboard with a two-year date range on a Monday morning and the whole platform slows down for everybody.",
+      },
+      {
+        heading: "Why the dashboard is the thing that takes you down",
+        body: "The shape of an analytical query is fundamentally hostile to a transactional database, and the mismatch is not something you can index your way out of past a certain size. A row-store optimised for fetching individual records has to read every row in a range to compute a sum over it, which means the work scales with the customer's data volume rather than with the size of the answer. Those queries hold connections for seconds rather than milliseconds, and connections are a finite resource that the rest of your application also needs — which is how a slow report becomes a site-wide outage rather than a slow report. They generate enough I/O to evict the working set from your buffer cache, so the transactional queries that were fast are now slow for several minutes afterwards, and the incident outlives the query that caused it. And the load is deeply uneven: the same dashboard costs a millisecond for a small customer and forty seconds for your biggest one, so your worst performance lands precisely on your most valuable account. Add the fact that dashboards get refreshed, bookmarked, auto-polled every thirty seconds by an open tab someone left on a wall display, and you have a workload that is both expensive and unpredictable.",
+      },
+      {
+        heading: "Separate the read path first",
+        body: "The first and cheapest intervention is to stop analytical queries from competing with transactional ones for the same resources. A read replica dedicated to reporting achieves most of the benefit for very little work: analytical load lands somewhere that cannot exhaust the primary's connection pool or evict its cache, and the cost is accepting replication lag and being explicit about it in the interface. Set a separate, more generous statement timeout there, and a separate connection pool with a hard ceiling, so that a runaway report degrades reports rather than the product. That single change converts a class of outage into a class of slowness, which is a good trade at almost any stage. What it does not do is make the queries fast — a replica runs the same expensive scan, just somewhere less dangerous — so it buys time rather than solving the problem, and teams that stop here find themselves back in the same conversation a year later with a bigger dataset.",
+      },
+      {
+        heading: "Pre-aggregate, and be honest about freshness",
+        body: "The real fix is to stop computing the same answers repeatedly from raw rows. Almost every dashboard is a small number of metrics sliced by a small number of dimensions over time, which means the answers can be computed once, incrementally, into rollup tables keyed by tenant, dimension, and time bucket. A query that scanned four million rows becomes a query that reads two hundred pre-computed daily rows, and the cost stops scaling with the customer's history. Hourly and daily grains cover the overwhelming majority of real usage; keep raw data available for drill-down, but do not let the default view depend on it. Two details make the difference between a rollup layer that works and one that becomes its own source of incidents. First, rollups must be recomputable from the raw data by a job you can re-run for an arbitrary window, because late-arriving events, backfills, and bugs are inevitable and an incrementally-maintained table that cannot be rebuilt will eventually be wrong with no way back. Second, freshness must be a product decision rather than an accident: decide whether the dashboard is real-time, near-real-time, or as-of-last-night, put that on the screen as a timestamp, and stop trying to make everything instant. Most customers are entirely satisfied with data that is an hour old and extremely dissatisfied with a number they cannot reconcile — so the visible 'updated at' label prevents more support tickets than any amount of latency work.",
+      },
+      {
+        heading: "The multi-tenant problems nobody plans for",
+        body: [
+          "Tenant skew. Your largest customer has a hundred times the data of your median customer, and a query plan tuned for the median is catastrophic for them. Test reporting against a realistic large tenant, not against seeded data.",
+          "Permission filtering inside the query. A user who can only see their region's records must have that constraint applied in the aggregation, not after — otherwise the totals are wrong in a way that is worse than an error, because it looks like an answer.",
+          "Exports. The CSV download is the most dangerous button in the product: it is unbounded, synchronous by default, and users click it on the largest date range available. Move exports to a [background job](/insights/background-jobs-and-queues) with an emailed or in-app link, always, from the first version.",
+          "Timezones. Aggregations bucketed in UTC and displayed in local time produce daily numbers that do not match the customer's own reporting, and this generates more disputes than any other single detail. Decide whose day boundary you use, store it per tenant, and document it.",
+          "Auto-refreshing dashboards. A polling interval multiplied by every open tab across every customer is a load pattern you did not design. Cache aggressively per tenant and per query, and rate-limit refresh.",
+          "Counting definitions. What counts as an active user, and does a deleted record disappear from last month's total? Write the definitions down and expose them, because a metric that silently changes meaning destroys trust in the whole feature.",
+        ],
+      },
+      {
+        heading: "Build, embed, or warehouse",
+        body: "There are three honest options and the right one depends on how differentiating the analytics actually are. Building it into your product gives you complete control over the interface, the performance envelope, and how the data is modelled — and it costs real engineering time both to build and to maintain forever, which is why it is worth reserving for the metrics that are genuinely part of your value proposition. Embedding a product such as Metabase, Looker, or one of the newer embedded-analytics vendors buys you a mature exploratory interface in weeks instead of quarters, and is usually the right call when customers want to slice their own data in ways you cannot anticipate — at the cost of per-tenant licensing, a visual seam in your product, and a security boundary you now depend on someone else to enforce correctly. Moving the data to a columnar store — ClickHouse, DuckDB, BigQuery, Snowflake, or Postgres with a columnar extension — is the answer when the volume genuinely exceeds what rollups on your transactional database can absorb, and it is an order-of-magnitude improvement for exactly this workload. The sequencing advice is unglamorous but reliable: replica, then rollups, then a columnar store when you have evidence you need one. Teams that jump straight to a warehouse for a feature three customers use end up operating a pipeline, a sync, and a second copy of their data model, which is a large permanent cost incurred to solve a problem they did not yet have.",
+      },
+      {
+        heading: "Knowing when you have outgrown the current approach",
+        body: "The signals are consistent enough to watch for deliberately. Rollup jobs that no longer finish inside their window, so yesterday's numbers appear at lunchtime. Query times that are acceptable at the median and unacceptable at the 95th percentile, which means your largest customers are having a materially worse experience than your dashboards suggest. A steady trickle of support tickets asking why two screens disagree, which usually indicates that the same metric is defined in two places. Feature requests you keep declining because the data model cannot answer them. And a reporting replica that has grown to the size of a primary purely to serve dashboards. Any two of those together is a reasonable trigger to look at a columnar store — and it is worth pairing that decision with a cost check, because analytics infrastructure is one of the [line items](/insights/finops-for-saas) that grows quietly with data volume rather than with revenue.",
+      },
+      {
+        heading: "How Infiniti Tech Partners approaches this",
+        body: "Analytics engagements usually begin either with an incident — a dashboard took the platform down and nobody wants that to recur — or with a sales requirement, where a customer wants reporting the current architecture cannot deliver. The first week is mostly measurement: which queries actually run, how they distribute across tenants, and what the largest customer's experience looks like as opposed to the average. That data usually reorders the plan, because the expensive queries are rarely the ones the team suspects. The work that follows is normally the sequence above, done in the order that removes risk fastest: isolate the read path so reporting can no longer take down the product, define the metrics precisely and build recomputable rollups behind them, move exports off the request path, and fix the multi-tenant details — skew, permissions, timezones — that generate disputes later. We are deliberately conservative about introducing a warehouse, and will usually push back on it until there is evidence in the numbers, because it is the decision with the largest permanent operating cost attached. If you have a reporting feature that everyone is slightly afraid of, this is a well-scoped engagement that ends with a dashboard your team is willing to leave open on a Monday morning.",
+      },
+    ],
+  },
+  {
+    slug: "engineering-onboarding-90-days",
+    title: "Onboarding Engineers: What the First 90 Days Should Actually Produce",
+    image: "/insights/engineering-onboarding-90-days.svg",
+    description:
+      "Ramp time is the most expensive unmeasured number in engineering. What good onboarding produces week by week, and the documentation that actually matters.",
+    author: "Infiniti Tech Partners",
+    publishedAt: "2026-09-04",
+    category: "Hiring",
+    readMinutes: 8,
+    keywords:
+      "engineering onboarding, developer ramp time, first 90 days engineer, onboarding checklist engineering, time to first commit, remote engineering onboarding, new hire productivity, engineering documentation",
+    sections: [
+      {
+        body: "Most engineering organisations put months of effort into hiring and then hand the person they hired a laptop, a wiki link, and a Slack invite. The result is predictable and expensive: a senior engineer who cost six months of searching spends their first three weeks trying to get the test suite to pass locally, learns the architecture by breaking things, and reaches full productivity somewhere around month four — or does not, and leaves in month seven, at which point you have paid for the search twice and delivered nothing from it. Ramp time is one of the largest numbers in engineering economics and one of the very few that almost nobody measures.",
+      },
+      {
+        heading: "What ramp actually costs",
+        body: "The arithmetic is worth doing once because it changes how much effort onboarding deserves. A senior engineer in New York costs roughly $270-340K fully loaded, or £150-200K in London, so every month of reduced productivity is on the order of $22-28K — and the [full cost picture](/insights/cost-of-in-house-engineering-team-us-uk) is worse than the salary line suggests. A typical senior hire reaches meaningful output in two to four months, which means the difference between a well-run onboarding and an improvised one is commonly six to eight weeks of one person's output, or something like $35-55K per hire. That is before the second-order costs: every question a new engineer has to ask costs an existing engineer's attention too, so a badly onboarded hire temporarily reduces the productivity of the team they joined. And it is before the retention effect, which is the largest term of all — the first month is when people form their view of whether an organisation is competent, and early attrition among senior hires is overwhelmingly a first-90-days phenomenon rather than a compensation one. Against that, a week of preparation and a maintained onboarding path is an unusually good return, and it is the same investment every subsequent hire benefits from.",
+      },
+      {
+        heading: "Day one to end of week one: ship something",
+        body: "The single most useful goal for the first week is a merged, deployed change in production, however small — a copy fix, a log line, a test. It is not about the value of the change; it is about proving that the entire path works and that the new engineer has personally walked it. Getting there forces you to confront the things that actually block people: accounts and access that take days to arrive because three different people have to approve them, a local environment setup that has not been run from scratch in a year and no longer works, a test suite with four flaky tests that everyone else knows to ignore, and a deploy process that lives in one person's head. Each of those is invisible to the existing team and completely blocking to a new one. The practical test is to have the most recent hire set up the environment on a clean machine and fix the instructions as they go, every time you hire — the documentation is only ever correct immediately after someone has used it. Have the access requests submitted before the start date, pair the first commit with someone rather than leaving it as a solo scavenger hunt, and treat a first week spent fighting tooling as a defect in your system rather than a rite of passage.",
+      },
+      {
+        heading: "The documentation that actually matters",
+        body: [
+          "A one-page architecture overview: the four or five main components, what each is responsible for, and how a request flows through them. Diagrams age badly, so keep it coarse enough to stay true for a year.",
+          "Why the system is the way it is. Architecture decision records, even brief ones, prevent the recurring cost of a new engineer proposing something that was tried and abandoned for a reason nobody remembers to mention.",
+          "How to run, test, and debug locally — verified against a clean machine, not written from memory.",
+          "The deploy path and how to roll back, including who to tell and what to watch afterwards.",
+          "A map of the domain vocabulary. Every mature product has words that mean something specific internally, and the gap between the industry meaning and yours is where new engineers make confident mistakes.",
+          "Who owns what, and who to ask about what. In a forty-person company this is more useful than any diagram.",
+          "Deliberately, nothing else. A wiki with four hundred pages of which thirty are current is worse than seven pages that are true, because it teaches people that documentation cannot be trusted.",
+        ],
+      },
+      {
+        heading: "Weeks two to six: ownership, not tickets",
+        body: "The common pattern after the first week is a queue of small unrelated bugs, on the theory that they expose the codebase gradually. It is a defensible start and a poor month, because it teaches the shape of the code without ever teaching the shape of the product, and it never requires the engineer to make a decision. A better structure is to give one small but complete piece of work by the end of week two — a feature with a real user at the end of it, scoped to a couple of weeks, that the new engineer owns from design through deploy to watching it in production. Small enough that failure is cheap, real enough that they have to talk to a designer or a customer-facing colleague, and end-to-end so they encounter the whole system rather than one layer of it. The senior version of this deserves emphasis: senior hires under-perform in onboarding mainly when they are given work that does not require judgement, because judgement is what you hired and it is unexercised. By week six a healthy ramp looks like an engineer reviewing other people's pull requests, asking questions that reveal context rather than confusion, and having shipped something they can point at.",
+      },
+      {
+        heading: "The structure around them",
+        body: "Two roles do most of the work here, and they are different. An onboarding buddy is the person whose job is to answer the questions that feel too small to ask — where does this get deployed, is this test always red, who is the person in that channel — and having a designated one removes the social cost of asking, which is the actual barrier. The manager relationship is separate and should be dense at the start: weekly one-to-ones from week one, with explicit expectation-setting about what the first month, quarter, and half-year should look like. Say those expectations out loud, because senior hires in particular arrive with their own assumptions about how fast they should be contributing and will usually set a harsher bar than you would. Add a written thirty-sixty-ninety plan with a small number of concrete outcomes and review it on schedule rather than letting it become a document that was written once. And schedule the feedback in both directions early: a candid check-in at week two and week six catches the mismatch that would otherwise surface at month five, when it is much more expensive to fix and often terminal.",
+      },
+      {
+        heading: "Measuring it, and the remote case",
+        body: "Onboarding is easy to improve because it is easy to measure once you decide to. Time to first merged commit, time to first production deploy, time to first on-call shift, and time to first solo-owned feature are four numbers you can extract from systems you already have, and tracking them across hires turns a vague feeling into a trend. Pair them with a short survey at day thirty and day ninety asking what was hardest and what was missing, and act on the answers within the same quarter, because the next hire is the one who benefits. It is also worth watching whether ramp correlates with anything structural — teams with faster [delivery cycles](/insights/dora-metrics-engineering-velocity) generally onboard faster too, since the same fast feedback loops that help experienced engineers help new ones more. Distributed teams need explicit versions of everything that happens by accident in an office: the incidental context absorbed by overhearing conversations has to become written decisions and recorded discussions, and the informal availability of a colleague has to become a scheduled block of pairing time in the first fortnight. The most effective single practice for remote onboarding is deliberate pairing — several hours a week for the first month, on real work — because it transfers the tacit knowledge that documentation cannot hold.",
+      },
+      {
+        heading: "How Infiniti Tech Partners fits in",
+        body: "We are on both sides of this problem often enough to have a practical view of it. Our own engineers join client codebases regularly, which means we run a compressed version of this process constantly and have learned which parts genuinely matter — the clean-machine setup check, the small end-to-end first piece of work, and the map of who owns what have far more effect than the volume of documentation, which is usually the thing teams add first. The other side is that we frequently work alongside teams who are hiring, and the handover we do at the end of an engagement is an onboarding problem wearing a different hat: the measure of whether it worked is whether your engineers can change the system confidently without us in the room, which is exactly the test that matters for a new hire. If you are about to bring several engineers on at once, or you have just discovered that your last three hires all took four months to become productive, a short review of the path they walked usually finds two or three fixable blockages that are costing more than they look.",
+      },
+    ],
+  },
 ];
 
 export const getInsight = (slug: string): Insight | undefined =>

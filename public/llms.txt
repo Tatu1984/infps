@@ -27,6 +27,7 @@ Hiring & operating model:
 - [Technical Due Diligence for a Series B Raise](https://www.infinititechpartners.com/insights/technical-due-diligence-series-b)
 - [How to Choose an Engineering Partner: Red Flags, Green Flags, and the Questions That Matter](https://www.infinititechpartners.com/insights/choosing-engineering-partner-red-flags)
 - [Hiring Senior Engineers: An Interview Loop That Predicts Performance](https://www.infinititechpartners.com/insights/hiring-senior-engineers-interview-process)
+- [Onboarding Engineers: What the First 90 Days Should Actually Produce](https://www.infinititechpartners.com/insights/engineering-onboarding-90-days)
 
 AI & LLM engineering:
 - [RAG vs Fine-Tuning vs Agents: Choosing the Right LLM Pattern in 2026](https://www.infinititechpartners.com/insights/rag-vs-fine-tuning-vs-agents-2026)
@@ -42,6 +43,7 @@ AI & LLM engineering:
 - [Keeping Customer Data Safe in AI Features](https://www.infinititechpartners.com/insights/data-privacy-in-ai-features)
 - [Is Your Data Ready for AI? A Practical Readiness Assessment](https://www.infinititechpartners.com/insights/ai-readiness-assessment)
 - [AI Coding Assistants in the SDLC: Where They Pay Off and Where They Cost You](https://www.infinititechpartners.com/insights/ai-coding-assistants-sdlc)
+- [Model Routing and Provider Failover: Not Betting the Product on One Model](https://www.infinititechpartners.com/insights/llm-provider-strategy-model-routing)
 
 Cloud & architecture:
 - [AWS Cost Optimization: 12 Levers for SaaS at $5M–$50M ARR](https://www.infinititechpartners.com/insights/aws-cost-optimization-saas)
@@ -76,6 +78,8 @@ Cloud & architecture:
 - [Webhooks That Don't Lose Events: Building Outbound Events Customers Trust](https://www.infinititechpartners.com/insights/webhooks-for-saas-platforms)
 - [Search in Your SaaS: Postgres, OpenSearch, or a Vector Store](https://www.infinititechpartners.com/insights/search-in-saas-applications)
 - [Load Testing and Capacity Planning: Find the Breaking Point First](https://www.infinititechpartners.com/insights/load-testing-capacity-planning)
+- [Background Jobs and Queues: The Half of Your System Nobody Designs](https://www.infinititechpartners.com/insights/background-jobs-and-queues)
+- [Customer-Facing Analytics Without Wrecking Your Production Database](https://www.infinititechpartners.com/insights/customer-facing-analytics-saas)
 
 Security & compliance:
 - [SOC 2 in 90 Days: The Engineering-Led Playbook](https://www.infinititechpartners.com/insights/soc-2-in-90-days)
@@ -92,6 +96,7 @@ Security & compliance:
 - [Third-Party and Vendor Risk: Securing What You Don't Control](https://www.infinititechpartners.com/insights/vendor-risk-management)
 - [Enterprise-Ready Authentication: SSO, SAML, SCIM, and the Deals They Unlock](https://www.infinititechpartners.com/insights/enterprise-sso-saml-scim)
 - [Audit Logging for Enterprise SaaS: What Buyers Actually Require](https://www.infinititechpartners.com/insights/audit-logging-enterprise-saas)
+- [Production Access: Who Can Touch the Database at 2am](https://www.infinititechpartners.com/insights/production-access-control)
 
 ## Proof of work (case studies)
 
