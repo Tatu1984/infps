@@ -6,7 +6,47 @@
     <description>Engineering, cloud, security and AI insights for growth-stage CTOs in the US and UK.</description>
     <language>en-us</language>
     <atom:link href="https://www.infinititechpartners.com/rss.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Fri, 04 Sep 2026 09:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 11 Sep 2026 09:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Why Senior Engineers Leave, and What Actually Keeps Them</title>
+      <link>https://www.infinititechpartners.com/insights/retaining-senior-engineers</link>
+      <guid isPermaLink="true">https://www.infinititechpartners.com/insights/retaining-senior-engineers</guid>
+      <pubDate>Fri, 11 Sep 2026 09:00:00 GMT</pubDate>
+      <category>Hiring</category>
+      <description>Counter-offers fail because money is rarely the reason. The four things that make senior engineers leave, and the retention levers that work.</description>
+    </item>
+    <item>
+      <title>Cloud Lock-In: What an Exit Plan Actually Costs</title>
+      <link>https://www.infinititechpartners.com/insights/cloud-lock-in-exit-strategy</link>
+      <guid isPermaLink="true">https://www.infinititechpartners.com/insights/cloud-lock-in-exit-strategy</guid>
+      <pubDate>Thu, 10 Sep 2026 09:00:00 GMT</pubDate>
+      <category>Cloud</category>
+      <description>Avoiding every managed service is expensive insurance against an event that rarely happens. Where lock-in hurts, and what portability is worth buying.</description>
+    </item>
+    <item>
+      <title>Structured Outputs and Tool Calling: Making an LLM Return Something You Can Use</title>
+      <link>https://www.infinititechpartners.com/insights/llm-structured-outputs-tool-calling</link>
+      <guid isPermaLink="true">https://www.infinititechpartners.com/insights/llm-structured-outputs-tool-calling</guid>
+      <pubDate>Wed, 09 Sep 2026 09:00:00 GMT</pubDate>
+      <category>AI</category>
+      <description>The gap between a demo and a product is usually parsing. How to get reliable structured output from a model, and where tool calling really breaks.</description>
+    </item>
+    <item>
+      <title>Security Questionnaires: How to Stop Losing Two Weeks Per Deal</title>
+      <link>https://www.infinititechpartners.com/insights/security-questionnaires-trust-center</link>
+      <guid isPermaLink="true">https://www.infinititechpartners.com/insights/security-questionnaires-trust-center</guid>
+      <pubDate>Tue, 08 Sep 2026 09:00:00 GMT</pubDate>
+      <category>Security</category>
+      <description>Enterprise security reviews stall deals and consume engineering time. How to build an answer library, a trust center, and get ahead of the questions.</description>
+    </item>
+    <item>
+      <title>Code Review That Actually Catches Things</title>
+      <link>https://www.infinititechpartners.com/insights/code-review-that-catches-bugs</link>
+      <guid isPermaLink="true">https://www.infinititechpartners.com/insights/code-review-that-catches-bugs</guid>
+      <pubDate>Mon, 07 Sep 2026 09:00:00 GMT</pubDate>
+      <category>Engineering</category>
+      <description>Most review comments are about naming while the authorization bug ships. What review is for, what to automate, and how to make it fast enough to trust.</description>
+    </item>
     <item>
       <title>Onboarding Engineers: What the First 90 Days Should Actually Produce</title>
       <link>https://www.infinititechpartners.com/insights/engineering-onboarding-90-days</link>

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#070b13"/><stop offset="0.55" stop-color="#0f0d12"/><stop offset="1" stop-color="#170f0b"/>
+    </linearGradient>
+    <linearGradient id="acc" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff8f5e"/><stop offset="1" stop-color="#ff6b35"/></linearGradient>
+    <radialGradient id="g1" cx="0.80" cy="0.22" r="0.6"><stop stop-color="#ff6b35" stop-opacity="0.26"/><stop offset="1" stop-color="#ff6b35" stop-opacity="0"/></radialGradient>
+    <radialGradient id="g2" cx="0.10" cy="0.95" r="0.7"><stop stop-color="#ff8f5e" stop-opacity="0.14"/><stop offset="1" stop-color="#ff8f5e" stop-opacity="0"/></radialGradient>
+    <radialGradient id="panelGlow" cx="0.5" cy="0.3" r="0.8"><stop stop-color="#ff6b35" stop-opacity="0.14"/><stop offset="1" stop-color="#ff6b35" stop-opacity="0"/></radialGradient>
+    <pattern id="dots" width="34" height="34" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#ffffff" fill-opacity="0.05"/></pattern>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffffff" stop-opacity="0.07"/><stop offset="1" stop-color="#ffffff" stop-opacity="0.012"/></linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#dots)"/>
+  <circle cx="930" cy="150" r="430" fill="none" stroke="#ff6b35" stroke-opacity="0.10" stroke-width="1.5"/>
+  <circle cx="930" cy="150" r="300" fill="none" stroke="#ff6b35" stroke-opacity="0.07" stroke-width="1.5"/>
+  <rect width="1200" height="630" fill="url(#g1)"/>
+  <rect width="1200" height="630" fill="url(#g2)"/>
+
+  <g transform="translate(716 119)">
+    <rect x="0" y="0" width="404" height="392" rx="30" fill="url(#glass)" stroke="#ff6b35" stroke-width="1.5" stroke-opacity="0.45"/>
+    <rect x="0" y="0" width="404" height="392" rx="30" fill="url(#panelGlow)"/>
+
+    <g transform="translate(38 40)">
+      <text x="0" y="12" fill="#ffffff" fill-opacity="0.4" font-size="12" font-weight="600" letter-spacing="1.4" font-family="Space Grotesk, Segoe UI, Arial, sans-serif">ANSWER LIBRARY · TRUST CENTER</text>
+    </g>
+    <g transform="translate(38 68)">
+      <rect x="0" y="0" width="328" height="54" rx="14" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1.4"/>
+      <rect x="16" y="14" width="4" height="26" rx="2" fill="url(#acc)"/>
+      <text x="32" y="25" fill="#ffffff" fill-opacity="0.78" font-size="14" font-weight="700" font-family="Space Grotesk, Segoe UI, Arial, sans-serif">answer once, reuse</text>
+      <text x="32" y="43" fill="#ffffff" fill-opacity="0.4" font-size="12" font-weight="500" font-family="Space Grotesk, Segoe UI, Arial, sans-serif">~70% overlap between questionnaires</text>
+      <path d="M 164 54 L 164 68" stroke="url(#acc)" stroke-width="2" stroke-opacity="0.7"/>
+      <rect x="0" y="68" width="328" height="54" rx="14" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1.4"/>
+      <rect x="16" y="82" width="4" height="26" rx="2" fill="url(#acc)"/>
+      <text x="32" y="93" fill="#ffffff" fill-opacity="0.78" font-size="14" font-weight="700" font-family="Space Grotesk, Segoe UI, Arial, sans-serif">publish before they ask</text>
+      <text x="32" y="111" fill="#ffffff" fill-opacity="0.4" font-size="12" font-weight="500" font-family="Space Grotesk, Segoe UI, Arial, sans-serif">certs, sub-processors, data handling</text>
+      <path d="M 164 122 L 164 136" stroke="url(#acc)" stroke-width="2" stroke-opacity="0.7"/>
+      <rect x="0" y="136" width="328" height="54" rx="14" fill="#ff6b35" fill-opacity="0.10" stroke="#ff6b35" stroke-opacity="0.5" stroke-width="1.5"/>
+      <rect x="16" y="150" width="4" height="26" rx="2" fill="url(#acc)"/>
+      <text x="32" y="161" fill="#ff8f5e" font-size="14" font-weight="700" font-family="Space Grotesk, Segoe UI, Arial, sans-serif">never over-claim</text>
+      <text x="32" y="179" fill="#ffffff" fill-opacity="0.42" font-size="12" font-weight="500" font-family="Space Grotesk, Segoe UI, Arial, sans-serif">a 'yes' that unravels costs the deal</text>
+    </g>
+    <g transform="translate(38 288)">
+      <rect x="0" y="0" width="328" height="62" rx="16" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1.4"/>
+      <g transform="translate(34 31)">
+        <path d="M -10 -13 L 4 -13 L 11 -6 L 11 13 L -10 13 Z" fill="none" stroke="url(#acc)" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M -5 -3 L 6 -3 M -5 3 L 6 3 M -5 9 L 2 9" stroke="url(#acc)" stroke-width="2" stroke-linecap="round"/>
+      </g>
+      <text x="66" y="28" fill="#ffffff" fill-opacity="0.72" font-size="14" font-weight="700" font-family="Space Grotesk, Segoe UI, Arial, sans-serif">the gaps are your roadmap</text>
+      <text x="66" y="47" fill="#ffffff" fill-opacity="0.4" font-size="12" font-weight="500" font-family="Space Grotesk, Segoe UI, Arial, sans-serif">written by the people whose approval you need</text>
+    </g>
+  </g>
+
+  <g transform="translate(80 96)">
+    <rect x="0" y="0" width="179" height="40" rx="20" fill="#ff6b35" fill-opacity="0.12" stroke="#ff6b35" stroke-opacity="0.5" stroke-width="1.2"/>
+    <circle cx="22" cy="20" r="4.5" fill="url(#acc)"/>
+    <text x="38" y="27" fill="#ff8f5e" font-size="19" font-weight="700" letter-spacing="2.5" font-family="Space Grotesk, Segoe UI, Arial, sans-serif">SECURITY</text>
+  </g>
+  <text x="80" y="226" fill="#ffffff" font-size="50" font-weight="700" letter-spacing="-1" font-family="Space Grotesk, Segoe UI, Arial, sans-serif">Security</text>
+  <text x="80" y="286" fill="#ffffff" font-size="50" font-weight="700" letter-spacing="-1" font-family="Space Grotesk, Segoe UI, Arial, sans-serif">Questionnaires</text>
+  <rect x="80" y="312" width="92" height="6" rx="3" fill="url(#acc)"/>
+  <text x="80" y="376" fill="#ffffff" fill-opacity="0.7" font-size="24" font-weight="500" font-family="Space Grotesk, Segoe UI, Arial, sans-serif">Two weeks per deal,</text>
+  <text x="80" y="410" fill="#ffffff" fill-opacity="0.7" font-size="24" font-weight="500" font-family="Space Grotesk, Segoe UI, Arial, sans-serif">or two days.</text>
+
+  <line x1="80" y1="556" x2="1120" y2="556" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1"/>
+  <g transform="translate(98 584)">
+    <path d="M -18 0 C -18 -11 -6 -11 0 0 C 6 11 18 11 18 0 C 18 -11 6 -11 0 0 C -6 11 -18 11 -18 0 Z" fill="none" stroke="url(#acc)" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <text x="128" y="592" fill="#ffffff" fill-opacity="0.6" font-size="21" font-weight="700" letter-spacing="2.5" font-family="Space Grotesk, Segoe UI, Arial, sans-serif">INFINITI TECH PARTNERS</text>
+  <text x="1120" y="592" text-anchor="end" fill="#ff6b35" fill-opacity="0.8" font-size="19" font-weight="600" font-family="Space Grotesk, Segoe UI, Arial, sans-serif">infinititechpartners.com</text>
+</svg>
