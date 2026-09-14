@@ -6,7 +6,47 @@
     <description>Engineering, cloud, security and AI insights for growth-stage CTOs in the US and UK.</description>
     <language>en-us</language>
     <atom:link href="https://www.infinititechpartners.com/rss.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Fri, 11 Sep 2026 09:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 18 Sep 2026 09:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Your First Engineering Manager: When to Hire One and What They Should Own</title>
+      <link>https://www.infinititechpartners.com/insights/first-engineering-manager</link>
+      <guid isPermaLink="true">https://www.infinititechpartners.com/insights/first-engineering-manager</guid>
+      <pubDate>Fri, 18 Sep 2026 09:00:00 GMT</pubDate>
+      <category>Hiring</category>
+      <description>When a founding CTO should hire the first engineering manager, whether to promote or hire externally, and what the role should own in six months.</description>
+    </item>
+    <item>
+      <title>Staging Environments That Tell the Truth: Preview Environments and Production Parity</title>
+      <link>https://www.infinititechpartners.com/insights/preview-environments-staging</link>
+      <guid isPermaLink="true">https://www.infinititechpartners.com/insights/preview-environments-staging</guid>
+      <pubDate>Thu, 17 Sep 2026 09:00:00 GMT</pubDate>
+      <category>Cloud</category>
+      <description>A staging environment nobody trusts is worse than none. How to get production parity, per-branch preview environments, and realistic test data.</description>
+    </item>
+    <item>
+      <title>LLM Observability: Knowing What Your AI Feature Is Doing After Launch</title>
+      <link>https://www.infinititechpartners.com/insights/llm-observability-production</link>
+      <guid isPermaLink="true">https://www.infinititechpartners.com/insights/llm-observability-production</guid>
+      <pubDate>Wed, 16 Sep 2026 09:00:00 GMT</pubDate>
+      <category>AI</category>
+      <description>Evals tell you an AI feature worked before launch; observability tells you it still works. What to trace, measure, and alert on for LLMs in production.</description>
+    </item>
+    <item>
+      <title>Penetration Testing for SaaS: How to Buy a Test That Finds Something</title>
+      <link>https://www.infinititechpartners.com/insights/penetration-testing-saas</link>
+      <guid isPermaLink="true">https://www.infinititechpartners.com/insights/penetration-testing-saas</guid>
+      <pubDate>Tue, 15 Sep 2026 09:00:00 GMT</pubDate>
+      <category>Security</category>
+      <description>Many pentests are scans with a logo. What a useful SaaS penetration test covers, how to scope and choose a vendor, and what to do with the report.</description>
+    </item>
+    <item>
+      <title>Rate Limiting for SaaS APIs: Protecting the Platform Without Punishing Customers</title>
+      <link>https://www.infinititechpartners.com/insights/rate-limiting-saas-apis</link>
+      <guid isPermaLink="true">https://www.infinititechpartners.com/insights/rate-limiting-saas-apis</guid>
+      <pubDate>Mon, 14 Sep 2026 09:00:00 GMT</pubDate>
+      <category>Engineering</category>
+      <description>Rate limits decide who gets degraded when load spikes. Choosing algorithms, keys, and quotas that protect the platform without breaking integrations.</description>
+    </item>
     <item>
       <title>Why Senior Engineers Leave, and What Actually Keeps Them</title>
       <link>https://www.infinititechpartners.com/insights/retaining-senior-engineers</link>

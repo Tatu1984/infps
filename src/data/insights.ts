@@ -3812,6 +3812,285 @@ export const insights: Insight[] = [
       },
     ],
   },
+  {
+    slug: "rate-limiting-saas-apis",
+    title: "Rate Limiting for SaaS APIs: Protecting the Platform Without Punishing Customers",
+    image: "/insights/rate-limiting-saas-apis.svg",
+    description:
+      "Rate limits decide who gets degraded when load spikes. Choosing algorithms, keys, and quotas that protect the platform without breaking integrations.",
+    author: "Infiniti Tech Partners",
+    publishedAt: "2026-09-14",
+    category: "Engineering",
+    readMinutes: 8,
+    keywords:
+      "API rate limiting, SaaS rate limits, token bucket, noisy neighbour, API quotas, 429 Too Many Requests, Retry-After, multi-tenant API protection",
+    sections: [
+      {
+        body: "Most SaaS APIs get rate limiting the week after an incident. A customer's integration loops, a script retries without backoff, or one tenant's bulk import saturates the database, and every other customer's requests start timing out. The limit added under that pressure is usually a single global number per API key, picked by guesswork, and it tends to cause the next problem: the largest customer's legitimate nightly sync starts failing, support escalates, and the limit is quietly raised until it protects nothing. Rate limiting is really a decision about who gets degraded when demand exceeds capacity, and it is worth making on purpose rather than in the middle of an outage.",
+      },
+      {
+        heading: "What rate limiting is actually for",
+        body: "A rate limit does at least four different jobs, and conflating them into one number is why that number is always wrong. The first is protecting shared capacity from a single tenant — the noisy-neighbour problem that every [multi-tenant architecture](/insights/multi-tenant-saas-architecture) eventually meets. The second is protecting against abuse: credential stuffing on the login endpoint, scraping, and enumeration of IDs. The third is protecting downstream dependencies that have their own limits or their own per-call price, such as a payment provider or an LLM API billed by the token. The fourth is commercial — enforcing the difference between plans. Each job has a different key, a different threshold, and a different correct response when it trips, so each deserves its own limit.",
+      },
+      {
+        heading: "Choosing the algorithm",
+        body: [
+          "Fixed window counters are the simplest: a count per key per minute. Their weakness is the boundary, where a client can send a full window's allowance at the end of one minute and another at the start of the next, doubling the intended burst.",
+          "Sliding window counters smooth that boundary by weighting the previous window, at a small cost in precision and storage. They are a sensible upgrade when fixed windows cause visible spikes.",
+          "Token buckets allow bursts up to the bucket size while enforcing a sustained refill rate. This is the right default for most public APIs, because real clients are bursty — a sync job fires fifty requests and then goes quiet — and a token bucket accommodates that without raising the sustained ceiling.",
+          "Leaky buckets and queues smooth output to a constant rate. They belong in front of a fragile dependency rather than at the edge of your API.",
+          "Concurrency limits cap in-flight requests rather than requests per second. For expensive endpoints — exports, reports, search — ten slow concurrent requests do more damage than a thousand fast ones, and a concurrency limit is the tool that actually matches the cost.",
+        ],
+      },
+      {
+        heading: "What to key the limit on",
+        body: "Per API key is the baseline, but on its own it is easy to defeat: a customer who hits the limit creates a second key. Add a per-tenant aggregate so limits cannot be multiplied by generating credentials, and a per-user limit within the tenant for interactive traffic. Limit by IP address only on unauthenticated endpoints — login, signup, password reset — because IP-based limits on authenticated traffic punish corporate customers whose thousands of employees share a single NAT address. The biggest single improvement over naive counting is weighting by cost: a search, an export, or an AI-backed endpoint should consume more of the budget than a GET by ID. A flat request count treats a request that takes two milliseconds the same as one that holds a database connection for four seconds, and the capacity you are protecting does not see them that way.",
+      },
+      {
+        heading: "Where to enforce it",
+        body: "Enforcement belongs in layers. At the edge — a CDN or WAF — apply coarse abuse limits and absorb unauthenticated floods before they reach your infrastructure. At the API gateway or middleware, enforce per-tenant quotas against a shared store; an in-memory counter in each application instance quietly multiplies the limit by the number of instances, so twelve pods each allow the full allowance. Redis with an atomic script, or the gateway's native support, is the usual answer. Then enforce inside the application at the resource itself: per-tenant concurrency on [background jobs and queues](/insights/background-jobs-and-queues), connection pool partitioning, and caps on fan-out. Decide in advance what happens when the shared store is unavailable. For authenticated tenant quotas, failing open with a conservative local fallback usually beats taking the API down; for authentication endpoints, failing closed is the safer choice.",
+      },
+      {
+        heading: "Making limits something customers can build against",
+        body: [
+          "Return HTTP 429 with a Retry-After header, and document that well-behaved clients should honour it with exponential backoff and jitter.",
+          "Expose the current state in response headers — limit, remaining, and reset — so integrations can pace themselves before they are rejected rather than after.",
+          "Distinguish a per-second rate limit from an exhausted monthly quota. They need different client behaviour, and returning the same error for both generates support tickets.",
+          "Publish the limits per plan. Undocumented limits are discovered in production by your largest customers at the worst possible moment.",
+          "Give customers alternatives to polling. Bulk endpoints and [webhooks](/insights/webhooks-for-saas-platforms) remove most of the traffic that hits limits in the first place.",
+          "Roll out new limits in shadow mode. Log what would have been rejected for two weeks, contact the tenants who would be affected, and only then enforce. This is the step most teams skip, and it is the one that prevents the escalation.",
+        ],
+      },
+      {
+        heading: "Setting the actual numbers",
+        body: "Start from measured traffic rather than intuition. Take the p99 per-tenant request rate over the last thirty days for each endpoint class and set the limit at a multiple of it — three to five times is a reasonable starting point — so legitimate behaviour has headroom and pathological behaviour does not. Then check the result against capacity: the sum of plausible simultaneous bursts from your largest tenants has to fit inside what [load testing](/insights/load-testing-capacity-planning) shows the system can actually absorb. Make per-tenant overrides a configuration change rather than a code deploy, and give every override an expiry date, because an override granted for a one-off migration otherwise becomes a permanent exemption. Alert on 429 rates per tenant, since a customer suddenly being rejected is either an integration bug on their side or a limit that is wrong on yours, and both are worth knowing about before they email.",
+      },
+      {
+        heading: "How Infiniti Tech Partners approaches this",
+        body: "This usually reaches us in one of two ways: after an incident where one tenant took the platform down for everyone, or ahead of a public API launch or an enterprise deal where the buyer has asked how the platform is protected. The work is contained and well-defined — analyse real traffic per tenant and endpoint, introduce cost-weighted limits in shadow mode, add the headers and documentation, move enforcement into a shared store, and set up per-tenant alerting — and it typically fits in a few weeks alongside the rest of a roadmap. Our bias is toward fewer, well-chosen limits that customers can see and build against, rather than a thicket of undocumented thresholds that only surface when someone's integration breaks. We keep a deliberately small number of concurrent engagements and plan the calendar about a quarter out. If a single customer's traffic has ever been an incident for you, that is worth fixing before the next one.",
+      },
+    ],
+  },
+  {
+    slug: "penetration-testing-saas",
+    title: "Penetration Testing for SaaS: How to Buy a Test That Finds Something",
+    image: "/insights/penetration-testing-saas.svg",
+    description:
+      "Many pentests are scans with a logo. What a useful SaaS penetration test covers, how to scope and choose a vendor, and what to do with the report.",
+    author: "Infiniti Tech Partners",
+    publishedAt: "2026-09-15",
+    category: "Security",
+    readMinutes: 8,
+    keywords:
+      "SaaS penetration testing, pentest scoping, how to choose a pentest vendor, application security testing, tenant isolation testing, IDOR, SOC 2 penetration test, CREST",
+    sections: [
+      {
+        body: "The first penetration test is usually bought because a [security questionnaire](/insights/security-questionnaires-trust-center) or a SOC 2 auditor asked for one. With that motivation, the cheapest vendor who can produce a PDF wins. The report lists missing security headers, an outdated TLS cipher, and a verbose error page; the findings are fixed in a day; and the company is exactly as vulnerable as it was before. The difference between that test and one that finds the tenant isolation bug that could have ended the company is decided almost entirely at scoping and vendor selection, before any testing begins.",
+      },
+      {
+        heading: "A scan is not a test",
+        body: "Automated vulnerability scanning finds known CVEs, misconfigurations, and missing hardening. It is cheap, valuable, and should run continuously — but it cannot understand your authorization model. A penetration test is a skilled human trying to make the application do things it should not: read another tenant's data by changing an identifier, escalate from a viewer to an admin through an API call the interface never makes, or abuse a business workflow by refunding twice, applying a discount after checkout, or inviting themselves into another organisation. Broken access control and business logic flaws are the most damaging class of vulnerability in SaaS, sitting at the top of the [OWASP API Top 10](/insights/api-security-owasp), and they are precisely the class scanners miss. Enterprise security teams know the difference, and a report consisting of scanner output reads as exactly that.",
+      },
+      {
+        heading: "Scoping a test that matters",
+        body: [
+          "Test authenticated, across every role, in at least two tenants. Provide test accounts for each role in two separate organisations. Unauthenticated-only testing of a SaaS application misses most of the attack surface.",
+          "Test the API directly, not only through the interface. Share the API specification — many of the worst bugs live in endpoints the frontend never calls.",
+          "Name the high-value targets explicitly: tenant isolation, billing, admin and support impersonation tooling, file upload and import, [SSO and SCIM flows](/insights/enterprise-sso-saml-scim), webhooks and integrations, and any [AI feature that can take actions](/insights/securing-llm-applications-prompt-injection).",
+          "Include a cloud configuration review where it is in scope: IAM policies, public storage, exposed management endpoints.",
+          "Prefer grey-box to black-box. Give testers architecture documentation and, ideally, code access. A black-box test spends a paid week rediscovering what you could have told them in an hour.",
+          "Test in a production-like environment with a realistic data shape — and never with real customer data.",
+        ],
+      },
+      {
+        heading: "Choosing a vendor",
+        body: "Ask for a redacted sample report and read it for business logic and authorization findings with clear reproduction steps; a report dominated by scanner-style informational items tells you what you will receive. Ask who will actually perform the test and what experience they have with multi-tenant SaaS, rather than accepting the credentials of the firm's most senior partner. UK buyers in particular often expect recognised accreditations such as CREST, so check what your target customers ask for. Look at the effort: a thorough web application and API test for a growth-stage product is usually measured in one to three tester-weeks, and a quote of two days for a large application is a scan with a report attached. Confirm that a retest of fixed findings is included, and agree how critical findings are escalated during the engagement — a phone call the same day, not a line in the final report three weeks later.",
+      },
+      {
+        heading: "Reading the report and fixing what matters",
+        body: "Severity ratings in a report are the vendor's generic view, so re-rank them in your own context: a medium-rated insecure direct object reference that exposes invoices is your critical. Fix the root cause rather than the instance. An authorization flaw on one endpoint almost always means an authorization pattern problem, so look for the same class across every endpoint and add an automated test that asserts cross-tenant access fails on every route — that test keeps paying long after the report is filed. Track findings in the same backlog as the rest of your work, with remediation targets by severity, because auditors and enterprise buyers ask for evidence of remediation rather than evidence of testing. When buyers request the results, share a summary or attestation letter by default and the full report under NDA, ideally through a trust center rather than by email.",
+      },
+      {
+        heading: "How often, and what sits between tests",
+        body: "Annual testing is the common baseline for SOC 2 and enterprise expectations, with additional targeted tests after significant change — a new authentication system, a new tenancy model, a public API launch. A single annual test is a snapshot, though, and the year between tests needs its own controls: continuous scanning, [dependency and supply chain scanning](/insights/software-supply-chain-security) in the pipeline, security-focused [code review](/insights/code-review-that-catches-bugs) on authorization paths, and a published vulnerability disclosure policy. A paid bug bounty is valuable once the basics are solid; launched before them, it mostly buys a flood of duplicate reports about the issues you already know you have.",
+      },
+      {
+        heading: "How Infiniti Tech Partners approaches this",
+        body: "We work on both sides of the test. Before it, we do readiness work — fixing the obvious issues so the expensive tester time goes on the deep ones — and help scope the engagement and assess vendors. After it, we remediate findings at the root cause, including building the cross-tenant authorization test suites that stop the same class of bug returning. We run security testing within our own engagements, but where an auditor or enterprise buyer needs independent third-party attestation we coordinate with an independent firm rather than marking our own homework, because that independence is the point of the artefact. We keep a deliberately small number of concurrent engagements and plan the calendar about a quarter out. If a pentest is on your list for an upcoming audit or deal, the weeks before it are where most of the value is decided.",
+      },
+    ],
+  },
+  {
+    slug: "llm-observability-production",
+    title: "LLM Observability: Knowing What Your AI Feature Is Doing After Launch",
+    image: "/insights/llm-observability-production.svg",
+    description:
+      "Evals tell you an AI feature worked before launch; observability tells you it still works. What to trace, measure, and alert on for LLMs in production.",
+    author: "Infiniti Tech Partners",
+    publishedAt: "2026-09-16",
+    category: "AI",
+    readMinutes: 8,
+    keywords:
+      "LLM observability, AI monitoring in production, LLM tracing, OpenTelemetry GenAI, LLM quality monitoring, AI feature metrics, prompt logging, LLM cost monitoring",
+    sections: [
+      {
+        body: "An AI feature passes its [evaluation suite](/insights/llm-evaluation-testing), ships, and for a few weeks looks fine on the dashboards that matter for the rest of the system: latency, error rate, uptime. Then a support ticket arrives with a screenshot of a confidently wrong answer, and the team discovers it cannot answer basic questions — what prompt produced that response, which documents were retrieved, which model version served it, and whether this is one case or ten percent of traffic. Conventional [observability](/insights/observability-for-saas) tells you the request succeeded. For an LLM feature, a successful request with a wrong answer is the most common failure there is, and it is invisible to every tool built for conventional services.",
+      },
+      {
+        heading: "Why LLM features need different telemetry",
+        body: "Outputs are non-deterministic, so the same input can succeed on Tuesday and fail on Wednesday. Quality failures return HTTP 200. Behaviour changes without any deploy of yours: a provider updates a model, the retrieval index is rebuilt, someone on the product team edits a prompt, or users discover the feature and start asking it things nobody tested. Cost per request can vary by two orders of magnitude depending on context length and the number of agent steps, which makes [cost control](/insights/llm-cost-control) an observability problem rather than a finance one. And in agentic features, a single user action becomes a tree of model calls, retrievals, and tool invocations, where the failure is usually three levels down.",
+      },
+      {
+        heading: "What to capture on every call",
+        body: [
+          "The full prompt as sent, after templating, and the full response — or a redacted form where your data policy requires it.",
+          "The model identifier and version, generation parameters, and the version of the prompt template that produced the request.",
+          "Token counts in and out, computed cost, and latency split into time-to-first-token and total duration.",
+          "Retrieved context: document identifiers, relevance scores, and the chunk text or a reference to it.",
+          "Tool calls with their arguments, results, and errors, since [tool calling](/insights/llm-structured-outputs-tool-calling) is where invented arguments and loops show up.",
+          "A trace identifier linking every step of an agent run back to the originating request, tenant, user, and feature.",
+          "Outcome signals: schema validation failures, retries, [fallbacks to another provider](/insights/llm-provider-strategy-model-routing), explicit user feedback, and whether the user accepted, edited, or regenerated the output.",
+        ],
+      },
+      {
+        heading: "Measuring quality once it is live",
+        body: "Nobody can hand-label all production traffic, so quality measurement works in layers. The first is implicit user signals at full volume: regenerations, the edit distance between what the model suggested and what the user saved, copies, abandonment, and thumbs up or down. They are noisy but cheap, and trends in them are meaningful. The second is automated checks on sampled traffic — schema validity, whether the answer is grounded in the retrieved text, refusal rates, response length drift, leakage of personal data, and an LLM-as-judge score against a rubric that has been calibrated on human labels rather than trusted blindly. The third is human review of a small, deliberately stratified sample each week, over-weighted toward low scores and negative feedback. The failures found there become new cases in the offline evaluation set, and that loop — production failures turning into regression tests — is the entire point of the exercise.",
+      },
+      {
+        heading: "What to alert on",
+        body: [
+          "Cost per tenant and per feature exceeding budget. Runaway agent loops almost always show up here before anywhere else.",
+          "Latency at p95 and time-to-first-token, which is what users actually perceive in a streamed interface.",
+          "Provider error and rate-limit rates, so failover is a decision rather than a surprise.",
+          "Schema validation failure rate on structured outputs.",
+          "Spikes in refusals or 'I don't know' responses, which frequently indicate a retrieval or prompt regression rather than a model change.",
+          "Retrieval returning no results or only low-score results.",
+          "A sustained drop in acceptance rate or positive feedback over a rolling window, and shifts in the distribution of agent step counts.",
+        ],
+      },
+      {
+        heading: "Privacy, retention, and who can read the traces",
+        body: "Prompt and response logs contain customer data, and in many products they contain the most sensitive data in the entire system, because users paste things into an AI feature that they would never type into a form. Treat the trace store as production data. Scope access by tenant, redact at capture rather than at display, set retention deliberately — full content for a short window and aggregated metrics for longer — and be explicit about whether a third-party observability vendor sees the content, because if it does, it belongs on your sub-processor list and in your answers about [data privacy in AI features](/insights/data-privacy-in-ai-features). An engineer reading raw prompts to debug an issue is a form of [production access](/insights/production-access-control) and should be governed like one.",
+      },
+      {
+        heading: "Build or buy",
+        body: "There is now a healthy market of LLM observability platforms, both hosted and open source, and several can be self-hosted. For the tracing interface, storage, and search, buying or self-hosting is almost always the right call. Using OpenTelemetry's generative AI conventions keeps those traces alongside the rest of your telemetry rather than in a separate silo. What no platform can provide is the definition of correct for your product, so the parts you will build yourself are the feature-specific outcome signals, the sampling and review workflow, and the path from a flagged production trace into the evaluation set. Self-hosting becomes a requirement rather than a preference when the data is not allowed to leave your environment.",
+      },
+      {
+        heading: "How Infiniti Tech Partners approaches this",
+        body: "We instrument AI features from the first build rather than after the first incident, because retrofitting tracing after something has gone wrong means that particular failure is undebuggable. Building Tribe, our private self-hosted AI assistant, made the privacy side of this concrete: when the whole premise of a product is that data never leaves the client's own infrastructure, the traces cannot leave it either, and the observability design has to start from that constraint. For clients, the work is usually adding tracing, cost attribution, and quality signals to a feature that has already launched, and wiring production failures back into their evaluation suite. We keep a deliberately small number of concurrent engagements and plan the calendar about a quarter out. If you have an AI feature in production and cannot say how often it is wrong, that is the first thing worth finding out.",
+      },
+    ],
+  },
+  {
+    slug: "preview-environments-staging",
+    title: "Staging Environments That Tell the Truth: Preview Environments and Production Parity",
+    image: "/insights/preview-environments-staging.svg",
+    description:
+      "A staging environment nobody trusts is worse than none. How to get production parity, per-branch preview environments, and realistic test data.",
+    author: "Infiniti Tech Partners",
+    publishedAt: "2026-09-17",
+    category: "Cloud",
+    readMinutes: 8,
+    keywords:
+      "staging environment, preview environments, ephemeral environments, production parity, per pull request environments, test data management, environment drift, dev staging production",
+    sections: [
+      {
+        body: "Nearly every team has a staging environment, and nearly every team has a story about something that passed staging and broke production: a migration that was instant against two thousand rows and locked a forty-million-row table, a feature that worked in staging's single-region configuration, an integration pointed at a sandbox that behaves differently from the real API. Over time staging becomes a shared, drifting, half-broken environment that five teams queue for, and people begin testing in production by default because it is the only environment that tells the truth. The fix is not a bigger staging environment. It is being specific about what each pre-production environment is supposed to prove.",
+      },
+      {
+        heading: "Why shared staging decays",
+        body: [
+          "Drift. Manual changes, hotfixes applied to production but never to staging, and configuration differences accumulate until the two environments no longer resemble each other.",
+          "Contention. One environment, many branches, and a single broken deploy blocks every team behind it.",
+          "Data. Either a tiny synthetic dataset that looks nothing like reality, or — worse — a copy of production containing real customer data.",
+          "Cost pressure. Staging gets scaled down until performance and concurrency bugs no longer reproduce there.",
+          "Ownership. It is nobody's job, so nobody fixes it, and every engineer learns to route around it.",
+        ],
+      },
+      {
+        heading: "Parity: what has to match and what does not",
+        body: "The rule that resolves most arguments is that environments may differ in scale but never in kind. What has to match is everything structural: the same [infrastructure-as-code](/insights/infrastructure-as-code-at-scale) modules with different variables, the same container images promoted between environments rather than rebuilt, the same database engine and major version, the same configuration shape with secrets delivered through the same [secrets mechanism](/insights/secrets-management-key-rotation), the same network topology where it matters — private endpoints, TLS termination, egress rules — and the same [feature flag](/insights/feature-flags-progressive-delivery) system. What can legitimately differ is size: instance types, replica counts, retention periods, the number of regions. A staging environment that runs on a different database version or bypasses the load balancer is not a smaller production; it is a different system, and passing tests in it proves correspondingly little.",
+      },
+      {
+        heading: "Preview environments per pull request",
+        body: "An ephemeral, full-stack environment per pull request — created when the PR opens, destroyed when it merges or closes, reachable at its own URL — removes the staging queue entirely. Product and design review real behaviour before merge, QA runs in parallel, and a broken branch breaks nobody else. The usual implementation is a namespace per branch on Kubernetes or an equivalent on a managed platform, with databases provided through copy-on-write branching where the database supports it or restored from a seeded snapshot where it does not. Expensive shared services, such as a search cluster, can be shared with per-environment prefixes, and third-party integrations are pointed at sandboxes or stubs. Cost is controlled by lifecycle rather than size: destroy on close, expire after a period of inactivity, and scale idle environments to zero. A preview environment is cheap per day when it is destroyed reliably; the cost problem is always the ones that were forgotten. Done well, this is one of the most visible wins a [platform engineering](/insights/platform-engineering-idp) investment delivers.",
+      },
+      {
+        heading: "Test data that is realistic without being production",
+        body: [
+          "Never copy production customer data into lower environments. It widens the scope of any breach to every environment and every engineer, and it is a finding waiting to happen under SOC 2, [GDPR](/insights/gdpr-for-us-saas-uk-eu), and HIPAA.",
+          "Maintain seed scripts that generate a representative shape: multiple tenants, one tenant at roughly the volume of your largest customer, and the edge cases — unusual characters, empty states, deleted users, maximum-length fields.",
+          "Where synthetic data is not enough, produce a masked subset of production through a reviewed pipeline with irreversible transformations, never an ad-hoc dump.",
+          "Keep a production-scale dataset specifically for rehearsing [database migrations](/insights/zero-downtime-database-migrations), and run every migration against it before it ships.",
+        ],
+      },
+      {
+        heading: "What pre-production cannot prove",
+        body: "No pre-production environment reproduces real traffic patterns, real third-party behaviour, or real scale, and pretending otherwise is how teams end up trusting staging for things it cannot tell them. The honest model has three layers. Preview environments prove the feature works. A parity staging environment proves the deploy, the configuration, and the migration work. Progressive delivery in production — canaries, flags, and dark launches — proves it works under real load with real users. Capacity questions belong in a dedicated, properly scaled environment for [load testing](/insights/load-testing-capacity-planning), run deliberately rather than inferred from staging.",
+      },
+      {
+        heading: "How Infiniti Tech Partners approaches this",
+        body: "We have designed ephemeral environments as a product, not only configured them for clients: MicroDataCluster, one of our own platforms, provides on-demand sandbox environments that are disposable, isolated, and torn down automatically, and the lessons from building it — lifecycle over size, isolation by default, cleanup that cannot be forgotten — are the same ones that make preview environments work inside a client's delivery pipeline. A typical engagement brings environments to parity through shared infrastructure code, builds the per-PR preview pipeline, replaces production data copies with seeded and masked datasets, and adds the expiry and cost controls, usually over a few weeks. We keep a deliberately small number of concurrent engagements and plan the calendar about a quarter out. If your team has stopped trusting staging, that is a problem with a well-understood fix.",
+      },
+    ],
+  },
+  {
+    slug: "first-engineering-manager",
+    title: "Your First Engineering Manager: When to Hire One and What They Should Own",
+    image: "/insights/first-engineering-manager.svg",
+    description:
+      "When a founding CTO should hire the first engineering manager, whether to promote or hire externally, and what the role should own in six months.",
+    author: "Infiniti Tech Partners",
+    publishedAt: "2026-09-18",
+    category: "Hiring",
+    readMinutes: 8,
+    keywords:
+      "first engineering manager, when to hire an engineering manager, CTO vs engineering manager, promote engineer to manager, scaling engineering team, engineering management, startup CTO",
+    sections: [
+      {
+        body: "Somewhere between eight and twelve engineers, the founding CTO notices they have become the bottleneck for everything: every one-to-one, every hiring decision, every architecture question, every priority call, and every incident. Their own technical output has dropped to nothing, one-to-ones are the first meetings to be cancelled, and two engineers have privately mentioned that they do not know how they are doing. The obvious response is to hire an engineering manager. The decisions inside that — when exactly, promote or hire, what the manager owns, and what the CTO keeps — determine whether it relieves the pressure or adds a layer that makes everything slower.",
+      },
+      {
+        heading: "The signals that it is time",
+        body: [
+          "The CTO has more than about eight direct reports, and one-to-ones are routinely the first thing cut.",
+          "Hiring has stalled because nobody has the time to run a [structured interview loop](/insights/hiring-senior-engineers-interview-process) properly.",
+          "New engineers ramp slowly because [onboarding](/insights/engineering-onboarding-90-days) is nobody's job.",
+          "Delivery commitments are missed without anyone having seen it coming.",
+          "A performance problem has been visible to the team for months and has not been addressed.",
+          "Strong engineers are leaving for reasons of feedback and growth, the pattern described in [why senior engineers leave](/insights/retaining-senior-engineers).",
+        ],
+      },
+      {
+        heading: "Decide what the CTO keeps before writing the job description",
+        body: "The role is defined by the split, so make the split first. The most common version has the CTO keep technical direction, architecture, the external technical face of the company — customers, the board, [due diligence](/insights/technical-due-diligence-series-b) — and the bar for senior technical hires, while the engineering manager owns people (one-to-ones, feedback, performance, career development), delivery process and predictability, execution of the hiring process, and team health. The alternative split, where the founder becomes the people leader and hires a strong principal engineer or architect instead, is the right answer for some CTOs. Choose based on an honest view of what the CTO is good at and wants to spend the next three years doing. The failure mode is hiring a manager without deciding at all, so the CTO keeps doing both jobs and the new manager has responsibility without authority.",
+      },
+      {
+        heading: "Promote from within or hire externally",
+        body: "An internal promotion keeps context and trust and shows the team there is a path upward. Its risks are real: the strongest engineer is often not the strongest manager, the company loses their technical output, former peers become reports, and there is no management experience to draw on when things get hard. If you promote, frame it as a trial with an explicit, stigma-free route back to a senior individual-contributor role — that option is what makes the experiment safe for everyone. An external hire brings practice from a company one or two stages ahead, at the risk of a culture mismatch, big-company process imported wholesale, and three to six months before they are trusted. For a first manager, someone who has grown a team through the stage you are about to enter beats someone who ran a large, stable team at a mature company. Either way, the first manager should be technical enough to judge work and hold their own in a design review, but should not be the primary developer on critical-path features; a manager who is also the main feature developer does neither job well.",
+      },
+      {
+        heading: "What the first six months should produce",
+        body: [
+          "Reliable one-to-ones with every report within the first month, and a written picture of each person's goals and concerns.",
+          "A lightweight, visible delivery cadence — planning, and a single place where commitments and status live — rather than a heavyweight process import.",
+          "Clear expectations for each level, even if the first career framework is a single page, so performance conversations have something to stand on.",
+          "A running hiring pipeline with a structured loop and consistent evaluation.",
+          "At least one long-standing team problem resolved: the unaddressed performance issue, or the [on-call rotation](/insights/incident-management-postmortems) everyone quietly dreads.",
+          "A baseline of delivery measures such as the [DORA metrics](/insights/dora-metrics-engineering-velocity), used to find bottlenecks rather than to grade individuals.",
+        ],
+      },
+      {
+        heading: "The mistakes that make the first manager fail",
+        body: "The most common is the CTO going around the manager to give direction straight to their reports, which tells the team where authority really sits within a week. Close behind is importing process from a five-hundred-person company — cascading objectives, estimation rituals, and approval layers designed for a scale the team has not reached. Another is hiring a manager to fix what is really a strategy or prioritisation problem owned by the founders; no manager can make a team deliver against priorities that change every fortnight. The new manager also needs managing: regular one-to-ones with the CTO, honest feedback, and support in hard conversations. And the span needs to be sane from the start — a manager handed fourteen reports on day one is the CTO's problem relocated rather than solved, where five to eight is a workable range.",
+      },
+      {
+        heading: "How Infiniti Tech Partners fits in",
+        body: "We are not a recruiter, and we do not place engineering managers. Where we fit is the gap. The pressure that makes a CTO hire a manager quickly is usually the same pressure that makes them hire the wrong one, and a [fractional engineering team](/insights/fractional-engineering-teams-2026) with its own senior tech lead can take delivery ownership for part of the roadmap — running planning, estimates, and reporting — while the CTO hires properly rather than urgently. We also help design the interview loop for management candidates and plan a clean handover once the right person is in the seat. We keep a deliberately small number of concurrent engagements and plan the calendar about a quarter out. If you are the CTO who has become the bottleneck for everything, that is worth a conversation before it becomes a delivery problem.",
+      },
+    ],
+  },
 ];
 
 export const getInsight = (slug: string): Insight | undefined =>

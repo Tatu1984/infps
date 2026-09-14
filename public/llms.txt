@@ -29,6 +29,7 @@ Hiring & operating model:
 - [Hiring Senior Engineers: An Interview Loop That Predicts Performance](https://www.infinititechpartners.com/insights/hiring-senior-engineers-interview-process)
 - [Onboarding Engineers: What the First 90 Days Should Actually Produce](https://www.infinititechpartners.com/insights/engineering-onboarding-90-days)
 - [Why Senior Engineers Leave, and What Actually Keeps Them](https://www.infinititechpartners.com/insights/retaining-senior-engineers)
+- [Your First Engineering Manager: When to Hire One and What They Should Own](https://www.infinititechpartners.com/insights/first-engineering-manager)
 
 AI & LLM engineering:
 - [RAG vs Fine-Tuning vs Agents: Choosing the Right LLM Pattern in 2026](https://www.infinititechpartners.com/insights/rag-vs-fine-tuning-vs-agents-2026)
@@ -46,6 +47,7 @@ AI & LLM engineering:
 - [AI Coding Assistants in the SDLC: Where They Pay Off and Where They Cost You](https://www.infinititechpartners.com/insights/ai-coding-assistants-sdlc)
 - [Model Routing and Provider Failover: Not Betting the Product on One Model](https://www.infinititechpartners.com/insights/llm-provider-strategy-model-routing)
 - [Structured Outputs and Tool Calling: Making an LLM Return Something You Can Use](https://www.infinititechpartners.com/insights/llm-structured-outputs-tool-calling)
+- [LLM Observability: Knowing What Your AI Feature Is Doing After Launch](https://www.infinititechpartners.com/insights/llm-observability-production)
 
 Cloud & architecture:
 - [AWS Cost Optimization: 12 Levers for SaaS at $5M–$50M ARR](https://www.infinititechpartners.com/insights/aws-cost-optimization-saas)
@@ -84,6 +86,8 @@ Cloud & architecture:
 - [Customer-Facing Analytics Without Wrecking Your Production Database](https://www.infinititechpartners.com/insights/customer-facing-analytics-saas)
 - [Code Review That Actually Catches Things](https://www.infinititechpartners.com/insights/code-review-that-catches-bugs)
 - [Cloud Lock-In: What an Exit Plan Actually Costs](https://www.infinititechpartners.com/insights/cloud-lock-in-exit-strategy)
+- [Rate Limiting for SaaS APIs: Protecting the Platform Without Punishing Customers](https://www.infinititechpartners.com/insights/rate-limiting-saas-apis)
+- [Staging Environments That Tell the Truth: Preview Environments and Production Parity](https://www.infinititechpartners.com/insights/preview-environments-staging)
 
 Security & compliance:
 - [SOC 2 in 90 Days: The Engineering-Led Playbook](https://www.infinititechpartners.com/insights/soc-2-in-90-days)
@@ -102,6 +106,7 @@ Security & compliance:
 - [Audit Logging for Enterprise SaaS: What Buyers Actually Require](https://www.infinititechpartners.com/insights/audit-logging-enterprise-saas)
 - [Production Access: Who Can Touch the Database at 2am](https://www.infinititechpartners.com/insights/production-access-control)
 - [Security Questionnaires: How to Stop Losing Two Weeks Per Deal](https://www.infinititechpartners.com/insights/security-questionnaires-trust-center)
+- [Penetration Testing for SaaS: How to Buy a Test That Finds Something](https://www.infinititechpartners.com/insights/penetration-testing-saas)
 
 ## Proof of work (case studies)
 
