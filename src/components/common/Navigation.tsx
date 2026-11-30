@@ -1,8 +1,10 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { createPortal } from "react-dom";
-import { MagneticButton } from "@/components/ui";
+import { Logo } from "@/components/brand";
 import { navItems } from "@/data/data";
+
+const isActive = (pathname: string, href: string) =>
+  href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
 
 export const Navigation = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -14,7 +16,7 @@ export const Navigation = () => {
     const update = () => {
       rafId = null;
       setScrolled((prev) => {
-        const next = window.scrollY > 50;
+        const next = window.scrollY > 8;
         return next === prev ? prev : next;
       });
     };
@@ -35,94 +37,92 @@ export const Navigation = () => {
     window.scrollTo(0, 0);
   }, [location.pathname]);
 
-  // Prevent body scroll when mobile menu is open
+  // Prevent body scroll when the mobile menu is open
   useEffect(() => {
-    if (mobileOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
+    document.body.style.overflow = mobileOpen ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
     };
   }, [mobileOpen]);
 
-  const mobileMenu = mobileOpen
-    ? createPortal(
-        <div className="mobile-menu-overlay">
-          <div className="mobile-menu-content">
-            {navItems.map((item, i) => (
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [mobileOpen]);
+
+  // The logo already links home, so the desktop bar skips the "Home" item.
+  const desktopItems = navItems.filter((item) => item.href !== "/");
+
+  return (
+    <header className={`ip-nav ${scrolled ? "is-scrolled" : ""} ${mobileOpen ? "is-open" : ""}`}>
+      <div className="ip-nav-inner">
+        <Link to="/" className="ip-nav-logo" aria-label="Infinititech Partners, home">
+          <Logo />
+        </Link>
+
+        <nav className="ip-nav-links" aria-label="Main">
+          {desktopItems.map((item) => (
+            <Link
+              key={item.href}
+              to={item.href}
+              className={`ip-nav-link ${isActive(location.pathname, item.href) ? "is-active" : ""}`}
+              aria-current={isActive(location.pathname, item.href) ? "page" : undefined}
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="ip-nav-actions">
+          <Link to="/payment" className="ip-nav-link ip-nav-pay">
+            Pay Now
+          </Link>
+          <Link to="/contact" className="ip-btn ip-btn--primary ip-btn--sm">
+            Schedule consultation
+          </Link>
+        </div>
+
+        <button
+          type="button"
+          className="ip-nav-toggle"
+          onClick={() => setMobileOpen((open) => !open)}
+          aria-expanded={mobileOpen}
+          aria-controls="ip-mobile-menu"
+          aria-label={mobileOpen ? "Close menu" : "Open menu"}
+        >
+          <span />
+          <span />
+        </button>
+      </div>
+
+      {mobileOpen && (
+        <div className="ip-mobile-menu" id="ip-mobile-menu" data-lenis-prevent>
+          <nav aria-label="Mobile">
+            {navItems.map((item) => (
               <Link
-                key={i}
+                key={item.href}
                 to={item.href}
-                className={`mobile-menu-link ${location.pathname === item.href ? "active" : ""}`}
+                className={`ip-mobile-link ${isActive(location.pathname, item.href) ? "is-active" : ""}`}
                 onClick={() => setMobileOpen(false)}
               >
                 {item.label}
               </Link>
             ))}
-            <Link
-              to="/payment"
-              className="nav-cta-secondary-mobile"
-              onClick={() => setMobileOpen(false)}
-            >
+          </nav>
+          <div className="ip-mobile-actions">
+            <Link to="/contact" className="ip-btn ip-btn--primary" onClick={() => setMobileOpen(false)}>
+              Schedule consultation
+            </Link>
+            <Link to="/payment" className="ip-btn ip-btn--ghost" onClick={() => setMobileOpen(false)}>
               Pay Now
             </Link>
-            <Link
-              to="/contact"
-              className="nav-cta-mobile"
-              onClick={() => setMobileOpen(false)}
-            >
-              Let's Talk
-            </Link>
           </div>
-        </div>,
-        document.body
-      )
-    : null;
-
-  return (
-    <>
-      <nav className={`nav ${scrolled ? "scrolled" : ""} ${mobileOpen ? "mobile-open" : ""}`}>
-        <div className="nav-inner">
-          <Link to="/" className="nav-logo">
-            <span className="logo-symbol">∞</span>
-            <span className="logo-text">Infinititech</span>
-          </Link>
-
-          <div className="nav-links">
-            {navItems.map((item, i) => (
-              <Link
-                key={i}
-                to={item.href}
-                className={`nav-link ${location.pathname === item.href ? "active" : ""}`}
-              >
-                {item.label}
-              </Link>
-            ))}
-          </div>
-
-          <div className="nav-cta-group">
-            <Link to="/payment" className="nav-cta-secondary">
-              Pay Now
-            </Link>
-            <MagneticButton href="/contact" className="nav-cta">
-              Let's Talk
-            </MagneticButton>
-          </div>
-
-          <button
-            className={`nav-mobile-toggle ${mobileOpen ? "open" : ""}`}
-            onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label="Toggle menu"
-          >
-            <span />
-            <span />
-            <span />
-          </button>
         </div>
-      </nav>
-      {mobileMenu}
-    </>
+      )}
+    </header>
   );
 };

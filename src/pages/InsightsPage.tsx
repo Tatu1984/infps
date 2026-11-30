@@ -1,8 +1,9 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import { PageLayout } from "@/components/common/PageLayout";
-import { TiltCard, MagneticButton, ParallaxLayer } from "@/components/ui";
+import { PageHeader, PageCta } from "@/components/common";
 import { usePageMeta } from "@/hooks";
-import { getPublishedInsights } from "@/data/insights";
+import { getPublishedInsights, type Insight } from "@/data/insights";
+import "@/styles/pages/insights.css";
 
 const formatDate = (iso: string) =>
   new Date(iso).toLocaleDateString("en-US", {
@@ -10,6 +11,16 @@ const formatDate = (iso: string) =>
     month: "long",
     day: "numeric",
   });
+
+const ALL = "All";
+
+const PostMeta = ({ insight }: { insight: Insight }) => (
+  <p className="ip-ins-meta">
+    <span className="ip-label">{insight.category}</span>
+    <time dateTime={insight.publishedAt}>{formatDate(insight.publishedAt)}</time>
+    <span>{insight.readMinutes} min read</span>
+  </p>
+);
 
 export const InsightsPage = () => {
   usePageMeta({
@@ -21,53 +32,83 @@ export const InsightsPage = () => {
       "Infiniti Tech Partners newsletter, engineering newsletter, technology consulting newsletter, software cloud security AI newsletter, CTO newsletter",
   });
 
+  const [category, setCategory] = useState<string>(ALL);
+
+  const published = getPublishedInsights();
+  const categories = [ALL, ...Array.from(new Set(published.map((i) => i.category))).sort()];
+  const visible = category === ALL ? published : published.filter((i) => i.category === category);
+  const [lead, ...rest] = visible;
+
   return (
-    <PageLayout
-      tag="News Letter"
-      title="The Infiniti Tech"
-      titleAccent="News Letter"
-      description="Engineering-led writing on software, cloud, security and AI for growth-stage US and UK leaders. New editions added regularly — read the latest below."
-    >
-      <div className="section-container">
-        <div className="page-section">
-          <div className="insights-list">
-            {getPublishedInsights().map((insight) => (
-              <TiltCard key={insight.slug} className="insight-card">
-                <Link to={`/insights/${insight.slug}`} className="insight-card-link">
+    <div className="ip-page">
+      <PageHeader
+        tag="News Letter"
+        title="The Infiniti Tech News Letter"
+        lead="Engineering-led writing on software, cloud, security and AI for growth-stage US and UK leaders. New editions added regularly — read the latest below."
+      />
+
+      <section className="ip-section ip-section--tight">
+        <div className="ip-container">
+          <div className="ip-ins-filter" role="group" aria-label="Filter editions by topic">
+            {categories.map((name) => (
+              <button
+                key={name}
+                type="button"
+                className={`ip-ins-filter-btn ${category === name ? "is-active" : ""}`}
+                aria-pressed={category === name}
+                onClick={() => setCategory(name)}
+              >
+                {name}
+                <span>
+                  {name === ALL
+                    ? published.length
+                    : published.filter((i) => i.category === name).length}
+                </span>
+              </button>
+            ))}
+          </div>
+
+          {lead && (
+            <Link to={`/insights/${lead.slug}`} className="ip-ins-lead">
+              <span className="ip-shot ip-ins-lead-image">
+                <img src={lead.image} alt="" width={1200} height={630} />
+              </span>
+              <span className="ip-ins-lead-copy">
+                <PostMeta insight={lead} />
+                <h2>{lead.title}</h2>
+                <span className="ip-ins-lead-desc">{lead.description}</span>
+                <span className="ip-link">Read the latest edition</span>
+              </span>
+            </Link>
+          )}
+
+          <div className="ip-ins-grid">
+            {rest.map((insight) => (
+              <Link key={insight.slug} to={`/insights/${insight.slug}`} className="ip-ins-post">
+                <span className="ip-ins-post-image">
                   <img
                     src={insight.image}
-                    alt={insight.title}
-                    className="insight-card-image"
+                    alt=""
                     loading="lazy"
+                    decoding="async"
                     width={1200}
                     height={630}
                   />
-                  <div className="insight-card-meta">
-                    <span className="insight-category">{insight.category}</span>
-                    <span className="insight-read-time">{insight.readMinutes} min read</span>
-                  </div>
-                  <h2 className="insight-card-title">{insight.title}</h2>
-                  <p className="insight-card-description">{insight.description}</p>
-                  <div className="insight-card-footer">
-                    <span className="insight-date">{formatDate(insight.publishedAt)}</span>
-                    <span className="insight-cta">Read →</span>
-                  </div>
-                </Link>
-              </TiltCard>
+                </span>
+                <PostMeta insight={insight} />
+                <h2>{insight.title}</h2>
+                <span className="ip-ins-post-desc">{insight.description}</span>
+              </Link>
             ))}
           </div>
         </div>
+      </section>
 
-        <div className="page-cta-section">
-          <ParallaxLayer speed={0.1}>
-            <h2>Working on something we should write about?</h2>
-            <p>If your team is wrestling with a problem we have seen before, we usually have notes.</p>
-            <MagneticButton href="/contact" className="btn-primary">
-              Start a conversation
-            </MagneticButton>
-          </ParallaxLayer>
-        </div>
-      </div>
-    </PageLayout>
+      <PageCta
+        title="Working on something we should write about?"
+        text="If your team is wrestling with a problem we have seen before, we usually have notes."
+        action="Start a conversation"
+      />
+    </div>
   );
 };

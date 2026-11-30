@@ -1,7 +1,7 @@
 import { useState, FormEvent } from "react";
-import { PageLayout } from "@/components/common/PageLayout";
-import { ParallaxLayer, TiltCard, MagneticButton, Icon } from "@/components/ui";
+import { PageHeader, PageCta } from "@/components/common";
 import { usePageMeta, useBreadcrumb } from "@/hooks";
+import "@/styles/pages/tools.css";
 
 // Reuses the same Web3Forms inbox as the contact form; submissions are tagged
 // with lead_source so you can tell magnet leads from contact-form leads.
@@ -133,118 +133,122 @@ export const Soc2ChecklistPage = () => {
     }
   };
 
+  const totalItems = CHECKLIST.reduce((sum, group) => sum + group.items.length, 0);
+
   return (
-    <PageLayout
-      tag="Free Resource"
-      title="SOC 2 Readiness"
-      titleAccent="Checklist"
-      description="The 30-point checklist our engineers use to take growth-stage SaaS companies from zero controls to a SOC 2 Type I attestation — without buying a compliance platform first."
-    >
-      <div className="section-container">
-        <div className="page-section">
-          {!unlocked ? (
-            <div className="contact-grid">
-              <ParallaxLayer speed={0.1}>
-                <div className="resource-intro">
-                  <h2 className="insight-section-heading">What's inside</h2>
-                  <ul className="insight-section-list">
-                    <li>Every control auditors actually test, grouped into 6 work areas.</li>
-                    <li>The Type I vs Type II decision — and which one clears procurement fastest.</li>
-                    <li>The mistakes that stall most teams (and how to avoid buying tooling too early).</li>
-                    <li>A format you can print or save as a PDF and work through with your team.</li>
-                  </ul>
-                  <p className="insight-section-paragraph">
-                    Built by engineers who run SOC 2 as a 90-day engagement. Drop your
-                    email and the full checklist unlocks instantly on this page.
-                  </p>
-                </div>
-              </ParallaxLayer>
+    <div className="ip-page">
+      <PageHeader
+        tag="Free resource"
+        title="SOC 2 readiness checklist"
+        lead="The 30-point checklist our engineers use to take growth-stage SaaS companies from zero controls to a SOC 2 Type I attestation — without buying a compliance platform first."
+      />
 
-              <ParallaxLayer speed={0.15}>
-                <TiltCard className="contact-form-card">
-                  <h3 className="contact-form-title">Get the checklist</h3>
-                  <form className="contact-form" onSubmit={handleSubmit}>
-                    <input
-                      type="checkbox"
-                      name="botcheck"
-                      tabIndex={-1}
-                      autoComplete="off"
-                      style={{ display: "none" }}
-                      aria-hidden="true"
-                    />
-                    <div className="form-group">
-                      <label htmlFor="name">Name</label>
-                      <input type="text" id="name" name="name" placeholder="Your name" required />
-                    </div>
-                    <div className="form-group">
-                      <label htmlFor="email">Work email</label>
-                      <input type="email" id="email" name="email" placeholder="you@company.com" required />
-                    </div>
-                    <div className="form-group">
-                      <label htmlFor="company">Company</label>
-                      <input type="text" id="company" name="company" placeholder="Company name" />
-                    </div>
-                    {status === "error" && (
-                      <p className="contact-form-error" role="alert">{errorMsg}</p>
-                    )}
-                    <button
-                      type="submit"
-                      className="btn-primary submit-btn"
-                      disabled={status === "submitting"}
-                    >
-                      {status === "submitting" ? "Unlocking..." : "Unlock the checklist"}
-                      <svg viewBox="0 0 24 24" className="btn-arrow">
-                        <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" strokeWidth="2" fill="none" />
-                      </svg>
-                    </button>
-                    <p className="resource-privacy">
-                      No spam. We'll email you the checklist and occasionally share
-                      engineering playbooks. Unsubscribe anytime.
-                    </p>
-                  </form>
-                </TiltCard>
-              </ParallaxLayer>
+      {!unlocked ? (
+        <section className="ip-section ip-section--tight">
+          <div className="ip-container ip-split">
+            <div>
+              <h2 className="ip-h3">What's inside</h2>
+              <ul className="ip-list ip-list--check ip-list--rows ip-tool-inside">
+                <li>Every control auditors actually test, grouped into 6 work areas.</li>
+                <li>The Type I vs Type II decision — and which one clears procurement fastest.</li>
+                <li>The mistakes that stall most teams (and how to avoid buying tooling too early).</li>
+                <li>A format you can print or save as a PDF and work through with your team.</li>
+              </ul>
+              <p className="ip-tool-text">
+                Built by engineers who run SOC 2 as a 90-day engagement. Drop your
+                email and the full checklist unlocks instantly on this page.
+              </p>
+
+              <h3 className="ip-h4 ip-tool-areas-title">The 6 work areas</h3>
+              <ol className="ip-tool-areas">
+                {CHECKLIST.map((group) => (
+                  <li key={group.heading}>
+                    <span>{group.heading.replace(/^\d+\.\s*/, "")}</span>
+                    <span className="ip-muted">{group.items.length} checks</span>
+                  </li>
+                ))}
+              </ol>
             </div>
-          ) : (
-            <ParallaxLayer speed={0.1}>
-              <div className="resource-unlocked">
-                <div className="contact-form-success" role="status">
-                  <span className="contact-icon"><Icon name="check" /></span>
-                  <h4>Unlocked — here's your checklist.</h4>
-                  <p>We've also noted your details. Use the button below to print or save it as a PDF.</p>
-                </div>
 
-                <button className="btn-secondary" onClick={() => window.print()}>
-                  Print / Save as PDF
-                </button>
-
-                <article className="insight-article resource-checklist">
-                  {CHECKLIST.map((group) => (
-                    <section key={group.heading} className="insight-section">
-                      <h2 className="insight-section-heading">{group.heading}</h2>
-                      <ul className="insight-section-list">
-                        {group.items.map((item) => (
-                          <li key={item}>{item}</li>
-                        ))}
-                      </ul>
-                    </section>
-                  ))}
-                </article>
+            <aside className="ip-split-aside">
+              <div className="ip-card ip-tool-formcard">
+                <h2 className="ip-h4">Get the checklist</h2>
+                <form className="ip-form" onSubmit={handleSubmit}>
+                  <input
+                    type="checkbox"
+                    name="botcheck"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    style={{ display: "none" }}
+                    aria-hidden="true"
+                  />
+                  <div className="ip-field">
+                    <label htmlFor="name">Name</label>
+                    <input className="ip-input" type="text" id="name" name="name" placeholder="Your name" required />
+                  </div>
+                  <div className="ip-field">
+                    <label htmlFor="email">Work email</label>
+                    <input className="ip-input" type="email" id="email" name="email" placeholder="you@company.com" required />
+                  </div>
+                  <div className="ip-field">
+                    <label htmlFor="company">Company</label>
+                    <input className="ip-input" type="text" id="company" name="company" placeholder="Company name" />
+                  </div>
+                  {status === "error" && (
+                    <p className="ip-note ip-note--error" role="alert">{errorMsg}</p>
+                  )}
+                  <button
+                    type="submit"
+                    className="ip-btn ip-btn--primary"
+                    disabled={status === "submitting"}
+                  >
+                    {status === "submitting" ? "Unlocking..." : "Unlock the checklist"}
+                  </button>
+                  <p className="ip-field-hint">
+                    No spam. We'll email you the checklist and occasionally share
+                    engineering playbooks. Unsubscribe anytime.
+                  </p>
+                </form>
               </div>
-            </ParallaxLayer>
-          )}
-        </div>
+            </aside>
+          </div>
+        </section>
+      ) : (
+        <section className="ip-section ip-section--tight">
+          <div className="ip-container">
+            <div className="ip-tool-unlocked">
+              <div className="ip-note ip-note--ok" role="status">
+                <strong>Unlocked — here's your checklist.</strong> We've also noted your details.
+                Use the button to print it or save it as a PDF.
+              </div>
+              <button type="button" className="ip-btn ip-btn--ghost" onClick={() => window.print()}>
+                Print or save as PDF
+              </button>
+            </div>
 
-        <div className="page-cta-section">
-          <ParallaxLayer speed={0.1}>
-            <h2>Want this done, not just documented?</h2>
-            <p>We run SOC 2 Type I as a 90-day engineering engagement. Talk to a senior engineer.</p>
-            <MagneticButton href={BOOKING_URL} className="btn-primary">
-              Book a 30-min call
-            </MagneticButton>
-          </ParallaxLayer>
-        </div>
-      </div>
-    </PageLayout>
+            <article className="ip-tool-checklist">
+              <p className="ip-muted">{totalItems} checks across {CHECKLIST.length} work areas</p>
+              {CHECKLIST.map((group) => (
+                <section key={group.heading} className="ip-tool-group">
+                  <h2 className="ip-h3">{group.heading}</h2>
+                  <ul className="ip-tool-checks">
+                    {group.items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </section>
+              ))}
+            </article>
+          </div>
+        </section>
+      )}
+
+      <PageCta
+        title="Want this done, not just documented?"
+        text="We run SOC 2 Type I as a 90-day engineering engagement. Talk to a senior engineer."
+        action="Book a 30-min call"
+        href={BOOKING_URL}
+      />
+    </div>
   );
 };

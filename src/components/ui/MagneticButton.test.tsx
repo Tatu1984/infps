@@ -42,33 +42,16 @@ describe("MagneticButton", () => {
     expect(el).toHaveAttribute("href", "/about");
   });
 
-  it("applies translate(0px,0px) on mouse leave on non-touch device", async () => {
-    let rafCb: FrameRequestCallback | undefined;
-    vi.spyOn(window, "requestAnimationFrame").mockImplementation((cb) => {
-      rafCb = cb;
-      return 1;
-    });
-
+  it("does not move when the pointer passes over it", async () => {
     const { container } = wrap(<MagneticButton href="/x">test</MagneticButton>);
-    // Wait for isTouch effect to resolve
-    await act(async () => {});
-
     const btn = container.querySelector(".magnetic-button") as HTMLElement;
-    vi.spyOn(btn, "getBoundingClientRect").mockReturnValue({
-      left: 0, top: 0, width: 200, height: 50,
-      right: 200, bottom: 50, x: 0, y: 0, toJSON: () => {},
-    });
 
-    // Trigger a mousemove so position state is set
     await act(async () => {
       fireEvent.mouseMove(btn, { clientX: 50, clientY: 10 });
-      rafCb?.(0);
+      fireEvent.mouseLeave(btn);
     });
 
-    // Then leave — position resets to 0,0
-    await act(async () => { fireEvent.mouseLeave(btn); });
-
-    expect(btn.style.transform).toBe("translate(0px, 0px)");
+    expect(btn.style.transform).toBe("");
   });
 
   it("calls onClick handler when provided", () => {

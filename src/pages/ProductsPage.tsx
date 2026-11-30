@@ -1,9 +1,11 @@
 import { Link } from "react-router-dom";
-import { PageLayout } from "@/components/common/PageLayout";
-import { FloatingConstellation } from "@/components/effects";
-import { TiltCard, MagneticButton, Icon, ParallaxLayer, type IconName } from "@/components/ui";
+import { ArrowUpRight } from "lucide-react";
+import { PageHeader, PageCta } from "@/components/common";
+import { Icon, type IconName } from "@/components/ui";
 import { products } from "@/data/data";
 import { usePageMeta } from "@/hooks";
+import { getProductScreenshots } from "@/utils/screenshots";
+import "@/styles/pages/products.css";
 
 export const ProductsPage = () => {
   usePageMeta({
@@ -16,84 +18,82 @@ export const ProductsPage = () => {
   });
 
   return (
-    <>
-      <FloatingConstellation name="cygnus" />
-      <PageLayout
-        tag="Our Products"
-        title="Production-Ready"
-        titleAccent="Enterprise Solutions"
-        description="Production-ready enterprise solutions built with modern technologies—ready to deploy and scale."
-      >
-        <div className="section-container">
-          <div className="page-section">
-            <div className="products-grid-full">
-              {products.map((product, i) => (
-                <TiltCard key={i} className="product-card-full">
-                  <Link
-                    to={`/products/${product.slug}`}
-                    className="product-card-link"
-                  >
-                    <div
-                      className="product-visual-full"
-                      style={{ background: product.gradient }}
-                    >
-                      <div className="product-icon-wrapper">
-                        <Icon name={product.icon as IconName} size={48} />
-                      </div>
-                      <span className="product-category">
-                        {product.category}
-                      </span>
-                    </div>
-                    <div className="product-content-full">
-                      <span className="product-tagline">{product.tagline}</span>
-                      <h3 className="product-name-large">{product.name}</h3>
-                      <p className="product-desc-full">{product.desc}</p>
+    <div className="ip-page">
+      <PageHeader
+        tag="Our products"
+        title="Production-ready enterprise products"
+        lead="Production-ready enterprise solutions built with modern technologies—ready to deploy and scale."
+        meta={
+          <span>
+            <strong>{products.length}</strong> products, each one customizable to how your team works
+          </span>
+        }
+      />
 
-                      <div className="product-tech-stack">
-                        {product.technologies.map((tech, j) => (
-                          <span key={j} className="tech-tag">
-                            {tech}
-                          </span>
+      <section className="ip-section ip-section--tight">
+        <div className="ip-container">
+          <ul className="ip-prod-list">
+            {products.map((product) => {
+              const shot = getProductScreenshots(product.slug)[0];
+              return (
+                <li key={product.slug}>
+                  <Link to={`/products/${product.slug}`} className="ip-prod-row">
+                    <span className={`ip-prod-thumb ${shot ? "" : "ip-prod-thumb--empty"}`}>
+                      {shot ? (
+                        <img
+                          src={shot}
+                          alt={`${product.name} screenshot`}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      ) : (
+                        <Icon name={product.icon as IconName} size={44} />
+                      )}
+                    </span>
+
+                    <div className="ip-prod-body">
+                      <p className="ip-label">{product.category}</p>
+                      <h2 className="ip-prod-name">
+                        {product.name}
+                        <ArrowUpRight size={22} aria-hidden="true" />
+                      </h2>
+                      <p className="ip-prod-tagline">{product.tagline}</p>
+                      <p className="ip-prod-desc">{product.desc}</p>
+
+                      <div className="ip-prod-facts">
+                        <div>
+                          <h3>Highlights</h3>
+                          <p>{product.highlights}</p>
+                        </div>
+                        <div>
+                          <h3>Key features</h3>
+                          <ul className="ip-list">
+                            {product.features.map((feature) => (
+                              <li key={feature}>{feature}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      </div>
+
+                      <ul className="ip-tags ip-prod-tags" aria-label="Technologies">
+                        {product.technologies.map((tech) => (
+                          <li key={tech}>{tech}</li>
                         ))}
-                      </div>
-
-                      <div className="product-highlights">
-                        <span className="highlights-label">Highlights</span>
-                        <p className="highlights-text">{product.highlights}</p>
-                      </div>
-
-                      <div className="product-features-full">
-                        {product.features.map((f, j) => (
-                          <span key={j} className="feature-tag">
-                            {f}
-                          </span>
-                        ))}
-                      </div>
+                      </ul>
                     </div>
                   </Link>
-                </TiltCard>
-              ))}
-            </div>
-          </div>
-
-          <div className="page-section page-cta-section">
-            <ParallaxLayer speed={0.1}>
-              <div className="page-cta-content">
-                <h2 className="page-cta-title">
-                  Ready to Transform Your Business?
-                </h2>
-                <p className="page-cta-desc">
-                  Our products are production-ready and can be customized to fit
-                  your specific needs.
-                </p>
-                <MagneticButton href="/contact" className="btn-primary large">
-                  Get in Touch
-                </MagneticButton>
-              </div>
-            </ParallaxLayer>
-          </div>
+                </li>
+              );
+            })}
+          </ul>
         </div>
-      </PageLayout>
-    </>
+      </section>
+
+      <PageCta
+        title="Ready to transform your business?"
+        text="Our products are production-ready and can be customized to fit your specific needs."
+        action="Get in touch"
+      />
+    </div>
   );
 };

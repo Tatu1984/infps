@@ -10,7 +10,7 @@
 > 3. **Expert quotes / digital PR** (§6) — editorial links + credibility, ~30 min/week.
 > 4. **Guest posts** (§5) — highest effort; pick 1–2 per quarter.
 >
-> Reusable facts: **hello@infinititechpartners.com** · **+1 404 689 9006** · LinkedIn: `/company/infinititech-partners` · target market: growth-stage US & UK SaaS.
+> Reusable facts: **hello@infinititechpartners.com** · **+91 6291033969** · LinkedIn: `/company/infinititech-partners` · target market: growth-stage US & UK SaaS.
 
 ---
 

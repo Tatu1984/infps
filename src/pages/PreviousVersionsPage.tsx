@@ -1,83 +1,59 @@
+import "@/styles/pages/versions.css";
 import { Link } from "react-router-dom";
-import { PageLayout } from "@/components/common/PageLayout";
-import { FloatingConstellation } from "@/components/effects";
-import { TiltCard, ParallaxLayer, MagneticButton } from "@/components/ui";
+import { PageHeader, PageCta } from "@/components/common";
 import { versions } from "@/data/data";
 
 export const PreviousVersionsPage = () => {
   return (
-    <>
-      <FloatingConstellation name="orion" />
-      <PageLayout
-        tag="Version History"
-        title="Previous"
-        titleAccent="Versions"
-        description="Track the evolution of our website through different versions and updates."
-      >
-        <div className="section-container">
-          <div className="page-section m-0">
-            <div className="versions-grid">
-              {versions.map((version, i) => {
-                const CardContent = (
-                  <>
-                    {version.isLatest && (
-                      <span className="version-badge">Latest</span>
-                    )}
-                    <div className="version-header">
-                      <span className="version-number">{version.version}</span>
-                      <h3 className="version-title">{version.header}</h3>
-                    </div>
-                    <p className="version-description">{version.description}</p>
-                  </>
-                );
+    <div className="ip-page">
+      <PageHeader
+        tag="Version history"
+        title="Previous versions"
+        lead="Track the evolution of our website through different versions and updates."
+      />
 
-                return (
-                  <TiltCard
-                    key={i}
-                    className={`version-card ${version.isLatest ? "latest-version" : ""}`}
-                  >
-                    {version.link ? (
-                      version.link.startsWith("http") ? (
+      <section className="ip-section">
+        <div className="ip-container">
+          <ol className="ip-versions-list" reversed>
+            {versions.map((version) => {
+              const label = version.isLatest ? "Open the current site" : `Open ${version.version}`;
+              return (
+                <li key={version.version} className="ip-versions-item">
+                  <p className="ip-versions-number">
+                    {version.version}
+                    {version.isLatest && <span className="ip-versions-latest">Latest</span>}
+                  </p>
+                  <div>
+                    <h2 className="ip-h3">{version.header}</h2>
+                    <p className="ip-versions-desc">{version.description}</p>
+                    {version.link &&
+                      (version.link.startsWith("http") ? (
                         <a
                           href={version.link}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="version-card-link"
+                          className="ip-link"
                         >
-                          {CardContent}
+                          {label}
                         </a>
                       ) : (
-                        <Link to={version.link} className="version-card-link">
-                          {CardContent}
+                        <Link to={version.link} className="ip-link">
+                          {label}
                         </Link>
-                      )
-                    ) : (
-                      <div className="version-card-content">{CardContent}</div>
-                    )}
-                  </TiltCard>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="page-section page-cta-section">
-            <ParallaxLayer speed={0.1}>
-              <div className="page-cta-content">
-                <h2 className="page-cta-title">
-                  Ready to Build Something Great?
-                </h2>
-                <p className="page-cta-desc">
-                  We continuously improve and evolve. Let's discuss your next
-                  project.
-                </p>
-                <MagneticButton href="/contact" className="btn-primary large">
-                  Get in Touch
-                </MagneticButton>
-              </div>
-            </ParallaxLayer>
-          </div>
+                      ))}
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
         </div>
-      </PageLayout>
-    </>
+      </section>
+
+      <PageCta
+        title="Ready to build something great?"
+        text="We continuously improve and evolve. Let's discuss your next project."
+        action="Get in touch"
+      />
+    </div>
   );
 };

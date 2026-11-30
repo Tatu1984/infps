@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { X, CheckCircle2, Loader2 } from "lucide-react";
+import "@/styles/pages/products.css";
 
 interface DemoAccessModalProps {
   open: boolean;
@@ -200,7 +201,8 @@ export const DemoAccessModal = ({
 
   return createPortal(
     <div
-      className="demo-access-backdrop"
+      className="ip-prod-modal-backdrop"
+      data-lenis-prevent
       role="dialog"
       aria-modal="true"
       aria-labelledby="demo-access-title"
@@ -209,167 +211,173 @@ export const DemoAccessModal = ({
       }}
     >
       <div
-        className="demo-access-scroll"
+        className="ip-prod-modal-scroll"
         onMouseDown={(e) => {
           if (e.target === e.currentTarget) onClose();
         }}
       >
-        <div className="demo-access-modal">
-        <button
-          type="button"
-          className="demo-access-close"
-          aria-label="Close"
-          onClick={onClose}
-        >
-          <X size={20} />
-        </button>
+        <div className="ip-prod-modal">
+          <button
+            type="button"
+            className="ip-prod-modal-close"
+            aria-label="Close"
+            onClick={onClose}
+          >
+            <X size={20} aria-hidden="true" />
+          </button>
 
-        {!submitted ? (
-          <>
-            <div className="demo-access-header">
-              <span className="demo-access-tag">Demo Access</span>
-              <h2 id="demo-access-title" className="demo-access-title">
-                Request access to <span className="accent">{productName}</span>
-              </h2>
-              <p className="demo-access-desc">
-                Share a few details and our team will email you a private demo
-                link shortly.
-              </p>
-            </div>
-
-            <form className="demo-access-form" onSubmit={handleSubmit} noValidate>
-              <div className="demo-access-field">
-                <label htmlFor="da-name">
-                  Full name <span className="req">*</span>
-                </label>
-                <input
-                  id="da-name"
-                  ref={firstFieldRef}
-                  type="text"
-                  value={form.name}
-                  onChange={handleChange("name")}
-                  placeholder="Jane Doe"
-                  autoComplete="name"
-                  aria-invalid={!!errors.name}
-                />
-                {errors.name && (
-                  <span className="demo-access-error">{errors.name}</span>
-                )}
+          {!submitted ? (
+            <>
+              <div className="ip-prod-modal-head">
+                <p className="ip-label">Demo access</p>
+                <h2 id="demo-access-title">Request access to {productName}</h2>
+                <p>
+                  Share a few details and our team will email you a private demo
+                  link shortly.
+                </p>
               </div>
 
-              <div className="demo-access-field">
-                <label htmlFor="da-email">
-                  Email <span className="req">*</span>
-                </label>
-                <input
-                  id="da-email"
-                  type="email"
-                  value={form.email}
-                  onChange={handleChange("email")}
-                  placeholder="you@company.com"
-                  autoComplete="email"
-                  aria-invalid={!!errors.email}
-                />
-                {errors.email && (
-                  <span className="demo-access-error">{errors.email}</span>
-                )}
-              </div>
-
-              <div className="demo-access-field">
-                <label htmlFor="da-company">
-                  Company <span className="opt">(optional)</span>
-                </label>
-                <input
-                  id="da-company"
-                  type="text"
-                  value={form.company}
-                  onChange={handleChange("company")}
-                  placeholder="Acme Inc."
-                  autoComplete="organization"
-                />
-              </div>
-
-              <div className="demo-access-field">
-                <label htmlFor="da-mobile">
-                  Mobile number <span className="req">*</span>
-                </label>
-                <div className="demo-access-phone-row">
-                  <select
-                    className="demo-access-country"
-                    aria-label="Country code"
-                    value={form.countryCode}
-                    onChange={(e) =>
-                      setForm((prev) => ({
-                        ...prev,
-                        countryCode: e.target.value,
-                      }))
-                    }
-                  >
-                    {COUNTRY_CODES.map((c, i) => (
-                      <option key={`${c.code}-${c.name}-${i}`} value={c.code}>
-                        {c.flag} {c.name} ({c.code})
-                      </option>
-                    ))}
-                  </select>
+              <form className="ip-form" onSubmit={handleSubmit} noValidate>
+                <div className="ip-field">
+                  <label htmlFor="da-name">Full name</label>
                   <input
-                    id="da-mobile"
-                    type="tel"
-                    inputMode="tel"
-                    value={form.mobile}
-                    onChange={handleChange("mobile")}
-                    placeholder="555 123 4567"
-                    autoComplete="tel-national"
-                    aria-invalid={!!errors.mobile}
+                    id="da-name"
+                    ref={firstFieldRef}
+                    className="ip-input"
+                    type="text"
+                    value={form.name}
+                    onChange={handleChange("name")}
+                    placeholder="Jane Doe"
+                    autoComplete="name"
+                    required
+                    aria-invalid={!!errors.name}
+                    aria-describedby={errors.name ? "da-name-error" : undefined}
+                  />
+                  {errors.name && (
+                    <span id="da-name-error" className="ip-prod-modal-error">
+                      {errors.name}
+                    </span>
+                  )}
+                </div>
+
+                <div className="ip-field">
+                  <label htmlFor="da-email">Email</label>
+                  <input
+                    id="da-email"
+                    className="ip-input"
+                    type="email"
+                    value={form.email}
+                    onChange={handleChange("email")}
+                    placeholder="you@company.com"
+                    autoComplete="email"
+                    required
+                    aria-invalid={!!errors.email}
+                    aria-describedby={errors.email ? "da-email-error" : undefined}
+                  />
+                  {errors.email && (
+                    <span id="da-email-error" className="ip-prod-modal-error">
+                      {errors.email}
+                    </span>
+                  )}
+                </div>
+
+                <div className="ip-field">
+                  <label htmlFor="da-company">
+                    Company <span className="ip-prod-modal-opt">(optional)</span>
+                  </label>
+                  <input
+                    id="da-company"
+                    className="ip-input"
+                    type="text"
+                    value={form.company}
+                    onChange={handleChange("company")}
+                    placeholder="Acme Inc."
+                    autoComplete="organization"
                   />
                 </div>
-                {errors.mobile && (
-                  <span className="demo-access-error">{errors.mobile}</span>
+
+                <div className="ip-field">
+                  <label htmlFor="da-mobile">Mobile number</label>
+                  <div className="ip-prod-modal-phone">
+                    <select
+                      className="ip-input"
+                      aria-label="Country code"
+                      value={form.countryCode}
+                      onChange={(e) =>
+                        setForm((prev) => ({
+                          ...prev,
+                          countryCode: e.target.value,
+                        }))
+                      }
+                    >
+                      {COUNTRY_CODES.map((c, i) => (
+                        <option key={`${c.code}-${c.name}-${i}`} value={c.code}>
+                          {c.name} ({c.code})
+                        </option>
+                      ))}
+                    </select>
+                    <input
+                      id="da-mobile"
+                      className="ip-input"
+                      type="tel"
+                      inputMode="tel"
+                      value={form.mobile}
+                      onChange={handleChange("mobile")}
+                      placeholder="555 123 4567"
+                      autoComplete="tel-national"
+                      required
+                      aria-invalid={!!errors.mobile}
+                      aria-describedby={errors.mobile ? "da-mobile-error" : undefined}
+                    />
+                  </div>
+                  {errors.mobile && (
+                    <span id="da-mobile-error" className="ip-prod-modal-error">
+                      {errors.mobile}
+                    </span>
+                  )}
+                </div>
+
+                {submitError && (
+                  <div className="ip-note ip-note--error" role="alert">
+                    {submitError}
+                  </div>
                 )}
-              </div>
 
-              {submitError && (
-                <div className="demo-access-submit-error">{submitError}</div>
-              )}
+                <button
+                  type="submit"
+                  className="ip-btn ip-btn--primary"
+                  disabled={submitting}
+                >
+                  {submitting ? (
+                    <>
+                      <Loader2 size={18} className="ip-prod-spin" aria-hidden="true" />
+                      Submitting…
+                    </>
+                  ) : (
+                    "Request demo access"
+                  )}
+                </button>
 
-              <button
-                type="submit"
-                className="demo-access-submit"
-                disabled={submitting}
-              >
-                {submitting ? (
-                  <>
-                    <Loader2 size={18} className="spin" />
-                    Submitting…
-                  </>
-                ) : (
-                  "Request Demo Access"
-                )}
-              </button>
-
-              <p className="demo-access-note">
-                We respect your privacy. Your details are only used to grant
-                demo access.
+                <p className="ip-field-hint">
+                  We respect your privacy. Your details are only used to grant
+                  demo access.
+                </p>
+              </form>
+            </>
+          ) : (
+            <div className="ip-prod-modal-done">
+              <CheckCircle2 size={40} aria-hidden="true" />
+              <h2 id="demo-access-title">Request received</h2>
+              <p>
+                Thanks, <strong>{form.name.split(" ")[0]}</strong>. We'll email
+                demo access for <strong>{productName}</strong> to{" "}
+                <strong>{form.email}</strong> shortly.
               </p>
-            </form>
-          </>
-        ) : (
-          <div className="demo-access-success">
-            <CheckCircle2 size={48} className="demo-access-success-icon" />
-            <h2 className="demo-access-title">Request received</h2>
-            <p className="demo-access-desc">
-              Thanks, <strong>{form.name.split(" ")[0]}</strong>. We'll email
-              demo access for <strong>{productName}</strong> to{" "}
-              <strong>{form.email}</strong> shortly.
-            </p>
-            <button
-              type="button"
-              className="demo-access-submit"
-              onClick={onClose}
-            >
-              Done
-            </button>
-          </div>
-        )}
+              <button type="button" className="ip-btn ip-btn--primary" onClick={onClose}>
+                Done
+              </button>
+            </div>
+          )}
         </div>
       </div>
     </div>,

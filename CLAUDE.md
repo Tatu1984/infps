@@ -21,16 +21,13 @@ npm run preview  # Preview prod build
 
 ## Architecture
 
-**Marketing site for Infinititech Partners** - heavy animation focus, dark theme, custom cursor.
+**Marketing site for Infinititech Partners** - light theme in brand orange and white with a navy contrast colour; restrained motion.
 
 ### Component Layers
 
-1. **effects/** - Canvas-based visuals (ParticleField, AuroraBackground, CustomCursor, Constellation)
-   - ParticleField runs 300 particles with physics/connections per frame
-   - CustomCursor replaces OS cursor globally
+1. **effects/** - `ScrollProgress` is the only effect mounted. ParticleField, AuroraBackground, CustomCursor and Constellation are retired and no longer rendered
 
 2. **ui/** - Interactive primitives (SplitText, MagneticButton, TiltCard, ParallaxLayer, BlurText, Icon)
-   - All use IntersectionObserver or mouse tracking for animations
    - `Icon` component wraps Lucide icons - add new icons to `iconMap` in `Icon.tsx`
    - `SplitText` animates text character-by-character on scroll into view
 
@@ -52,17 +49,25 @@ npm run preview  # Preview prod build
 
 ### Styling
 
-- `styles/globals.css` - Tailwind + CSS variables + all custom animations
-- Design tokens: `--color-primary: #00ffcc`, `--color-secondary: #ff6b35`, `--color-accent: #667eea`, `--color-bg: #080c15`
-- Fonts: Clash Display (headings), Satoshi (body), JetBrains Mono (code)
+- `styles/globals.css` - Tailwind + CSS variables + legacy component styles (still used by inner pages)
+- `styles/theme.css` - the brand theme, imported after `globals.css`. `ip-` prefixed classes are the current design system (nav, footer, homepage sections, page header, buttons); the block at the end re-skins shared legacy classes
+- Brand tokens (in `theme.css`): `--ip-orange: #fa7a28`, `--ip-orange-ink: #c4500a` (orange for text on white, the brand orange fails contrast as small text), `--ip-navy: #0b1626`, `--ip-ink: #101828`, `--ip-mist: #f5f7fa`, `--ip-line: #e3e7ee`
+- Fonts: Red Hat Display (headings), Red Hat Text (body), loaded in `index.html`
+- Logo: `components/brand/Logo.tsx` (inline SVG infinity mark + wordmark); favicon is `public/favicon.svg`
 
 ### Key Patterns
 
-- Section headers use `section-header` div + `section-title` h2 + `SplitText` for animated text
-- Use `SplitText` with `className="accent"` for gradient-colored text
-- Wrap content in `ParallaxLayer` with `speed` prop for scroll parallax
-- Text starts invisible (`opacity: 0`) and animates in via `useInView` hook
-- **CRITICAL:** Page CTA sections (`.page-cta-section`) MUST wrap content in `<ParallaxLayer speed={0.1}>` - without it, text elements won't render. Use `<h2>` for title, not `<p>`
+- New sections: `ip-section` + `ip-container`, header in `ip-section-head` (h2 `ip-h2` left, lead paragraph right). Buttons are `ip-btn ip-btn--primary|ghost|navy`, text links are `ip-link`
+- Inner pages: `<div className="ip-page">` + `PageHeader` (tag, title, lead, back, meta, actions, aside) + `ip-section` blocks + `PageCta` (both in `components/common`). Shared parts (`ip-card`, `ip-ruled`, `ip-list`, `ip-stats`, `ip-split`, `ip-prose`, `ip-form`/`ip-input`, `ip-faq`, `ip-band`) are in the "Inner page kit" block of `theme.css`; page-specific styles go in `styles/pages/<page>.css`, imported by that page. Legal pages share `components/common/LegalLayout.tsx`
+- `PageLayout` and the legacy classes in `globals.css` are no longer used by any routed page; do not build new pages on them
+- `ParallaxLayer`, `TiltCard`, `MagneticButton` and `FloatingConstellation` are kept as static wrappers/no-ops for existing pages; do not add new motion through them
+- Motion (all off under `prefers-reduced-motion`, styles in the "Motion and feedback" block of `theme.css`):
+  - `effects/SmoothScroll` - Lenis wheel smoothing; scrollable overlays need `data-lenis-prevent`
+  - `effects/ScrollReveal` - below-the-fold content eases in once, by selector (`TARGETS` list); add new grid/list classes there, not per-page animation code. Skipped for automated browsers so the prerendered HTML is never hidden
+  - `effects/BackToTop`, the `RouteFade` wrapper in `App.tsx`, the hero loop diagram and the trust-bar count-up
+  - These three effects are imported by file path in `App.tsx` (not via the `effects` barrel) because `App.test.tsx` mocks the barrel
+- Data files carry per-item `gradient` strings; `theme.css` overrides those inline gradients with the brand tint, so new items do not need a meaningful gradient
+- `index.html` contains a static copy of the hero (`#ssr-hero`) for first paint; keep its text in sync with `heroContent`
 
 ### Data
 

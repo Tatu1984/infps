@@ -1,0 +1,253 @@
+/* Services listing, service detail and the legacy service pages. */
+
+/* ---- Listing: one row per practice ----------------------------------------- */
+
+.ip-svc-row {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(28px, 5vw, 72px);
+  padding: clamp(36px, 5vw, 64px) 0;
+  border-top: 1px solid var(--ip-line);
+}
+.ip-svc-row:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.ip-svc-row:last-child {
+  padding-bottom: 0;
+}
+.ip-svc-row h2 {
+  margin-top: 20px;
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.ip-svc-row-tagline {
+  margin-top: 10px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--ip-ink);
+}
+.ip-svc-row-desc {
+  margin-top: 12px;
+  line-height: 1.6;
+  color: var(--ip-slate);
+}
+.ip-svc-row-intro .ip-link {
+  margin-top: 24px;
+}
+.ip-svc-lists {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px clamp(24px, 4vw, 48px);
+}
+.ip-svc-lists h3,
+.ip-svc-sub {
+  margin-bottom: 14px;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  color: var(--ip-ink);
+}
+.ip-svc-lists .ip-list {
+  font-size: 0.9375rem;
+}
+.ip-svc-row .ip-stats {
+  margin-top: 32px;
+}
+.ip-svc-row .ip-stat dd {
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+}
+
+@media (max-width: 900px) {
+  .ip-svc-row {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 520px) {
+  .ip-svc-lists {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- Listing: case studies as scannable rows ------------------------------- */
+
+.ip-svc-work {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--ip-line);
+}
+.ip-svc-work a {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr) minmax(0, 16rem);
+  align-items: baseline;
+  gap: 6px 28px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--ip-line);
+  transition: background-color 0.18s ease;
+}
+.ip-svc-work a:hover h3 {
+  color: var(--ip-orange-ink);
+}
+.ip-svc-work h3 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.3;
+  transition: color 0.15s ease;
+}
+.ip-svc-work p {
+  margin-top: 4px;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--ip-slate);
+}
+.ip-svc-work-metric {
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: var(--ip-slate);
+}
+.ip-svc-work-metric strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ip-orange-ink);
+}
+
+@media (max-width: 820px) {
+  .ip-svc-work a {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- Detail ---------------------------------------------------------------- */
+
+.ip-svc-tagline {
+  display: block;
+  margin-bottom: 10px;
+  font-family: var(--font-display);
+  font-size: clamp(1.125rem, 1.8vw, 1.375rem);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--ip-ink);
+}
+
+.ip-svc-fit {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: start;
+  gap: clamp(28px, 5vw, 72px);
+}
+.ip-svc-fit h2 + p {
+  max-width: 34em;
+  margin-top: 14px;
+}
+.ip-svc-fit .ip-list--rows {
+  margin-top: 28px;
+}
+.ip-svc-outcomes h2 {
+  font-size: 1.375rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.ip-svc-outcomes .ip-list {
+  margin-top: 18px;
+  gap: 14px;
+  font-weight: 500;
+  color: var(--ip-ink);
+}
+
+.ip-svc-tech {
+  margin-top: clamp(32px, 4vw, 48px);
+}
+.ip-svc-tech .ip-tags {
+  margin: 0;
+}
+.ip-svc-tech .ip-tags li {
+  background: var(--ip-paper);
+  border: 1px solid var(--ip-line);
+  padding: 5px 12px;
+  font-size: 0.875rem;
+}
+
+/* Related case study: one wide link card. */
+.ip-svc-case {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 24px clamp(24px, 5vw, 64px);
+}
+.ip-svc-case h3 {
+  margin-top: 8px;
+  font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+}
+.ip-svc-case .ip-link {
+  margin-top: 20px;
+  font-size: 0.9375rem;
+}
+.ip-svc-case .ip-stats {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 0;
+}
+.ip-svc-case .ip-stat {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.ip-svc-case .ip-stat dd {
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+}
+
+/* Other practices: same cells as the homepage grid, three across. */
+.ip-services.ip-svc-others {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.ip-svc-others .ip-service h3 {
+  font-size: 1.1875rem;
+}
+
+@media (max-width: 900px) {
+  .ip-svc-fit,
+  .ip-svc-case {
+    grid-template-columns: 1fr;
+  }
+  .ip-services.ip-svc-others {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- Legacy service pages -------------------------------------------------- */
+
+.ip-svc-card-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.ip-svc-card .ip-list {
+  margin-top: 18px;
+  font-size: 0.9375rem;
+}
+.ip-svc-closing {
+  max-width: 44rem;
+  margin-top: clamp(28px, 4vw, 44px);
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--ip-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ip-svc-work a,
+  .ip-svc-work h3 {
+    transition: none;
+  }
+}
+
+/* Keep both strokes of the cross aligned when the list uses divided rows. */
+.ip-list--cross.ip-list--rows li::after {
+  top: calc(14px + 0.72em);
+}

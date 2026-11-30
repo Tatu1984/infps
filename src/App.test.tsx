@@ -35,7 +35,6 @@ describe("App routing", () => {
     render(<App />);
     expect(screen.getByTestId("navigation")).toBeInTheDocument();
     expect(screen.getByTestId("footer")).toBeInTheDocument();
-    expect(screen.getByTestId("particle-field")).toBeInTheDocument();
     expect(screen.getByTestId("scroll-progress")).toBeInTheDocument();
   });
 

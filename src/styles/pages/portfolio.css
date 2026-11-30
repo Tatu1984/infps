@@ -1,0 +1,205 @@
+/* Portfolio listing and project detail. */
+
+/* ---- Listing ---------------------------------------------------------------- */
+
+.ip-port-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--ip-line);
+}
+.ip-port-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) minmax(0, 4fr);
+  align-items: start;
+  gap: 16px clamp(24px, 4vw, 56px);
+  padding: clamp(28px, 4vw, 44px) 56px clamp(28px, 4vw, 44px) 0;
+  border-top: 1px solid var(--ip-line);
+  transition: background-color 0.18s ease;
+}
+.ip-port-row > .ip-label {
+  padding-top: 6px;
+  line-height: 1.4;
+}
+.ip-port-row-main h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+.ip-port-row-main p {
+  max-width: 38em;
+  margin-top: 10px;
+  line-height: 1.6;
+  color: var(--ip-slate);
+}
+.ip-port-row .ip-tags {
+  margin: 6px 0 0;
+}
+.ip-port-arrow {
+  position: absolute;
+  top: clamp(28px, 4vw, 44px);
+  right: 8px;
+  margin-top: 6px;
+  color: #98a2b3;
+  transition:
+    color 0.18s ease,
+    transform 0.18s ease;
+}
+.ip-port-row:hover .ip-port-arrow {
+  color: var(--ip-orange-ink);
+  transform: translate(2px, -2px);
+}
+.ip-port-row:hover h2 {
+  color: var(--ip-orange-ink);
+}
+
+@media (max-width: 900px) {
+  .ip-port-row {
+    grid-template-columns: 1fr;
+  }
+  .ip-port-row > .ip-label {
+    padding-top: 0;
+  }
+}
+
+/* ---- Detail ----------------------------------------------------------------- */
+
+.ip-port-subtitle {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: var(--ip-ink);
+}
+.ip-port-facts {
+  display: grid;
+  margin: 0;
+}
+.ip-port-facts > div {
+  padding: 16px 0;
+  border-top: 1px solid var(--ip-line);
+}
+.ip-port-facts > div:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.ip-port-facts > div:last-child {
+  padding-bottom: 0;
+}
+.ip-port-facts dt {
+  font-size: 0.875rem;
+  color: var(--ip-slate);
+}
+.ip-port-facts dd {
+  margin: 4px 0 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ip-ink);
+}
+.ip-port-facts .ip-tags {
+  margin: 8px 0 0;
+  font-family: var(--font-body);
+  letter-spacing: 0;
+}
+.ip-port-text {
+  max-width: 36em;
+  margin-top: 18px;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: #344054;
+}
+.ip-port-mission {
+  padding: clamp(24px, 3.4vw, 40px);
+  border-radius: 24px;
+}
+.ip-port-mission > p {
+  margin-top: 12px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.ip-port-mission .ip-list {
+  margin-top: 22px;
+  font-weight: 500;
+}
+.ip-port-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  align-items: start;
+  gap: 24px clamp(32px, 5vw, 72px);
+}
+.ip-port-cols .ip-list {
+  color: #344054;
+}
+.ip-port-results {
+  font-size: 1.0625rem;
+  font-weight: 500;
+}
+.ip-port-quote {
+  margin-top: clamp(32px, 4vw, 48px);
+}
+
+/* Challenge / solution pairs, laid out as a two-column table. */
+.ip-port-pairs {
+  border-bottom: 1px solid var(--ip-line);
+}
+.ip-port-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px clamp(24px, 5vw, 72px);
+  padding: 20px 0;
+  border-top: 1px solid var(--ip-line);
+  line-height: 1.55;
+}
+.ip-port-pair--head {
+  padding: 0 0 12px;
+  border-top: 0;
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--ip-slate);
+}
+.ip-port-pair p:first-child {
+  color: var(--ip-slate);
+}
+.ip-port-pair p:last-child {
+  font-weight: 500;
+  color: var(--ip-ink);
+}
+
+@media (max-width: 900px) {
+  .ip-port-cols {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .ip-port-pair--head {
+    display: none;
+  }
+  .ip-port-pair {
+    grid-template-columns: 1fr;
+  }
+  .ip-port-pair:nth-child(2) {
+    border-top-color: var(--ip-ink);
+  }
+  .ip-port-pair p::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 2px;
+    font-family: var(--font-display);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--ip-orange-ink);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ip-port-row,
+  .ip-port-arrow {
+    transition: none;
+  }
+}

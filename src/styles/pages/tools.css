@@ -1,0 +1,324 @@
+/* Free tools: SOC 2 readiness checklist and modernization ROI calculator. */
+
+.ip-tool-inside {
+  margin-top: 20px;
+}
+.ip-tool-text {
+  max-width: 40em;
+  margin-top: 22px;
+  line-height: 1.65;
+  color: var(--ip-slate);
+}
+.ip-tool-inline-link {
+  font-weight: 600;
+  color: var(--ip-orange-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ip-tool-formcard {
+  display: grid;
+  gap: 18px;
+  box-shadow: var(--ip-shadow);
+}
+.ip-tool-formcard .ip-btn {
+  width: 100%;
+}
+
+/* ---- SOC 2: the work areas preview ---- */
+
+.ip-tool-areas-title {
+  margin-top: clamp(32px, 4vw, 48px);
+}
+.ip-tool-areas {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: area;
+  border-top: 1px solid var(--ip-line);
+}
+.ip-tool-areas li {
+  counter-increment: area;
+  display: grid;
+  grid-template-columns: 2.25em minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--ip-line);
+  font-weight: 500;
+}
+.ip-tool-areas li::before {
+  content: counter(area, decimal-leading-zero);
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ip-orange-ink);
+}
+.ip-tool-areas .ip-muted {
+  font-size: 0.9375rem;
+  font-weight: 400;
+}
+
+/* ---- SOC 2: the unlocked checklist ---- */
+
+.ip-tool-unlocked {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+}
+.ip-tool-unlocked .ip-note {
+  flex: 1 1 320px;
+}
+.ip-tool-checklist {
+  max-width: 52rem;
+  margin-top: clamp(28px, 4vw, 44px);
+}
+.ip-tool-group {
+  margin-top: clamp(28px, 4vw, 44px);
+  padding-top: 22px;
+  border-top: 2px solid var(--ip-ink);
+}
+.ip-tool-checks {
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ip-tool-checks li {
+  position: relative;
+  padding: 13px 0 13px 34px;
+  border-bottom: 1px solid var(--ip-line);
+  line-height: 1.55;
+}
+/* An empty box to tick on paper. */
+.ip-tool-checks li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: calc(13px + 0.2em);
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid #98a2b3;
+  border-radius: 4px;
+}
+
+/* ---- ROI calculator ---- */
+
+.ip-tool-roi {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: start;
+  gap: clamp(32px, 5vw, 72px);
+}
+.ip-tool-roi-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+.ip-tool-reset {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--ip-orange-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.ip-tool-fields {
+  margin-top: 16px;
+  border-top: 1px solid var(--ip-line);
+}
+.ip-tool-field {
+  display: grid;
+  gap: 8px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--ip-line);
+}
+.ip-tool-field-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+.ip-tool-field-head label {
+  font-weight: 600;
+  line-height: 1.35;
+}
+.ip-tool-field-head output {
+  flex: none;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ip-orange-ink);
+}
+.ip-tool-slider {
+  width: 100%;
+  height: 24px;
+  margin: 0;
+  background: transparent;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+.ip-tool-slider::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 3px;
+  background: #d9dee7;
+}
+.ip-tool-slider::-moz-range-track {
+  height: 6px;
+  border-radius: 3px;
+  background: #d9dee7;
+}
+.ip-tool-slider::-moz-range-progress {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--ip-orange);
+}
+.ip-tool-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  margin-top: -7px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: var(--ip-orange);
+  box-shadow: 0 0 0 1px var(--ip-orange-ink), 0 2px 6px rgba(16, 24, 40, 0.2);
+}
+.ip-tool-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: var(--ip-orange);
+  box-shadow: 0 0 0 1px var(--ip-orange-ink), 0 2px 6px rgba(16, 24, 40, 0.2);
+}
+.ip-tool-slider:focus-visible {
+  outline: 2px solid var(--ip-orange-ink);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.ip-tool-results {
+  position: sticky;
+  top: calc(var(--ip-nav-h) + 24px);
+  padding: clamp(24px, 3.4vw, 40px);
+  border-radius: 24px;
+  background: var(--ip-navy);
+  color: #fff;
+}
+.ip-tool-results-label {
+  font-size: 0.9375rem;
+  color: rgba(255, 255, 255, 0.78);
+}
+.ip-tool-results-value {
+  margin-top: 6px;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 3.75rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ip-orange);
+}
+.ip-tool-results-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 28px 0 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+.ip-tool-results-stats div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 4px;
+  padding: 16px 12px 16px 0;
+}
+.ip-tool-results-stats div + div {
+  padding-left: 14px;
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+}
+.ip-tool-results-stats dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.125rem, 1.9vw, 1.5rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ip-tool-results-stats dt {
+  font-size: 0.8125rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+.ip-tool-breakdown {
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9375rem;
+}
+.ip-tool-breakdown li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+  color: rgba(255, 255, 255, 0.78);
+}
+.ip-tool-breakdown li span:last-child {
+  flex: none;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+}
+.ip-tool-disclaimer {
+  margin-top: 18px;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+@media (max-width: 900px) {
+  .ip-tool-roi {
+    grid-template-columns: 1fr;
+  }
+  .ip-tool-results {
+    position: static;
+  }
+}
+
+@media (max-width: 520px) {
+  .ip-tool-results-stats {
+    grid-template-columns: 1fr;
+  }
+  .ip-tool-results-stats div {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 12px 0;
+  }
+  .ip-tool-results-stats div + div {
+    padding-left: 0;
+    border-left: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .ip-tool-results-stats dt {
+    font-size: 0.9375rem;
+  }
+}
+
+@media print {
+  .ip-nav,
+  .ip-footer,
+  .scroll-progress,
+  .ip-tool-unlocked,
+  .ip-page-hero + .ip-section ~ .ip-section {
+    display: none !important;
+  }
+}

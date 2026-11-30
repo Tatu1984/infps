@@ -1,0 +1,99 @@
+/* Legal pages: privacy policy, terms, refund policy. */
+
+.ip-legal {
+  display: grid;
+  grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(32px, 6vw, 88px);
+}
+
+.ip-legal-toc {
+  position: sticky;
+  top: calc(var(--ip-nav-h) + 24px);
+  max-height: calc(100vh - var(--ip-nav-h) - 48px);
+  overflow-y: auto;
+  padding-top: 18px;
+  border-top: 2px solid var(--ip-ink);
+}
+.ip-legal-toc h2 {
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.ip-legal-toc ol {
+  display: grid;
+  gap: 2px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: legal;
+}
+.ip-legal-toc li {
+  counter-increment: legal;
+}
+.ip-legal-toc a {
+  display: grid;
+  grid-template-columns: 1.75em minmax(0, 1fr);
+  padding: 6px 0;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: var(--ip-slate);
+  transition: color 0.15s ease;
+}
+.ip-legal-toc a::before {
+  content: counter(legal);
+  font-variant-numeric: tabular-nums;
+  color: #98a2b3;
+}
+.ip-legal-toc a:hover {
+  color: var(--ip-ink);
+}
+
+.ip-legal-body > section + section {
+  margin-top: 2.6em;
+  padding-top: 2.2em;
+  border-top: 1px solid var(--ip-line);
+}
+.ip-legal-body section > * + * {
+  margin-top: 1em;
+}
+.ip-legal-body h2 {
+  margin-top: 0;
+  font-size: clamp(1.3125rem, 2vw, 1.5rem);
+  /* Offset below the sticky nav comes from html { scroll-padding-top } in theme.css. */
+}
+.ip-legal-body h3 {
+  margin-top: 1.4em;
+  font-size: 1.0625rem;
+}
+.ip-legal-contact {
+  padding: 18px 20px;
+  border-radius: 10px;
+  background: var(--ip-mist);
+  line-height: 1.7;
+}
+
+@media (max-width: 900px) {
+  .ip-legal {
+    grid-template-columns: 1fr;
+  }
+  .ip-legal-toc {
+    position: static;
+    max-height: none;
+  }
+  .ip-legal-toc ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 24px;
+  }
+}
+@media (max-width: 520px) {
+  .ip-legal-toc ol {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ip-legal-toc a {
+    transition: none;
+  }
+}

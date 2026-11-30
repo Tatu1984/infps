@@ -1,6 +1,9 @@
-import { lazy, Suspense } from "react";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import { ParticleField, ScrollProgress } from "@/components/effects";
+import { lazy, Suspense, type ReactNode } from "react";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { ScrollProgress } from "@/components/effects";
+import { SmoothScroll } from "@/components/effects/SmoothScroll";
+import { ScrollReveal } from "@/components/effects/ScrollReveal";
+import { BackToTop } from "@/components/effects/BackToTop";
 import { Navigation, Footer } from "@/components/common";
 
 const HomePage = lazy(() => import("@/pages/HomePage").then((m) => ({ default: m.HomePage })));
@@ -32,15 +35,26 @@ const PageFallback = () => (
   </div>
 );
 
+/** Each page fades in briefly when the route changes. */
+const RouteFade = ({ children }: { children: ReactNode }) => {
+  const { pathname } = useLocation();
+  return (
+    <main key={pathname} className="ip-route">
+      {children}
+    </main>
+  );
+};
+
 const App = () => {
   return (
     <BrowserRouter>
       <div className="app">
-        <ParticleField />
+        <SmoothScroll />
+        <ScrollReveal />
         <ScrollProgress />
         <Navigation />
 
-        <main>
+        <RouteFade>
           <Suspense fallback={<PageFallback />}>
             <Routes>
               <Route path="/" element={<HomePage />} />
@@ -67,9 +81,10 @@ const App = () => {
               <Route path="/resources/application-modernization-roi-calculator" element={<ModernizationRoiPage />} />
             </Routes>
           </Suspense>
-        </main>
+        </RouteFade>
 
         <Footer />
+        <BackToTop />
       </div>
     </BrowserRouter>
   );

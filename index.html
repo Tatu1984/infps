@@ -2,7 +2,9 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate icon" type="image/png" href="/logo.png" />
+    <meta name="theme-color" content="#ffffff" />
     <link rel="alternate" type="application/rss+xml" title="Infiniti Tech Partners — Insights" href="https://www.infinititechpartners.com/rss.xml" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
@@ -15,10 +17,10 @@
     <link
       rel="preload"
       as="style"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600;700;800&family=Red+Hat+Text:wght@400;500;600;700&display=swap"
       onload="this.onload=null;this.rel='stylesheet'">
     <noscript>
-      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600;700;800&family=Red+Hat+Text:wght@400;500;600;700&display=swap">
     </noscript>
     <!-- Critical CSS so the page background, hero text and CTA paint
          immediately, before the main bundle is parsed. The <div id="ssr-hero">
@@ -26,14 +28,13 @@
          React mounts (see src/main.tsx). This drops LCP dramatically on
          slow networks because the largest text is in the initial HTML. -->
     <style>
-      html,body{margin:0;padding:0;background:#080c15;color:#fff;font-family:"Space Grotesk","SF Pro Display",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+      html,body{margin:0;padding:0;background:#fff;color:#101828;font-family:"Red Hat Text","SF Pro Text",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
       #root{min-height:100vh}
-      #ssr-hero{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#080c15;z-index:1;padding:24px;box-sizing:border-box}
-      #ssr-hero .ssr-inner{max-width:1100px;text-align:center}
-      #ssr-hero .ssr-badge{display:inline-block;padding:8px 16px;border:1px solid rgba(0,255,204,0.25);border-radius:999px;background:rgba(0,255,204,0.06);color:#00ffcc;font-size:13px;font-weight:500;margin-bottom:28px;letter-spacing:0.3px}
-      #ssr-hero .ssr-title{font-size:clamp(2.25rem,7vw,4.75rem);font-weight:700;line-height:1.05;letter-spacing:-0.02em;margin:0 0 24px}
-      #ssr-hero .ssr-title .accent{background:linear-gradient(135deg,#00ffcc 0%,#667eea 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
-      #ssr-hero .ssr-subtitle{font-size:clamp(1rem,2.2vw,1.25rem);line-height:1.6;color:rgba(255,255,255,0.78);max-width:720px;margin:0 auto}
+      #ssr-hero{position:fixed;inset:0;background:#fff;z-index:1;box-sizing:border-box;padding:calc(72px + clamp(40px,7vw,88px)) clamp(20px,4vw,40px) 24px}
+      #ssr-hero .ssr-inner{max-width:1160px;margin:0 auto}
+      #ssr-hero .ssr-title{max-width:11.5em;font-family:"Red Hat Display","SF Pro Display",system-ui,sans-serif;font-size:clamp(2.5rem,5.4vw,4.375rem);font-weight:800;line-height:1.03;letter-spacing:-0.035em;margin:0}
+      #ssr-hero .ssr-subtitle{font-size:clamp(1.0625rem,1.5vw,1.25rem);line-height:1.6;color:#5b6577;max-width:34em;margin:24px 0 0}
+      #ssr-hero .ssr-badge{display:block;margin-top:28px;padding-left:14px;border-left:3px solid #fa7a28;font-size:15px;font-weight:500}
       /* Once React mounts, main.tsx flips this attribute and the fallback
          fades out without yanking layout. */
       html[data-react-mounted="true"] #ssr-hero{opacity:0;pointer-events:none;transition:opacity 220ms ease}
@@ -88,7 +89,7 @@
           "description": "Enterprise technology consulting for growth-stage companies. Custom software, cloud infrastructure, cybersecurity and AI engineering — delivered as a fractional team.",
           "contactPoint": {
             "@type": "ContactPoint",
-            "telephone": "+1-404-689-9006",
+            "telephone": "+91-6291033969",
             "contactType": "sales",
             "email": "hello@infinititechpartners.com",
             "areaServed": ["US", "GB"],
@@ -173,15 +174,11 @@
          data-react-mounted attribute to fade this layer out. -->
     <div id="ssr-hero">
       <div class="ssr-inner">
-        <span class="ssr-badge">Trusted by 30+ Companies Across Healthcare, Logistics &amp; Government</span>
-        <h1 class="ssr-title">
-          Enterprise Technology<br>
-          <span class="accent">Consulting for</span><br>
-          Growth-Stage Companies
-        </h1>
+        <h1 class="ssr-title">Enterprise technology consulting for growth-stage companies</h1>
         <p class="ssr-subtitle">
           We help companies ship production-ready systems&mdash;from custom platforms to secure infrastructure&mdash;without building a 20-person engineering team.
         </p>
+        <span class="ssr-badge">Trusted by 30+ Companies Across Healthcare, Logistics &amp; Government</span>
       </div>
     </div>
     <div id="root"></div>

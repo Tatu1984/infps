@@ -1,4 +1,3 @@
-import { FloatingConstellation } from "@/components/effects";
 import { usePageMeta } from "@/hooks";
 import {
   HeroSectionNew,
@@ -24,7 +23,6 @@ export const HomePage = () => {
 
   return (
     <>
-      <FloatingConstellation name="orion" />
       <HeroSectionNew />
       <TrustBarSection />
       <ProblemSolutionSection />

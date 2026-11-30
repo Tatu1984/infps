@@ -1,0 +1,272 @@
+/* Payment page: topic, slot, pay. */
+
+.ip-pay-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ip-pay-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 0 18px;
+  padding-bottom: clamp(28px, 4vw, 44px);
+}
+/* The line that joins one step to the next. */
+.ip-pay-step:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 17px;
+  top: 40px;
+  bottom: 4px;
+  width: 2px;
+  background: var(--ip-line);
+}
+.ip-pay-step-num {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 2px solid var(--ip-ink);
+  border-radius: 50%;
+  background: var(--ip-paper);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ip-ink);
+}
+.ip-pay-step.is-done .ip-pay-step-num {
+  border-color: var(--ip-orange);
+  background: var(--ip-orange);
+  color: #fff;
+}
+.ip-pay-step.is-disabled .ip-pay-step-num {
+  border-color: #cfd5df;
+  color: #98a2b3;
+}
+.ip-pay-step-main h2 {
+  padding-top: 6px;
+}
+.ip-pay-step.is-disabled .ip-pay-step-main h2 {
+  color: #667085;
+}
+.ip-pay-step-body {
+  margin-top: 16px;
+}
+.ip-pay-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.ip-pay-select {
+  appearance: none;
+  padding-right: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23101828' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  cursor: pointer;
+}
+
+.ip-pay-hint {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--ip-slate);
+}
+.ip-pay-hint--error {
+  color: #9b1c14;
+}
+.ip-pay-hint a,
+.ip-pay-faq a {
+  font-weight: 600;
+  color: var(--ip-orange-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ip-pay code {
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: rgba(16, 24, 40, 0.07);
+  font-size: 0.875em;
+  overflow-wrap: anywhere;
+}
+
+.ip-pay-calendly {
+  overflow: hidden;
+  border: 1px solid var(--ip-line);
+  border-radius: var(--ip-radius);
+}
+.ip-pay-calendly .calendly-inline-widget {
+  min-width: 0 !important;
+}
+.ip-pay-booked {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 20px;
+}
+.ip-pay-textbtn {
+  flex: none;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--ip-orange-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.ip-note--ok .ip-pay-textbtn {
+  color: inherit;
+}
+
+.ip-pay-amount {
+  display: grid;
+  gap: 4px;
+  padding: 18px 0;
+  border-top: 1px solid var(--ip-line);
+  border-bottom: 1px solid var(--ip-line);
+}
+.ip-pay-amount-label,
+.ip-pay-amount-meta {
+  font-size: 0.9375rem;
+  color: var(--ip-slate);
+}
+.ip-pay-amount-value {
+  font-family: var(--font-display);
+  font-size: clamp(1.875rem, 3.4vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+}
+.ip-pay-amount + .ip-pay-hint {
+  margin-top: 14px;
+}
+.ip-pay-methods {
+  display: grid;
+  gap: 14px;
+  max-width: 480px;
+  margin-top: 22px;
+}
+
+.ip-pay-bank {
+  border: 1px solid var(--ip-line);
+  border-radius: 10px;
+}
+.ip-pay-bank-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 14px 16px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  color: var(--ip-ink);
+  cursor: pointer;
+}
+.ip-pay-bank-toggle span:last-child {
+  font-size: 1.25rem;
+  line-height: 1;
+  color: var(--ip-orange-ink);
+}
+.ip-pay-bank-body {
+  display: grid;
+  gap: 14px;
+  padding: 0 16px 16px;
+}
+.ip-pay-bank-details {
+  margin: 0;
+  border-top: 1px solid var(--ip-line);
+}
+.ip-pay-bank-details div {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 4px 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--ip-line);
+  font-size: 0.9375rem;
+}
+.ip-pay-bank-details dt {
+  color: var(--ip-slate);
+}
+.ip-pay-bank-details dd {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.ip-pay-status {
+  margin-left: 54px;
+}
+.ip-pay-status--warning {
+  border-color: #f2d48a;
+  background: #fff8e6;
+  color: #7a5200;
+}
+
+.ip-pay-gets {
+  margin-top: 14px;
+  font-size: 0.9375rem;
+}
+.ip-pay-faq {
+  margin: 12px 0 0;
+  border-top: 1px solid var(--ip-line);
+}
+.ip-pay-faq div {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--ip-line);
+}
+.ip-pay-faq dt {
+  font-weight: 600;
+}
+.ip-pay-faq dd {
+  margin: 4px 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--ip-slate);
+}
+.ip-pay-region {
+  margin-top: 14px;
+  font-size: 0.8125rem;
+  color: var(--ip-slate);
+}
+
+@media (max-width: 520px) {
+  .ip-pay-step {
+    grid-template-columns: 30px minmax(0, 1fr);
+    gap: 0 12px;
+  }
+  .ip-pay-step-num {
+    width: 30px;
+    height: 30px;
+    font-size: 0.875rem;
+  }
+  .ip-pay-step:not(:last-child)::before {
+    left: 14px;
+    top: 34px;
+  }
+  .ip-pay-step-main h2 {
+    padding-top: 3px;
+  }
+  .ip-pay-status {
+    margin-left: 0;
+  }
+  .ip-pay-bank-details div {
+    grid-template-columns: 1fr;
+  }
+}

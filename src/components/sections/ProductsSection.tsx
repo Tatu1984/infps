@@ -1,85 +1,43 @@
-import {
-  ParallaxLayer,
-  SplitText,
-  TiltCard,
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselPrevious,
-  CarouselNext,
-} from "@/components/ui";
-import { products } from "@/data/data";
 import { Link } from "react-router-dom";
+import { products } from "@/data/data";
+import { getProductScreenshots } from "@/utils/screenshots";
+
+const FEATURED_COUNT = 6;
 
 export const ProductsSection = () => {
-  return (
-    <section id="products" className="products">
-      <div className="section-container">
-        <ParallaxLayer speed={-0.2}>
-          <div className="section-header">
-            <span className="section-tag">Ready to Deploy</span>
-            <h2 className="section-title">
-              <SplitText text="Production-Ready" />
-              <br />
-              <SplitText text="Enterprise Platforms" className="accent" />
-            </h2>
-            <p className="section-subtitle" style={{ maxWidth: '600px', margin: '1rem auto 0', opacity: 0.7 }}>
-              Deploy in weeks, not months. Battle-tested platforms with live demos.
-            </p>
-          </div>
-        </ParallaxLayer>
+  const featured = products
+    .map((product) => ({ product, shot: getProductScreenshots(product.slug)[0] }))
+    .filter((entry) => Boolean(entry.shot))
+    .slice(0, FEATURED_COUNT);
 
-        <Carousel
-          opts={{
-            align: "start",
-            loop: true,
-          }}
-          className="w-full mx-auto"
-        >
-          <CarouselContent>
-            {products.map((product, i) => (
-              <CarouselItem key={i} className="md:basis-1/2 lg:basis-1/3 gap-6">
-                <div className="product-card-wrapper">
-                  <TiltCard className="product-card m-2">
-                    <Link to={`/products/${product.slug}`} className="product-card-link">
-                      <div
-                        className="product-visual"
-                        style={{ background: product.gradient }}
-                      >
-                        <div className="product-icon-3d">
-                          <div className="cube">
-                            <div className="cube-face front" />
-                            <div className="cube-face back" />
-                            <div className="cube-face right" />
-                            <div className="cube-face left" />
-                            <div className="cube-face top" />
-                            <div className="cube-face bottom" />
-                          </div>
-                        </div>
-                      </div>
-                      <div className="product-content">
-                        <span className="product-tagline">
-                          {product.tagline}
-                        </span>
-                        <h3 className="product-name">{product.name}</h3>
-                        <p className="product-desc">{product.desc}</p>
-                        <div className="product-features">
-                          {product.features.map((f, j) => (
-                            <span key={j} className="feature-tag">
-                              {f}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    </Link>
-                  </TiltCard>
-                </div>
-              </CarouselItem>
-            ))}
-          </CarouselContent>
-          <CarouselPrevious className="bg-transparent" />
-          <CarouselNext className="bg-transparent" />
-        </Carousel>
+  return (
+    <section id="products" className="ip-section ip-section--mist">
+      <div className="ip-container">
+        <header className="ip-section-head">
+          <h2 className="ip-h2">Platforms you can deploy in weeks</h2>
+          <p>
+            Production-ready enterprise products with live demos. Start from a
+            working system and tailor it to how your team operates.
+          </p>
+        </header>
+
+        <div className="ip-products">
+          {featured.map(({ product, shot }) => (
+            <Link key={product.slug} to={`/products/${product.slug}`} className="ip-product">
+              <span className="ip-product-shot">
+                <img src={shot} alt={`${product.name} screenshot`} loading="lazy" decoding="async" />
+              </span>
+              <h3>{product.name}</h3>
+              <p>{product.tagline}</p>
+            </Link>
+          ))}
+        </div>
+
+        <p className="ip-section-foot">
+          <Link to="/products" className="ip-link">
+            Browse all {products.length} products
+          </Link>
+        </p>
       </div>
     </section>
   );

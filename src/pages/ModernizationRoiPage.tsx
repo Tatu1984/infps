@@ -1,7 +1,8 @@
 import { useMemo, useState, FormEvent } from "react";
-import { PageLayout } from "@/components/common/PageLayout";
-import { ParallaxLayer, TiltCard, MagneticButton, Icon } from "@/components/ui";
+import { Link } from "react-router-dom";
+import { PageHeader, PageCta } from "@/components/common";
 import { usePageMeta, useBreadcrumb, useJsonLd } from "@/hooks";
+import "@/styles/pages/tools.css";
 
 // Same Web3Forms inbox as the contact form; tagged with lead_source so you can
 // tell calculator leads apart. The calculator itself is NOT gated — it's a
@@ -180,151 +181,138 @@ export const ModernizationRoiPage = () => {
   };
 
   return (
-    <PageLayout
-      tag="Free Tool"
-      title="Application Modernization"
-      titleAccent="ROI Calculator"
-      description="Estimate the annual savings, payback period and 3-year ROI of modernizing a legacy system. Move the sliders — the numbers update instantly. No signup."
-    >
-      <div className="section-container">
-        <div className="page-section">
-          <div className="roi-grid">
-            {/* Inputs */}
-            <ParallaxLayer speed={0.1}>
-              <TiltCard className="roi-card">
-                <h2 className="contact-form-title">Your scenario</h2>
-                <div className="roi-fields">
-                  {FIELDS.map((f) => (
-                    <div key={f.key} className="roi-field">
-                      <div className="roi-field-head">
-                        <label htmlFor={f.key}>{f.label}</label>
-                        <span className="roi-field-value">{fmtField(f.kind, inputs[f.key])}</span>
-                      </div>
-                      <input
-                        id={f.key}
-                        type="range"
-                        min={f.min}
-                        max={f.max}
-                        step={f.step}
-                        value={inputs[f.key]}
-                        onChange={(e) => set(f.key, e.currentTarget.valueAsNumber)}
-                        className="roi-slider"
-                      />
-                      <span className="roi-field-hint">{f.hint}</span>
+    <div className="ip-page">
+      <PageHeader
+        tag="Free tool"
+        title="Application modernization ROI calculator"
+        lead="Estimate the annual savings, payback period and 3-year ROI of modernizing a legacy system. Move the sliders — the numbers update instantly. No signup."
+      />
+
+      <section className="ip-section ip-section--tight">
+        <div className="ip-container ip-tool-roi">
+          {/* Inputs */}
+          <div>
+            <div className="ip-tool-roi-head">
+              <h2 className="ip-h3">Your scenario</h2>
+              <button type="button" className="ip-tool-reset" onClick={() => setInputs(DEFAULTS)}>
+                Reset to defaults
+              </button>
+            </div>
+            <div className="ip-tool-fields">
+              {FIELDS.map((f) => (
+                <div key={f.key} className="ip-tool-field">
+                  <div className="ip-tool-field-head">
+                    <label htmlFor={f.key}>{f.label}</label>
+                    <output htmlFor={f.key}>{fmtField(f.kind, inputs[f.key])}</output>
+                  </div>
+                  <input
+                    id={f.key}
+                    type="range"
+                    min={f.min}
+                    max={f.max}
+                    step={f.step}
+                    value={inputs[f.key]}
+                    onChange={(e) => set(f.key, e.currentTarget.valueAsNumber)}
+                    className="ip-tool-slider"
+                    aria-describedby={`${f.key}-hint`}
+                  />
+                  <span id={`${f.key}-hint`} className="ip-field-hint">{f.hint}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Results */}
+          <div className="ip-tool-results" aria-live="polite">
+            <p className="ip-tool-results-label">Estimated annual savings</p>
+            <p className="ip-tool-results-value">{usd(r.annualSavings)}</p>
+            <dl className="ip-tool-results-stats">
+              <div>
+                <dt>Payback period</dt>
+                <dd>{paybackLabel}</dd>
+              </div>
+              <div>
+                <dt>3-year ROI</dt>
+                <dd>{Math.round(r.roiPct)}%</dd>
+              </div>
+              <div>
+                <dt>3-year net gain</dt>
+                <dd>{usd(r.threeYearNet)}</dd>
+              </div>
+            </dl>
+            <ul className="ip-tool-breakdown">
+              <li><span>Maintenance drag today</span><span>{usd(r.maintenanceCostNow)}/yr</span></li>
+              <li><span>Engineering time reclaimed</span><span>{usd(r.annualLaborSavings)}/yr</span></li>
+              <li><span>Infrastructure savings</span><span>{usd(r.annualCloudSavings)}/yr</span></li>
+              <li><span>3-year cumulative savings</span><span>{usd(r.threeYearSavings)}</span></li>
+            </ul>
+            <p className="ip-tool-disclaimer">
+              Directional estimate based on your inputs — not a quote. The biggest
+              variable is how much maintenance drag the modernization actually removes;
+              we pressure-test that with you before any number goes in a business case.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Optional lead capture — emails the breakdown, never blocks the tool */}
+      <section className="ip-section ip-section--tight ip-section--mist">
+        <div className="ip-container ip-split">
+          <div>
+            <h2 className="ip-h3">What actually drives modernization ROI</h2>
+            <ul className="ip-list ip-list--rows ip-tool-inside">
+              <li>Reclaimed engineering time is usually the biggest lever — far bigger than infra savings. Most legacy drag is people, not servers.</li>
+              <li>Modernization rarely needs a big-bang rewrite. The lower-risk path is incremental — see our guide to the <Link className="ip-tool-inline-link" to="/insights/monolith-to-microservices-migration">strangler-pattern migration</Link>.</li>
+              <li>Infra savings compound when you right-size as you go — the levers in our <Link className="ip-tool-inline-link" to="/insights/aws-cost-optimization-saas">AWS cost optimization</Link> playbook.</li>
+              <li>Payback under ~18 months usually clears a CFO's bar; this tool shows where your scenario lands.</li>
+            </ul>
+          </div>
+
+          <aside className="ip-split-aside">
+            <div className="ip-card ip-tool-formcard">
+              {status === "success" ? (
+                <div className="ip-note ip-note--ok" role="status">
+                  <strong>On its way.</strong> We've got your scenario and will send a detailed
+                  breakdown — usually within one business day.
+                </div>
+              ) : (
+                <>
+                  <h2 className="ip-h4">Email me the full breakdown</h2>
+                  <form className="ip-form" onSubmit={handleSubmit}>
+                    <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" style={{ display: "none" }} aria-hidden="true" />
+                    <div className="ip-field">
+                      <label htmlFor="name">Name</label>
+                      <input className="ip-input" type="text" id="name" name="name" placeholder="Your name" required />
                     </div>
-                  ))}
-                </div>
-                <button type="button" className="btn-secondary roi-reset" onClick={() => setInputs(DEFAULTS)}>
-                  Reset to defaults
-                </button>
-              </TiltCard>
-            </ParallaxLayer>
-
-            {/* Results */}
-            <ParallaxLayer speed={0.15}>
-              <div className="roi-results">
-                <div className="roi-headline">
-                  <span className="roi-headline-label">Estimated annual savings</span>
-                  <span className="roi-headline-value">{usd(r.annualSavings)}</span>
-                </div>
-                <div className="roi-stats">
-                  <div className="roi-stat">
-                    <span className="roi-stat-value">{paybackLabel}</span>
-                    <span className="roi-stat-label">Payback period</span>
-                  </div>
-                  <div className="roi-stat">
-                    <span className="roi-stat-value">{Math.round(r.roiPct)}%</span>
-                    <span className="roi-stat-label">3-year ROI</span>
-                  </div>
-                  <div className="roi-stat">
-                    <span className="roi-stat-value">{usd(r.threeYearNet)}</span>
-                    <span className="roi-stat-label">3-year net gain</span>
-                  </div>
-                </div>
-                <ul className="roi-breakdown">
-                  <li><span>Maintenance drag today</span><span>{usd(r.maintenanceCostNow)}/yr</span></li>
-                  <li><span>Engineering time reclaimed</span><span>{usd(r.annualLaborSavings)}/yr</span></li>
-                  <li><span>Infrastructure savings</span><span>{usd(r.annualCloudSavings)}/yr</span></li>
-                  <li><span>3-year cumulative savings</span><span>{usd(r.threeYearSavings)}</span></li>
-                </ul>
-                <p className="roi-disclaimer">
-                  Directional estimate based on your inputs — not a quote. The biggest
-                  variable is how much maintenance drag the modernization actually removes;
-                  we pressure-test that with you before any number goes in a business case.
-                </p>
-              </div>
-            </ParallaxLayer>
-          </div>
+                    <div className="ip-field">
+                      <label htmlFor="email">Work email</label>
+                      <input className="ip-input" type="email" id="email" name="email" placeholder="you@company.com" required />
+                    </div>
+                    <div className="ip-field">
+                      <label htmlFor="company">Company</label>
+                      <input className="ip-input" type="text" id="company" name="company" placeholder="Company name" />
+                    </div>
+                    {status === "error" && <p className="ip-note ip-note--error" role="alert">{errorMsg}</p>}
+                    <button type="submit" className="ip-btn ip-btn--primary" disabled={status === "submitting"}>
+                      {status === "submitting" ? "Sending..." : "Send me the breakdown"}
+                    </button>
+                    <p className="ip-field-hint">
+                      We'll send your scenario plus a short, engineer-written breakdown. No spam; unsubscribe anytime.
+                    </p>
+                  </form>
+                </>
+              )}
+            </div>
+          </aside>
         </div>
+      </section>
 
-        {/* Optional lead capture — emails the breakdown, never blocks the tool */}
-        <div className="page-section">
-          <div className="roi-grid">
-            <ParallaxLayer speed={0.1}>
-              <div className="resource-intro">
-                <h2 className="insight-section-heading">What actually drives modernization ROI</h2>
-                <ul className="insight-section-list">
-                  <li>Reclaimed engineering time is usually the biggest lever — far bigger than infra savings. Most legacy drag is people, not servers.</li>
-                  <li>Modernization rarely needs a big-bang rewrite. The lower-risk path is incremental — see our guide to the <a className="insight-inline-link" href="/insights/monolith-to-microservices-migration">strangler-pattern migration</a>.</li>
-                  <li>Infra savings compound when you right-size as you go — the levers in our <a className="insight-inline-link" href="/insights/aws-cost-optimization-saas">AWS cost optimization</a> playbook.</li>
-                  <li>Payback under ~18 months usually clears a CFO's bar; this tool shows where your scenario lands.</li>
-                </ul>
-              </div>
-            </ParallaxLayer>
-
-            <ParallaxLayer speed={0.15}>
-              <TiltCard className="contact-form-card">
-                {status === "success" ? (
-                  <div className="contact-form-success" role="status">
-                    <span className="contact-icon"><Icon name="check" /></span>
-                    <h4>On its way.</h4>
-                    <p>We've got your scenario and will send a detailed breakdown — usually within one business day.</p>
-                  </div>
-                ) : (
-                  <>
-                    <h3 className="contact-form-title">Email me the full breakdown</h3>
-                    <form className="contact-form" onSubmit={handleSubmit}>
-                      <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" style={{ display: "none" }} aria-hidden="true" />
-                      <div className="form-group">
-                        <label htmlFor="name">Name</label>
-                        <input type="text" id="name" name="name" placeholder="Your name" required />
-                      </div>
-                      <div className="form-group">
-                        <label htmlFor="email">Work email</label>
-                        <input type="email" id="email" name="email" placeholder="you@company.com" required />
-                      </div>
-                      <div className="form-group">
-                        <label htmlFor="company">Company</label>
-                        <input type="text" id="company" name="company" placeholder="Company name" />
-                      </div>
-                      {status === "error" && <p className="contact-form-error" role="alert">{errorMsg}</p>}
-                      <button type="submit" className="btn-primary submit-btn" disabled={status === "submitting"}>
-                        {status === "submitting" ? "Sending..." : "Send me the breakdown"}
-                        <svg viewBox="0 0 24 24" className="btn-arrow">
-                          <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" strokeWidth="2" fill="none" />
-                        </svg>
-                      </button>
-                      <p className="resource-privacy">
-                        We'll send your scenario plus a short, engineer-written breakdown. No spam; unsubscribe anytime.
-                      </p>
-                    </form>
-                  </>
-                )}
-              </TiltCard>
-            </ParallaxLayer>
-          </div>
-        </div>
-
-        <div className="page-cta-section">
-          <ParallaxLayer speed={0.1}>
-            <h2>Want a real number for your system?</h2>
-            <p>We'll assess your legacy stack and put a defensible business case behind it. Talk to a senior engineer.</p>
-            <MagneticButton href={BOOKING_URL} className="btn-primary">
-              Book a 30-min call
-            </MagneticButton>
-          </ParallaxLayer>
-        </div>
-      </div>
-    </PageLayout>
+      <PageCta
+        title="Want a real number for your system?"
+        text="We'll assess your legacy stack and put a defensible business case behind it. Talk to a senior engineer."
+        action="Book a 30-min call"
+        href={BOOKING_URL}
+      />
+    </div>
   );
 };

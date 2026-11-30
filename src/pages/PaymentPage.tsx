@@ -4,12 +4,10 @@ import {
   PayPalScriptProvider,
   type ReactPayPalScriptOptions,
 } from "@paypal/react-paypal-js";
-import { PageLayout } from "@/components/common/PageLayout";
-import {
-  Icon,
-  CalendlyEmbed,
-  type CalendlyBooking,
-} from "@/components/ui";
+import { Link } from "react-router-dom";
+import { Check } from "lucide-react";
+import { PageHeader } from "@/components/common";
+import { CalendlyEmbed, type CalendlyBooking } from "@/components/ui";
 import { useUserCountry } from "@/hooks";
 import {
   CONSULTATION_DURATION_LABEL,
@@ -17,6 +15,7 @@ import {
   contactInfo,
   products,
 } from "@/data/data";
+import "@/styles/pages/payment.css";
 
 const DEFAULT_CURRENCY = "USD";
 const CUSTOM_VALUE = "__custom__";
@@ -124,52 +123,58 @@ export const PaymentPage = () => {
   };
 
   return (
-    <PageLayout
-      tag="Payment"
-      title="Book a"
-      titleAccent="Consultation"
-      description={`${CONSULTATION_DURATION_LABEL} consultation, USD ${CONSULTATION_FEE}. Pick a topic, schedule a slot, then pay to confirm.`}
-    >
-      <div className="section-container">
-        <div className="payment-grid">
-          <div className="payment-card">
-              <Step number={1} title="Tell us what you'd like to discuss" done={stepOneComplete}>
-                <div className="form-group">
-                  <label htmlFor="consultation-type">Topic</label>
-                  <select
-                    id="consultation-type"
-                    value={productSlug}
-                    onChange={(e) => setProductSlug(e.target.value)}
-                  >
-                    {products.map((p) => (
-                      <option key={p.slug} value={p.slug}>
-                        {p.name} — {p.tagline}
-                      </option>
-                    ))}
-                    <option value={CUSTOM_VALUE}>Custom consultation</option>
-                  </select>
-                </div>
+    <div className="ip-page ip-pay">
+      <PageHeader
+        tag="Payment"
+        title="Book a consultation"
+        lead={`${CONSULTATION_DURATION_LABEL} consultation, USD ${CONSULTATION_FEE}. Pick a topic, schedule a slot, then pay to confirm.`}
+      />
 
-                <div className="form-group">
-                  <label htmlFor="brief">
-                    Brief {isCustom ? "(required, min 10 chars)" : "(optional)"}
-                  </label>
-                  <textarea
-                    id="brief"
-                    rows={4}
-                    value={brief}
-                    onChange={(e) => setBrief(e.target.value)}
-                    placeholder={
-                      isCustom
-                        ? "Describe what you'd like to build, current stack, timeline, budget, anything else useful."
-                        : `Anything specific you'd like to cover about ${selectedProduct?.name ?? "this product"}? (optional)`
-                    }
-                  />
-                  {isCustom && !briefValid && (
-                    <span className="payment-hint payment-hint-error">
-                      Please add at least 10 characters describing your requirement.
-                    </span>
-                  )}
+      <section className="ip-section ip-section--tight">
+        <div className="ip-container ip-split">
+          <div>
+            <ol className="ip-pay-steps">
+              <Step number={1} title="Tell us what you'd like to discuss" done={stepOneComplete}>
+                <div className="ip-form">
+                  <div className="ip-field">
+                    <label htmlFor="consultation-type">Topic</label>
+                    <select
+                      id="consultation-type"
+                      className="ip-input ip-pay-select"
+                      value={productSlug}
+                      onChange={(e) => setProductSlug(e.target.value)}
+                    >
+                      {products.map((p) => (
+                        <option key={p.slug} value={p.slug}>
+                          {p.name} — {p.tagline}
+                        </option>
+                      ))}
+                      <option value={CUSTOM_VALUE}>Custom consultation</option>
+                    </select>
+                  </div>
+
+                  <div className="ip-field">
+                    <label htmlFor="brief">
+                      Brief {isCustom ? "(required, min 10 chars)" : "(optional)"}
+                    </label>
+                    <textarea
+                      id="brief"
+                      className="ip-input"
+                      rows={4}
+                      value={brief}
+                      onChange={(e) => setBrief(e.target.value)}
+                      placeholder={
+                        isCustom
+                          ? "Describe what you'd like to build, current stack, timeline, budget, anything else useful."
+                          : `Anything specific you'd like to cover about ${selectedProduct?.name ?? "this product"}? (optional)`
+                      }
+                    />
+                    {isCustom && !briefValid && (
+                      <span className="ip-pay-hint ip-pay-hint--error">
+                        Please add at least 10 characters describing your requirement.
+                      </span>
+                    )}
+                  </div>
                 </div>
               </Step>
 
@@ -180,34 +185,31 @@ export const PaymentPage = () => {
                 disabled={!stepOneComplete}
               >
                 {!stepOneComplete && (
-                  <p className="payment-hint">
-                    Complete step 1 to schedule.
-                  </p>
+                  <p className="ip-pay-hint">Complete step 1 to schedule.</p>
                 )}
                 {stepOneComplete && !calendlyUrl && (
-                  <p className="payment-hint payment-hint-error">
+                  <p className="ip-note ip-note--error">
                     Calendly URL is not configured. Set <code>VITE_CALENDLY_URL</code> in
                     your environment (e.g. <code>https://calendly.com/your-handle/consultation</code>)
                     to enable scheduling.
                   </p>
                 )}
                 {stepOneComplete && calendlyUrl && !booking && (
-                  <CalendlyEmbed
-                    url={calendlyUrl}
-                    height={680}
-                    onBooked={(b) => setBooking(b)}
-                  />
+                  <div className="ip-pay-calendly">
+                    <CalendlyEmbed
+                      url={calendlyUrl}
+                      height={680}
+                      onBooked={(b) => setBooking(b)}
+                    />
+                  </div>
                 )}
                 {booking && (
-                  <div className="payment-status payment-status-success">
-                    <Icon name="check" /> Slot reserved. You'll get a Calendly confirmation
-                    email shortly. Now complete payment to confirm the booking.
-                    <button
-                      type="button"
-                      className="copy-btn"
-                      style={{ marginLeft: "auto" }}
-                      onClick={() => setBooking(null)}
-                    >
+                  <div className="ip-note ip-note--ok ip-pay-booked">
+                    <span>
+                      Slot reserved. You'll get a Calendly confirmation email shortly. Now
+                      complete payment to confirm the booking.
+                    </span>
+                    <button type="button" className="ip-pay-textbtn" onClick={() => setBooking(null)}>
                       Reschedule
                     </button>
                   </div>
@@ -221,33 +223,31 @@ export const PaymentPage = () => {
                 disabled={!stepTwoComplete}
               >
                 {!stepTwoComplete && (
-                  <p className="payment-hint">
-                    Schedule a slot in step 2 to enable payment.
-                  </p>
+                  <p className="ip-pay-hint">Schedule a slot in step 2 to enable payment.</p>
                 )}
 
                 {stepTwoComplete && (
                   <>
-                    <div className="payment-amount-display">
-                      <span className="payment-amount-label">Amount due</span>
-                      <span className="payment-amount-value">
+                    <div className="ip-pay-amount">
+                      <span className="ip-pay-amount-label">Amount due</span>
+                      <span className="ip-pay-amount-value">
                         USD {CONSULTATION_FEE.toFixed(2)}
                       </span>
-                      <span className="payment-amount-meta">
-                        {CONSULTATION_DURATION_LABEL} • {consultationLabel}
+                      <span className="ip-pay-amount-meta">
+                        {CONSULTATION_DURATION_LABEL}, {consultationLabel}
                       </span>
                     </div>
 
                     {!paypalClientId && (
-                      <p className="payment-hint">
+                      <p className="ip-pay-hint">
                         PayPal is running in sandbox/test mode. Set
                         <code> VITE_PAYPAL_CLIENT_ID </code>
                         in your <code>.env</code> to enable live payments.
                       </p>
                     )}
 
-                    <div className="payment-methods">
-                      <h3 className="payment-method-title">Pay with PayPal</h3>
+                    <div className="ip-pay-methods">
+                      <h3 className="ip-h4">Pay with PayPal</h3>
                       <PayPalScriptProvider options={paypalOptions}>
                         <PayPalButtons
                           style={{ layout: "vertical", color: "blue", shape: "rect" }}
@@ -293,12 +293,12 @@ export const PaymentPage = () => {
                         />
                       )}
                       {geoStatus === "loading" && (
-                        <p className="payment-hint">
+                        <p className="ip-pay-hint">
                           Detecting region for additional options...
                         </p>
                       )}
                       {geoStatus === "error" && (
-                        <p className="payment-hint">
+                        <p className="ip-pay-hint">
                           Could not detect your region. If you are in the US or UK and would
                           like to pay by bank transfer, contact us at{" "}
                           <a href={`mailto:${contactInfo.email}`}>{contactInfo.email}</a>.
@@ -308,76 +308,71 @@ export const PaymentPage = () => {
                   </>
                 )}
               </Step>
+            </ol>
 
-              {status.kind === "submitting" && (
-                <div className="payment-status payment-status-info">
-                  <Icon name="clock" /> {status.message}
-                </div>
-              )}
-              {status.kind === "success" && (
-                <div className="payment-status payment-status-success">
-                  <Icon name="check" /> {status.message}
-                </div>
-              )}
-              {status.kind === "warning" && (
-                <div className="payment-status payment-status-warning">
-                  <Icon name="alert-circle" /> {status.message}
-                </div>
-              )}
-              {status.kind === "error" && (
-                <div className="payment-status payment-status-error">
-                  <Icon name="alert-circle" /> {status.message}
-                </div>
-              )}
-            </div>
+            {status.kind === "submitting" && (
+              <div className="ip-note ip-pay-status" role="status">{status.message}</div>
+            )}
+            {status.kind === "success" && (
+              <div className="ip-note ip-note--ok ip-pay-status" role="status">{status.message}</div>
+            )}
+            {status.kind === "warning" && (
+              <div className="ip-note ip-pay-status ip-pay-status--warning" role="alert">{status.message}</div>
+            )}
+            {status.kind === "error" && (
+              <div className="ip-note ip-note--error ip-pay-status" role="alert">{status.message}</div>
+            )}
+          </div>
 
-          <div className="payment-side-card">
-              <h3 className="payment-side-title">What you get</h3>
-              <ul className="payment-bullets">
+          <aside className="ip-split-aside ip-pay-aside">
+            <div className="ip-card ip-card--mist">
+              <h2 className="ip-h4">What you get</h2>
+              <ul className="ip-list ip-list--check ip-pay-gets">
                 <li>A {CONSULTATION_DURATION_LABEL} discovery / scoping call with our team.</li>
                 <li>A written summary and a recommended next-step proposal.</li>
                 <li>The fee is credited toward the engagement if we proceed together.</li>
               </ul>
+            </div>
 
-              <h3 className="payment-side-title" style={{ marginTop: 28 }}>
-                Payment FAQ
-              </h3>
-              <div className="payment-faq">
+            <div>
+              <h2 className="ip-h4">Payment FAQ</h2>
+              <dl className="ip-pay-faq">
                 <div>
-                  <h4>Why book before paying?</h4>
-                  <p>
+                  <dt>Why book before paying?</dt>
+                  <dd>
                     Scheduling first makes sure we have a time that works for you. Payment
                     confirms the booking — if we can't honor the slot, we refund in full.
-                  </p>
+                  </dd>
                 </div>
                 <div>
-                  <h4>What does the invoice look like?</h4>
-                  <p>
+                  <dt>What does the invoice look like?</dt>
+                  <dd>
                     A branded PDF invoice from Infinititech Partners is emailed to the address
                     PayPal has on file, immediately after payment.
-                  </p>
+                  </dd>
                 </div>
                 <div>
-                  <h4>Refund policy</h4>
-                  <p>
-                    Refunds are governed by our <a href="/refund-policy">Refund Policy</a>.
-                  </p>
+                  <dt>Refund policy</dt>
+                  <dd>
+                    Refunds are governed by our <Link to="/refund-policy">Refund Policy</Link>.
+                  </dd>
                 </div>
-              </div>
+              </dl>
               {geoStatus === "ready" && (country || ip) && (
-                <p className="payment-region-note">
+                <p className="ip-pay-region">
                   Detected region: <strong>{country ?? "—"}</strong>
                   {ip && (
                     <>
-                      {" • "}IP: <code>{ip}</code>
+                      {", "}IP: <code>{ip}</code>
                     </>
                   )}
                 </p>
               )}
             </div>
+          </aside>
         </div>
-      </div>
-    </PageLayout>
+      </section>
+    </div>
   );
 };
 
@@ -398,13 +393,21 @@ interface StepProps {
 }
 
 const Step = ({ number, title, done, disabled, children }: StepProps) => (
-  <section className={`payment-step${done ? " payment-step-done" : ""}${disabled ? " payment-step-disabled" : ""}`}>
-    <header className="payment-step-header">
-      <span className="payment-step-num">{done ? "✓" : number}</span>
-      <h2 className="payment-step-title">{title}</h2>
-    </header>
-    <div className="payment-step-body">{children}</div>
-  </section>
+  <li
+    className={`ip-pay-step${done ? " is-done" : ""}${disabled ? " is-disabled" : ""}`}
+    aria-disabled={disabled || undefined}
+  >
+    <span className="ip-pay-step-num" aria-hidden="true">
+      {done ? <Check size={16} strokeWidth={3} /> : number}
+    </span>
+    <div className="ip-pay-step-main">
+      <h2 className="ip-h4">
+        <span className="ip-pay-sr">Step {number}{done ? " (done)" : ""}: </span>
+        {title}
+      </h2>
+      <div className="ip-pay-step-body">{children}</div>
+    </div>
+  </li>
 );
 
 interface PayNowSectionProps {
@@ -431,60 +434,57 @@ const PayNowSection = ({ consultation, eventUri }: PayNowSectionProps) => {
   const reference = `${consultation}${eventUri ? ` • ${eventUri.split("/").pop()}` : ""}`;
 
   return (
-    <div className="paynow-block">
+    <div className="ip-pay-bank">
       <button
         type="button"
-        className={`paynow-toggle-btn${expanded ? " paynow-toggle-btn-open" : ""}`}
+        className="ip-pay-bank-toggle"
         onClick={() => setExpanded((v) => !v)}
         aria-expanded={expanded}
       >
-        <span className="paynow-toggle-label">
-          <Icon name="wallet" />
-          Pay Now — Bank Transfer (US / UK)
-        </span>
-        <span className="paynow-toggle-chevron">{expanded ? "−" : "+"}</span>
+        <span>Pay Now — Bank Transfer (US / UK)</span>
+        <span aria-hidden="true">{expanded ? "−" : "+"}</span>
       </button>
 
       {!expanded ? null : (
-        <>
-          <p className="payment-hint" style={{ marginTop: 12 }}>
+        <div className="ip-pay-bank-body">
+          <p className="ip-pay-hint">
             Send USD {CONSULTATION_FEE.toFixed(2)} via your bank using the details below, then
             email us the remittance advice and we'll confirm the booking and email your invoice
             within 1 business day.
           </p>
-      <dl className="bank-details">
-        {(
-          [
-            ["Beneficiary", BANK_DETAILS.beneficiary],
-            ["Bank", BANK_DETAILS.bankName],
-            ["Account Number", BANK_DETAILS.accountNumber],
-            ["Routing / Sort Code", BANK_DETAILS.routingNumber],
-            ["SWIFT / BIC", BANK_DETAILS.swift],
-            ["Payment Reference", reference],
-          ] as const
-        ).map(([label, value]) => (
-          <div key={label} className="bank-detail-row">
-            <dt>{label}</dt>
-            <dd>
-              <span>{value}</span>
-              <button
-                type="button"
-                className="copy-btn"
-                onClick={() => copy(label, value)}
-                aria-label={`Copy ${label}`}
-              >
-                {copied === label ? "Copied" : "Copy"}
-              </button>
-            </dd>
-          </div>
-        ))}
-      </dl>
-          <p className="payment-hint">
+          <dl className="ip-pay-bank-details">
+            {(
+              [
+                ["Beneficiary", BANK_DETAILS.beneficiary],
+                ["Bank", BANK_DETAILS.bankName],
+                ["Account Number", BANK_DETAILS.accountNumber],
+                ["Routing / Sort Code", BANK_DETAILS.routingNumber],
+                ["SWIFT / BIC", BANK_DETAILS.swift],
+                ["Payment Reference", reference],
+              ] as const
+            ).map(([label, value]) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>
+                  <span>{value}</span>
+                  <button
+                    type="button"
+                    className="ip-pay-textbtn"
+                    onClick={() => copy(label, value)}
+                    aria-label={`Copy ${label}`}
+                  >
+                    {copied === label ? "Copied" : "Copy"}
+                  </button>
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <p className="ip-pay-hint">
             Once your transfer is initiated, email{" "}
             <a href={`mailto:${contactInfo.email}`}>{contactInfo.email}</a> with the reference
             and amount so we can match it to your booking and send the invoice.
           </p>
-        </>
+        </div>
       )}
     </div>
   );

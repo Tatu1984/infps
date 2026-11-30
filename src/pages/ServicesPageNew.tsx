@@ -1,14 +1,15 @@
 import { Link } from "react-router-dom";
 import { serviceBuckets, caseStudies, trustMetrics } from "@/data/services-restructured";
-import { ArrowRight, Layers, Server, Shield, Brain, CheckCircle2 } from "lucide-react";
-import { ParallaxLayer } from "@/components/ui";
+import { Layers, Server, Shield, Brain } from "lucide-react";
+import { PageHeader, PageCta } from "@/components/common";
 import { usePageMeta } from "@/hooks";
+import "@/styles/pages/services.css";
 
 const iconMap: Record<string, React.ReactNode> = {
-  layers: <Layers size={32} />,
-  server: <Server size={32} />,
-  shield: <Shield size={32} />,
-  brain: <Brain size={32} />,
+  layers: <Layers aria-hidden="true" />,
+  server: <Server aria-hidden="true" />,
+  shield: <Shield aria-hidden="true" />,
+  brain: <Brain aria-hidden="true" />,
 };
 
 export const ServicesPageNew = () => {
@@ -22,147 +23,115 @@ export const ServicesPageNew = () => {
   });
 
   return (
-    <main className="services-page-new">
-      {/* Hero Section */}
-      <section className="page-hero services-hero">
-        <div className="page-hero-content">
-          <span className="page-hero-badge">Our Services</span>
-          <h1 className="page-hero-title">
-            Enterprise Technology Services
-          </h1>
-          <p className="page-hero-subtitle">
-            From custom platforms to secure infrastructure—we deliver production-ready systems
-            that help growing companies compete without building a 20-person engineering team.
-          </p>
+    <div className="ip-page">
+      <PageHeader
+        tag="Services"
+        title="Enterprise technology services"
+        lead="From custom platforms to secure infrastructure—we deliver production-ready systems that help growing companies compete without building a 20-person engineering team."
+        actions={
+          <>
+            <Link to="/contact" className="ip-btn ip-btn--primary">
+              Schedule consultation
+            </Link>
+            <Link to="/case-studies" className="ip-btn ip-btn--ghost">
+              View case studies
+            </Link>
+          </>
+        }
+      />
 
-          {/* Quick Stats */}
-          <div className="hero-stats">
-            {trustMetrics.map((metric, i) => (
-              <div key={i} className="hero-stat">
-                <span className="stat-value">{metric.value}</span>
-                <span className="stat-label">{metric.label}</span>
+      <section className="ip-section ip-section--tight" aria-label="Track record">
+        <div className="ip-container">
+          <dl className="ip-stats">
+            {trustMetrics.map((metric) => (
+              <div key={metric.label} className="ip-stat">
+                <dt>{metric.label}</dt>
+                <dd>{metric.value}</dd>
               </div>
             ))}
-          </div>
+          </dl>
         </div>
       </section>
 
-      {/* Services Grid */}
-      <section className="services-detail-section">
-        <div className="container">
-          {serviceBuckets.map((service, index) => (
-            <div
-              key={service.slug}
-              className={`service-detail-block ${index % 2 === 1 ? "reverse" : ""}`}
-            >
-              {/* Content Side */}
-              <div className="service-detail-content">
-                <div
-                  className="service-detail-icon"
-                  style={{ background: service.gradient }}
-                >
-                  {iconMap[service.icon]}
-                </div>
-
-                <h2 className="service-detail-title">{service.title}</h2>
-                <p className="service-detail-tagline">{service.tagline}</p>
-                <p className="service-detail-desc">{service.description}</p>
-
-                {/* Problems Solved */}
-                <div className="service-problems">
-                  <h4>Problems We Solve:</h4>
-                  <ul>
-                    {service.problemsSolved.slice(0, 3).map((problem, i) => (
-                      <li key={i}>
-                        <CheckCircle2 size={16} />
-                        <span>{problem}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <Link
-                  to={`/services/${service.slug}`}
-                  className="service-detail-cta"
-                >
-                  Explore {service.shortTitle} Services
-                  <ArrowRight size={18} />
+      <section className="ip-section ip-section--line">
+        <div className="ip-container">
+          {serviceBuckets.map((service) => (
+            <article key={service.slug} className="ip-svc-row" id={service.slug}>
+              <div className="ip-svc-row-intro">
+                <span className="ip-icon">{iconMap[service.icon]}</span>
+                <h2>{service.title}</h2>
+                <p className="ip-svc-row-tagline">{service.tagline}</p>
+                <p className="ip-svc-row-desc">{service.description}</p>
+                <Link to={`/services/${service.slug}`} className="ip-link">
+                  Explore {service.title}
                 </Link>
               </div>
 
-              {/* Outcomes Side */}
-              <div className="service-detail-outcomes">
-                <h4>Business Outcomes</h4>
-                <div className="outcomes-cards">
-                  {service.businessOutcomes.map((outcome, i) => (
-                    <div key={i} className="outcome-card">
-                      <CheckCircle2 size={20} className="outcome-check" />
-                      <span>{outcome}</span>
-                    </div>
-                  ))}
+              <div>
+                <div className="ip-svc-lists">
+                  <div>
+                    <h3>Problems we solve</h3>
+                    <ul className="ip-list ip-list--cross">
+                      {service.problemsSolved.slice(0, 3).map((problem) => (
+                        <li key={problem}>{problem}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div>
+                    <h3>Business outcomes</h3>
+                    <ul className="ip-list ip-list--check">
+                      {service.businessOutcomes.map((outcome) => (
+                        <li key={outcome}>{outcome}</li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
 
-                {/* Metrics */}
-                <div className="service-metrics">
-                  {service.metrics.map((metric, i) => (
-                    <div key={i} className="metric-item">
-                      <span className="metric-value">{metric.value}</span>
-                      <span className="metric-label">{metric.label}</span>
+                <dl className="ip-stats">
+                  {service.metrics.map((metric) => (
+                    <div key={metric.label} className="ip-stat">
+                      <dt>{metric.label}</dt>
+                      <dd>{metric.value}</dd>
                     </div>
                   ))}
-                </div>
+                </dl>
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </section>
 
-      {/* Case Studies Preview */}
-      <section className="services-case-studies">
-        <div className="container">
-          <h2 className="section-title">See Our Work in Action</h2>
-          <p className="section-subtitle">
-            Real projects with measurable results across industries
-          </p>
-          <div className="case-studies-preview">
+      <section className="ip-section ip-section--mist">
+        <div className="ip-container">
+          <header className="ip-section-head">
+            <h2 className="ip-h2">See our work in action</h2>
+            <p>Real projects with measurable results across industries.</p>
+          </header>
+
+          <ul className="ip-svc-work">
             {caseStudies.map((study) => (
-              <Link
-                key={study.slug}
-                to={`/case-studies/${study.slug}`}
-                className="case-preview-card"
-                style={{ background: study.gradient }}
-              >
-                <span className="preview-industry">{study.industry}</span>
-                <h3>{study.title}</h3>
-                <p>{study.subtitle}</p>
-                <div className="preview-outcome">
-                  <span className="outcome-highlight">{study.outcomes[0].metric}</span>
-                  <span>{study.outcomes[0].description}</span>
-                </div>
-              </Link>
+              <li key={study.slug}>
+                <Link to={`/case-studies/${study.slug}`}>
+                  <span className="ip-label">{study.industry}</span>
+                  <div>
+                    <h3>{study.title}</h3>
+                    <p>{study.subtitle}</p>
+                  </div>
+                  <span className="ip-svc-work-metric">
+                    <strong>{study.outcomes[0].metric}</strong>
+                    {study.outcomes[0].description}
+                  </span>
+                </Link>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="page-cta-section">
-        <div className="container">
-          <ParallaxLayer speed={0.1}>
-            <div className="page-cta-content">
-              <h2>Ready to Discuss Your Project?</h2>
-              <p>
-                Let's talk about your technology challenges and how we can help you build
-                systems that scale with your business.
-              </p>
-              <Link to="/contact" className="btn-primary-large">
-                Schedule a Consultation
-                <ArrowRight size={20} />
-              </Link>
-            </div>
-          </ParallaxLayer>
-        </div>
-      </section>
-    </main>
+      <PageCta
+        title="Ready to discuss your project?"
+        text="Let's talk about your technology challenges and how we can help you build systems that scale with your business."
+      />
+    </div>
   );
 };

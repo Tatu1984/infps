@@ -1,26 +1,12 @@
 import { ReactNode } from "react";
-import { useParallax } from "@/hooks";
 
 interface ParallaxLayerProps {
   children: ReactNode;
+  /** Kept for API compatibility; the layer no longer moves on scroll. */
   speed?: number;
   className?: string;
 }
 
-export const ParallaxLayer = ({
-  children,
-  speed = 0.5,
-  className = "",
-}: ParallaxLayerProps) => {
-  const [ref, offset] = useParallax(speed);
-
-  return (
-    <div
-      ref={ref}
-      className={`parallax-layer ${className}`}
-      style={{ transform: `translateY(${offset}px)` }}
-    >
-      {children}
-    </div>
-  );
-};
+export const ParallaxLayer = ({ children, className = "" }: ParallaxLayerProps) => (
+  <div className={`parallax-layer ${className}`}>{children}</div>
+);

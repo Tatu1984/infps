@@ -1,10 +1,10 @@
 import { useEffect, type ReactNode } from "react";
 import { useParams, Link, Navigate } from "react-router-dom";
-import { PageLayout } from "@/components/common/PageLayout";
-import { MagneticButton, ParallaxLayer } from "@/components/ui";
+import { PageHeader, PageCta } from "@/components/common";
 import { usePageMeta, useBreadcrumb } from "@/hooks";
 import { getInsight, getRelatedInsights } from "@/data/insights";
 import { getInsightFaqs } from "@/data/insight-faqs";
+import "@/styles/pages/insights.css";
 
 const SCHEMA_NODE_ID = "insight-jsonld";
 
@@ -25,7 +25,7 @@ const renderRichText = (text: string): ReactNode[] => {
   while ((m = LINK_RE.exec(text)) !== null) {
     if (m.index > last) nodes.push(text.slice(last, m.index));
     nodes.push(
-      <Link key={`${m.index}-${m[2]}`} to={m[2]} className="insight-inline-link">
+      <Link key={`${m.index}-${m[2]}`} to={m[2]} className="ip-ins-inline-link">
         {m[1]}
       </Link>
     );
@@ -136,97 +136,84 @@ export const InsightDetailPage = () => {
   const faqs = getInsightFaqs(insight.slug);
 
   return (
-    <PageLayout
-      tag={insight.category}
-      title={insight.title.split(":")[0]}
-      titleAccent={insight.title.split(":")[1]?.trim() || ""}
-      description={insight.description}
-    >
-      <div className="section-container">
-        <div className="page-section">
-          <ParallaxLayer speed={0.1}>
-            <div className="insight-detail-meta">
-              <span>{formatDate(insight.publishedAt)}</span>
-              <span aria-hidden="true">•</span>
-              <span>{insight.readMinutes} min read</span>
-              <span aria-hidden="true">•</span>
-              <span>By {insight.author}</span>
-            </div>
+    <div className="ip-page">
+      <PageHeader
+        back={{ href: "/insights", label: "All editions" }}
+        tag={insight.category}
+        title={insight.title}
+        lead={insight.description}
+        meta={
+          <>
+            <time dateTime={insight.publishedAt}>{formatDate(insight.publishedAt)}</time>
+            <span>{insight.readMinutes} min read</span>
+            <span>By {insight.author}</span>
+          </>
+        }
+      />
 
-            <img
-              src={insight.image}
-              alt={insight.title}
-              className="insight-detail-image"
-              width={1200}
-              height={630}
-            />
-
-            <article className="insight-article">
-              {insight.sections.map((section, i) => (
-                <section key={i} className="insight-section">
-                  {section.heading && (
-                    <h2 className="insight-section-heading">{section.heading}</h2>
-                  )}
-                  {Array.isArray(section.body) ? (
-                    <ul className="insight-section-list">
-                      {section.body.map((item, j) => (
-                        <li key={j}>{renderRichText(item)}</li>
-                      ))}
-                    </ul>
-                  ) : (
-                    <p className="insight-section-paragraph">
-                      {renderRichText(section.body)}
-                    </p>
-                  )}
-                </section>
-              ))}
-            </article>
-          </ParallaxLayer>
-        </div>
-
-        {faqs.length > 0 && (
-          <div className="page-section">
-            <h2 className="section-title">Frequently asked questions</h2>
-            <div className="insight-faq-list">
-              {faqs.map((faq, i) => (
-                <details key={i} className="insight-faq-item" open={i === 0}>
-                  <summary className="insight-faq-question">{faq.question}</summary>
-                  <p className="insight-faq-answer">{faq.answer}</p>
-                </details>
-              ))}
-            </div>
+      <section className="ip-section ip-section--tight">
+        <div className="ip-container ip-ins-article">
+          <div className="ip-shot ip-ins-hero-image">
+            <img src={insight.image} alt={insight.title} width={1200} height={630} />
           </div>
-        )}
 
-        {otherInsights.length > 0 && (
-          <div className="page-section">
-            <h2 className="section-title">Related reading</h2>
-            <div className="insights-list insights-list-compact">
+          <article className="ip-prose ip-ins-body">
+            {insight.sections.map((section, i) => (
+              <section key={i}>
+                {section.heading && <h2>{section.heading}</h2>}
+                {Array.isArray(section.body) ? (
+                  <ul>
+                    {section.body.map((item, j) => (
+                      <li key={j}>{renderRichText(item)}</li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className={i === 0 && !section.heading ? "ip-ins-intro" : undefined}>
+                    {renderRichText(section.body)}
+                  </p>
+                )}
+              </section>
+            ))}
+          </article>
+
+          {faqs.length > 0 && (
+            <div className="ip-ins-block">
+              <h2 className="ip-h3">Frequently asked questions</h2>
+              <div className="ip-faq ip-ins-faq">
+                {faqs.map((faq, i) => (
+                  <details key={i} open={i === 0}>
+                    <summary>{faq.question}</summary>
+                    <p>{faq.answer}</p>
+                  </details>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {otherInsights.length > 0 && (
+        <section className="ip-section ip-section--tight ip-section--mist">
+          <div className="ip-container">
+            <h2 className="ip-h3">Related reading</h2>
+            <div className="ip-grid ip-grid--3 ip-grid--roomy ip-ins-related">
               {otherInsights.map((other) => (
-                <Link
-                  key={other.slug}
-                  to={`/insights/${other.slug}`}
-                  className="insight-card-link insight-card-compact"
-                >
-                  <span className="insight-category">{other.category}</span>
+                <Link key={other.slug} to={`/insights/${other.slug}`} className="ip-ruled ip-ins-related-item">
+                  <span className="ip-label">{other.category}</span>
                   <h3>{other.title}</h3>
                   <p>{other.description}</p>
                 </Link>
               ))}
             </div>
           </div>
-        )}
+        </section>
+      )}
 
-        <div className="page-cta-section">
-          <ParallaxLayer speed={0.1}>
-            <h2>Have a related problem you're working on?</h2>
-            <p>Talk to a senior engineer — usually within one business day.</p>
-            <MagneticButton href="/contact" className="btn-primary">
-              Start a conversation
-            </MagneticButton>
-          </ParallaxLayer>
-        </div>
-      </div>
-    </PageLayout>
+      <PageCta
+        title="Have a related problem you're working on?"
+        text="Talk to a senior engineer — usually within one business day."
+        action="Start a conversation"
+      />
+    </div>
   );
 };

@@ -1,7 +1,8 @@
 import { useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
-import { PageLayout } from "@/components/common/PageLayout";
-import { TiltCard, MagneticButton, ParallaxLayer } from "@/components/ui";
+import "@/styles/pages/location.css";
+import { ArrowUpRight } from "lucide-react";
+import { PageHeader, PageCta } from "@/components/common";
 import { usePageMeta } from "@/hooks";
 import { getLocation } from "@/data/locations";
 
@@ -59,85 +60,89 @@ export const LocationPage = () => {
 
   if (!location) {
     return (
-      <PageLayout
-        tag="Locations"
-        title="Location"
-        titleAccent="Not Found"
-        description="We couldn't find that location. Try London or New York."
-      >
-        <div className="section-container">
-          <div className="page-section text-center">
-            <MagneticButton href="/contact" className="btn-primary">
-              Talk to us anyway
-            </MagneticButton>
-          </div>
-        </div>
-      </PageLayout>
+      <div className="ip-page">
+        <PageHeader
+          tag="Locations"
+          title="Location not found"
+          lead="We couldn't find that location. Try London or New York."
+          actions={
+            <>
+              <Link to="/locations/london" className="ip-btn ip-btn--ghost">
+                London
+              </Link>
+              <Link to="/locations/new-york" className="ip-btn ip-btn--ghost">
+                New York
+              </Link>
+              <Link to="/contact" className="ip-btn ip-btn--primary">
+                Talk to us anyway
+              </Link>
+            </>
+          }
+        />
+      </div>
     );
   }
 
   return (
-    <PageLayout
-      tag={`${location.city}, ${location.country}`}
-      title={location.headline.split(" in ")[0]}
-      titleAccent={`in ${location.city}`}
-      description={location.metaTeaser}
-    >
-      <div className="section-container">
-        <div className="page-section">
-          <ParallaxLayer speed={0.1}>
-            <div className="location-intro">
-              {location.intro.map((paragraph, i) => (
-                <p key={i} className="location-intro-paragraph">
-                  {paragraph}
-                </p>
-              ))}
-            </div>
-          </ParallaxLayer>
-        </div>
+    <div className="ip-page">
+      <PageHeader
+        tag={`${location.city}, ${location.country}`}
+        title={location.headline}
+        lead={location.metaTeaser}
+        actions={
+          <Link to="/contact" className="ip-btn ip-btn--primary">
+            Start a conversation
+          </Link>
+        }
+      />
 
-        <div className="page-section">
-          <ParallaxLayer speed={0.1}>
-            <h2 className="section-title">Industries we serve in {location.city}</h2>
-            <div className="location-industries">
+      <section className="ip-section">
+        <div className="ip-container ip-split">
+          <div className="ip-location-intro">
+            {location.intro.map((paragraph, i) => (
+              <p key={i}>{paragraph}</p>
+            ))}
+          </div>
+
+          <aside className="ip-location-industries">
+            <h2 className="ip-h4">Industries we serve in {location.city}</h2>
+            <ul className="ip-list ip-list--rows">
               {location.industries.map((industry) => (
-                <span key={industry} className="location-industry-pill">
-                  {industry}
-                </span>
+                <li key={industry}>{industry}</li>
               ))}
-            </div>
-          </ParallaxLayer>
+            </ul>
+          </aside>
         </div>
+      </section>
 
-        <div className="page-section">
-          <ParallaxLayer speed={0.1}>
-            <h2 className="section-title">What we deliver</h2>
-            <div className="location-pillars">
-              {location.servicePillars.map((pillar) => (
-                <TiltCard key={pillar.title} className="location-pillar-card">
-                  <h3>{pillar.title}</h3>
-                  <p>{pillar.description}</p>
-                  <Link to={pillar.href} className="location-pillar-link">
-                    Explore services →
-                  </Link>
-                </TiltCard>
-              ))}
-            </div>
-          </ParallaxLayer>
-        </div>
-
-        <div className="page-cta-section">
-          <ParallaxLayer speed={0.1}>
-            <h2>Have a project in {location.city}?</h2>
+      <section className="ip-section ip-section--mist">
+        <div className="ip-container">
+          <header className="ip-section-head">
+            <h2 className="ip-h2">What we deliver</h2>
             <p>
-              Talk to a senior engineer about your roadmap — typically within one business day.
+              The same four practices we run everywhere, delivered for{" "}
+              {location.city} teams by senior engineers.
             </p>
-            <MagneticButton href="/contact" className="btn-primary">
-              Start a conversation
-            </MagneticButton>
-          </ParallaxLayer>
+          </header>
+
+          <div className="ip-services">
+            {location.servicePillars.map((pillar) => (
+              <Link key={pillar.title} to={pillar.href} className="ip-service ip-location-pillar">
+                <h3>{pillar.title}</h3>
+                <p>{pillar.description}</p>
+                <span className="ip-link">Explore services</span>
+                <ArrowUpRight className="ip-service-arrow" size={22} aria-hidden="true" />
+              </Link>
+            ))}
+          </div>
         </div>
-      </div>
-    </PageLayout>
+      </section>
+
+      <PageCta
+        title={`Have a project in ${location.city}?`}
+        text="Talk to a senior engineer about your roadmap — typically within one business day."
+        action="Start a conversation"
+      />
+    </div>
   );
 };

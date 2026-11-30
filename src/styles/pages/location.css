@@ -1,0 +1,22 @@
+/* Location landing pages */
+
+.ip-location-intro {
+  max-width: 44rem;
+  font-size: clamp(1.0625rem, 1.5vw, 1.1875rem);
+  line-height: 1.7;
+  color: #344054;
+}
+.ip-location-intro p + p {
+  margin-top: 1.1em;
+}
+.ip-location-industries .ip-list {
+  margin-top: 16px;
+  font-weight: 500;
+}
+.ip-location-pillar h3 {
+  margin-top: 0;
+}
+.ip-location-pillar .ip-link {
+  margin-top: 20px;
+  font-size: 0.9375rem;
+}

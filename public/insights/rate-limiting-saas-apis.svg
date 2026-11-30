@@ -3,43 +3,43 @@
     <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
       <stop stop-color="#070b13"/><stop offset="0.55" stop-color="#0f0d12"/><stop offset="1" stop-color="#170f0b"/>
     </linearGradient>
-    <linearGradient id="acc" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff8f5e"/><stop offset="1" stop-color="#ff6b35"/></linearGradient>
-    <radialGradient id="g1" cx="0.80" cy="0.22" r="0.6"><stop stop-color="#ff6b35" stop-opacity="0.26"/><stop offset="1" stop-color="#ff6b35" stop-opacity="0"/></radialGradient>
-    <radialGradient id="g2" cx="0.10" cy="0.95" r="0.7"><stop stop-color="#ff8f5e" stop-opacity="0.14"/><stop offset="1" stop-color="#ff8f5e" stop-opacity="0"/></radialGradient>
-    <radialGradient id="panelGlow" cx="0.5" cy="0.3" r="0.8"><stop stop-color="#ff6b35" stop-opacity="0.14"/><stop offset="1" stop-color="#ff6b35" stop-opacity="0"/></radialGradient>
+    <linearGradient id="acc" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffa366"/><stop offset="1" stop-color="#fa7a28"/></linearGradient>
+    <radialGradient id="g1" cx="0.80" cy="0.22" r="0.6"><stop stop-color="#fa7a28" stop-opacity="0.26"/><stop offset="1" stop-color="#fa7a28" stop-opacity="0"/></radialGradient>
+    <radialGradient id="g2" cx="0.10" cy="0.95" r="0.7"><stop stop-color="#ffa366" stop-opacity="0.14"/><stop offset="1" stop-color="#ffa366" stop-opacity="0"/></radialGradient>
+    <radialGradient id="panelGlow" cx="0.5" cy="0.3" r="0.8"><stop stop-color="#fa7a28" stop-opacity="0.14"/><stop offset="1" stop-color="#fa7a28" stop-opacity="0"/></radialGradient>
     <pattern id="dots" width="34" height="34" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#ffffff" fill-opacity="0.05"/></pattern>
     <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffffff" stop-opacity="0.07"/><stop offset="1" stop-color="#ffffff" stop-opacity="0.012"/></linearGradient>
   </defs>
 
   <rect width="1200" height="630" fill="url(#bg)"/>
   <rect width="1200" height="630" fill="url(#dots)"/>
-  <circle cx="930" cy="150" r="430" fill="none" stroke="#ff6b35" stroke-opacity="0.10" stroke-width="1.5"/>
-  <circle cx="930" cy="150" r="300" fill="none" stroke="#ff6b35" stroke-opacity="0.07" stroke-width="1.5"/>
+  <circle cx="930" cy="150" r="430" fill="none" stroke="#fa7a28" stroke-opacity="0.10" stroke-width="1.5"/>
+  <circle cx="930" cy="150" r="300" fill="none" stroke="#fa7a28" stroke-opacity="0.07" stroke-width="1.5"/>
   <rect width="1200" height="630" fill="url(#g1)"/>
   <rect width="1200" height="630" fill="url(#g2)"/>
 
   <g transform="translate(716 119)">
-    <rect x="0" y="0" width="404" height="392" rx="30" fill="url(#glass)" stroke="#ff6b35" stroke-width="1.5" stroke-opacity="0.45"/>
+    <rect x="0" y="0" width="404" height="392" rx="30" fill="url(#glass)" stroke="#fa7a28" stroke-width="1.5" stroke-opacity="0.45"/>
     <rect x="0" y="0" width="404" height="392" rx="30" fill="url(#panelGlow)"/>
     <g transform="translate(38 40)"><text x="0" y="12" fill="#ffffff" fill-opacity="0.4" font-size="12" font-weight="600" letter-spacing="1.4" font-family="Space Grotesk, Segoe UI, Arial, sans-serif">TOKEN BUCKET · PER TENANT · COST</text></g>
     <g transform="translate(38 60)">
-      <rect x="4" y="130" width="22" height="40" rx="3" fill="#ffffff" fill-opacity="0.16"/><rect x="37" y="108" width="22" height="62" rx="3" fill="#ffffff" fill-opacity="0.16"/><rect x="70" y="136" width="22" height="34" rx="3" fill="#ffffff" fill-opacity="0.16"/><rect x="103" y="90" width="22" height="80" rx="3" fill="#ffffff" fill-opacity="0.16"/><rect x="103" y="52" width="22" height="38" rx="3" fill="#ff6b35" fill-opacity="0.75"/><rect x="136" y="90" width="22" height="80" rx="3" fill="#ffffff" fill-opacity="0.16"/><rect x="136" y="20" width="22" height="70" rx="3" fill="#ff6b35" fill-opacity="0.75"/><rect x="169" y="100" width="22" height="70" rx="3" fill="#ffffff" fill-opacity="0.16"/><rect x="202" y="124" width="22" height="46" rx="3" fill="#ffffff" fill-opacity="0.16"/><rect x="235" y="90" width="22" height="80" rx="3" fill="#ffffff" fill-opacity="0.16"/><rect x="235" y="38" width="22" height="52" rx="3" fill="#ff6b35" fill-opacity="0.75"/><rect x="268" y="112" width="22" height="58" rx="3" fill="#ffffff" fill-opacity="0.16"/><rect x="301" y="132" width="22" height="38" rx="3" fill="#ffffff" fill-opacity="0.16"/>
-      <path d="M 0 90 L 328 90" stroke="#ff8f5e" stroke-width="2" stroke-dasharray="6 5"/>
-      <text x="0" y="80" fill="#ff8f5e" font-size="12" font-weight="600"  font-family="Space Grotesk, Segoe UI, Arial, sans-serif">tenant limit</text>
+      <rect x="4" y="130" width="22" height="40" rx="3" fill="#ffffff" fill-opacity="0.16"/><rect x="37" y="108" width="22" height="62" rx="3" fill="#ffffff" fill-opacity="0.16"/><rect x="70" y="136" width="22" height="34" rx="3" fill="#ffffff" fill-opacity="0.16"/><rect x="103" y="90" width="22" height="80" rx="3" fill="#ffffff" fill-opacity="0.16"/><rect x="103" y="52" width="22" height="38" rx="3" fill="#fa7a28" fill-opacity="0.75"/><rect x="136" y="90" width="22" height="80" rx="3" fill="#ffffff" fill-opacity="0.16"/><rect x="136" y="20" width="22" height="70" rx="3" fill="#fa7a28" fill-opacity="0.75"/><rect x="169" y="100" width="22" height="70" rx="3" fill="#ffffff" fill-opacity="0.16"/><rect x="202" y="124" width="22" height="46" rx="3" fill="#ffffff" fill-opacity="0.16"/><rect x="235" y="90" width="22" height="80" rx="3" fill="#ffffff" fill-opacity="0.16"/><rect x="235" y="38" width="22" height="52" rx="3" fill="#fa7a28" fill-opacity="0.75"/><rect x="268" y="112" width="22" height="58" rx="3" fill="#ffffff" fill-opacity="0.16"/><rect x="301" y="132" width="22" height="38" rx="3" fill="#ffffff" fill-opacity="0.16"/>
+      <path d="M 0 90 L 328 90" stroke="#ffa366" stroke-width="2" stroke-dasharray="6 5"/>
+      <text x="0" y="80" fill="#ffa366" font-size="12" font-weight="600"  font-family="Space Grotesk, Segoe UI, Arial, sans-serif">tenant limit</text>
       <path d="M 0 171 L 328 171" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1.2"/>
       <text x="0" y="192" fill="#ffffff" fill-opacity="0.42" font-size="12" font-weight="500"  font-family="Space Grotesk, Segoe UI, Arial, sans-serif">bursts absorbed · sustained rate enforced</text>
     </g><g transform="translate(38 288)">
       <rect x="0" y="0" width="328" height="62" rx="16" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1.4"/>
-      <g transform="translate(34 31)"><rect x="-14" y="-12" width="28" height="24" rx="5" fill="none" stroke="url(#acc)" stroke-width="2.4"/><text x="0" y="5" text-anchor="middle" fill="#ff8f5e" font-size="11" font-weight="800" font-family="Space Grotesk, Segoe UI, Arial, sans-serif">429</text></g>
+      <g transform="translate(34 31)"><rect x="-14" y="-12" width="28" height="24" rx="5" fill="none" stroke="url(#acc)" stroke-width="2.4"/><text x="0" y="5" text-anchor="middle" fill="#ffa366" font-size="11" font-weight="800" font-family="Space Grotesk, Segoe UI, Arial, sans-serif">429</text></g>
       <text x="66" y="28" fill="#ffffff" fill-opacity="0.72" font-size="14" font-weight="700"  font-family="Space Grotesk, Segoe UI, Arial, sans-serif">429 + Retry-After</text>
       <text x="66" y="47" fill="#ffffff" fill-opacity="0.4" font-size="12" font-weight="500"  font-family="Space Grotesk, Segoe UI, Arial, sans-serif">shadow mode first, enforce second</text>
     </g>
   </g>
 
   <g transform="translate(80 96)">
-    <rect x="0" y="0" width="227" height="40" rx="20" fill="#ff6b35" fill-opacity="0.12" stroke="#ff6b35" stroke-opacity="0.5" stroke-width="1.2"/>
+    <rect x="0" y="0" width="227" height="40" rx="20" fill="#fa7a28" fill-opacity="0.12" stroke="#fa7a28" stroke-opacity="0.5" stroke-width="1.2"/>
     <circle cx="22" cy="20" r="4.5" fill="url(#acc)"/>
-    <text x="38" y="27" fill="#ff8f5e" font-size="19" font-weight="700" letter-spacing="2.5" font-family="Space Grotesk, Segoe UI, Arial, sans-serif">ENGINEERING</text>
+    <text x="38" y="27" fill="#ffa366" font-size="19" font-weight="700" letter-spacing="2.5" font-family="Space Grotesk, Segoe UI, Arial, sans-serif">ENGINEERING</text>
   </g>
   <text x="80" y="226" fill="#ffffff" font-size="50" font-weight="700" letter-spacing="-1" font-family="Space Grotesk, Segoe UI, Arial, sans-serif">Rate Limiting</text>
   <text x="80" y="286" fill="#ffffff" font-size="50" font-weight="700" letter-spacing="-1" font-family="Space Grotesk, Segoe UI, Arial, sans-serif">for SaaS APIs</text>
@@ -52,5 +52,5 @@
     <path d="M -18 0 C -18 -11 -6 -11 0 0 C 6 11 18 11 18 0 C 18 -11 6 -11 0 0 C -6 11 -18 11 -18 0 Z" fill="none" stroke="url(#acc)" stroke-width="5" stroke-linecap="round"/>
   </g>
   <text x="128" y="592" fill="#ffffff" fill-opacity="0.6" font-size="21" font-weight="700" letter-spacing="2.5" font-family="Space Grotesk, Segoe UI, Arial, sans-serif">INFINITI TECH PARTNERS</text>
-  <text x="1120" y="592" text-anchor="end" fill="#ff6b35" fill-opacity="0.8" font-size="19" font-weight="600" font-family="Space Grotesk, Segoe UI, Arial, sans-serif">infinititechpartners.com</text>
+  <text x="1120" y="592" text-anchor="end" fill="#fa7a28" fill-opacity="0.8" font-size="19" font-weight="600" font-family="Space Grotesk, Segoe UI, Arial, sans-serif">infinititechpartners.com</text>
 </svg>

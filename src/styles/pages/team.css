@@ -1,0 +1,87 @@
+/* Team page */
+
+.ip-team-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 clamp(24px, 4vw, 56px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ip-team-member {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 18px;
+  padding: 28px 0 32px;
+  border-top: 1px solid var(--ip-line);
+}
+.ip-team-avatar {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+  background: var(--ip-orange-tint);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: var(--ip-orange-ink);
+}
+.ip-team-name {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.ip-team-role {
+  margin-top: 4px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--ip-orange-ink);
+}
+.ip-team-bio {
+  margin-top: 10px;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--ip-slate);
+}
+.ip-team-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--ip-ink);
+  text-decoration: underline;
+  text-decoration-color: #cfd5df;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.15s ease;
+}
+.ip-team-link:hover {
+  text-decoration-color: currentColor;
+}
+.ip-team-link svg {
+  width: 16px;
+  height: 16px;
+  color: var(--ip-slate);
+}
+
+@media (max-width: 980px) {
+  .ip-team-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 620px) {
+  .ip-team-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ip-team-link {
+    transition: none;
+  }
+}

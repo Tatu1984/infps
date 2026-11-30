@@ -1,9 +1,9 @@
 import { Link } from "react-router-dom";
-import { PageLayout } from "@/components/common/PageLayout";
-import { FloatingConstellation } from "@/components/effects";
-import { ParallaxLayer, TiltCard, MagneticButton } from "@/components/ui";
+import { ArrowUpRight } from "lucide-react";
+import { PageHeader, PageCta } from "@/components/common";
 import { projects } from "@/data/data";
 import { usePageMeta } from "@/hooks";
+import "@/styles/pages/portfolio.css";
 
 export const PortfolioPage = () => {
   usePageMeta({
@@ -16,65 +16,42 @@ export const PortfolioPage = () => {
   });
 
   return (
-    <>
-      <FloatingConstellation name="gemini" />
-      <PageLayout
-        tag="Our Work"
-        title="Featured"
-        titleAccent="Projects"
-        description="Explore our portfolio of successful projects across various industries."
-      >
-        <div className="section-container">
-          <div className="page-section">
-            <div className="flex flex-wrap gap-6 justify-center">
-              {projects.map((project, i) => (
-                <TiltCard
-                  key={i}
-                  className="portfolio-card-full lg:w-[32%] md:w-[45%] w-full"
-                >
-                  <Link to={`/portfolio/${project.slug}`}>
-                    <div
-                      className="portfolio-image-full"
-                      style={{ background: project.gradient }}
-                    >
-                      <div className="portfolio-overlay-full">
-                        <span className="portfolio-category-badge">
-                          {project.category}
-                        </span>
-                      </div>
-                    </div>
-                    <div className="portfolio-content-full">
-                      <h3 className="portfolio-title-large">{project.title}</h3>
-                      <p className="portfolio-desc-full">{project.desc}</p>
-                      <div className="portfolio-tech-full">
-                        {project.tech.map((t, j) => (
-                          <span key={j} className="tech-tag">
-                            {t}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </Link>
-                </TiltCard>
-              ))}
-            </div>
-          </div>
+    <div className="ip-page">
+      <PageHeader
+        tag="Our work"
+        title="Featured projects"
+        lead="Explore our portfolio of successful projects across various industries."
+      />
 
-          <div className="page-section page-cta-section">
-            <ParallaxLayer speed={0.1}>
-              <div className="page-cta-content">
-                <h2 className="page-cta-title">Have a project in mind?</h2>
-                <p className="page-cta-desc">
-                  Let's bring your vision to life with our expertise.
-                </p>
-                <MagneticButton href="/contact" className="btn-primary large">
-                  Start Your Project
-                </MagneticButton>
-              </div>
-            </ParallaxLayer>
-          </div>
+      <section className="ip-section ip-section--tight">
+        <div className="ip-container">
+          <ul className="ip-port-list">
+            {projects.map((project) => (
+              <li key={project.slug}>
+                <Link to={`/portfolio/${project.slug}`} className="ip-port-row">
+                  <p className="ip-label">{project.category}</p>
+                  <div className="ip-port-row-main">
+                    <h2>{project.title}</h2>
+                    <p>{project.desc}</p>
+                  </div>
+                  <ul className="ip-tags" aria-label="Technologies">
+                    {project.tech.map((tech) => (
+                      <li key={tech}>{tech}</li>
+                    ))}
+                  </ul>
+                  <ArrowUpRight className="ip-port-arrow" size={24} aria-hidden="true" />
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
-      </PageLayout>
-    </>
+      </section>
+
+      <PageCta
+        title="Have a project in mind?"
+        text="Let's bring your vision to life with our expertise."
+        action="Start your project"
+      />
+    </div>
   );
 };

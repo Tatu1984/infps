@@ -1,0 +1,212 @@
+/* Newsletter: the index of editions and the article reading page. */
+
+/* ---- Index ---- */
+
+.ip-ins-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+  margin-bottom: clamp(28px, 4vw, 44px);
+  border-bottom: 1px solid var(--ip-line);
+}
+/* `.app` prefix: outranks the legacy rule in theme.css that rounds and bolds
+   anything whose class contains "-btn", which curled the underline. */
+.app .ip-ins-filter-btn {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: -1px;
+  padding: 10px 0 12px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: none;
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--ip-slate);
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+.ip-ins-filter-btn span {
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  color: #98a2b3;
+}
+.app .ip-ins-filter-btn:hover {
+  color: var(--ip-ink);
+}
+.app .ip-ins-filter-btn.is-active {
+  border-bottom-color: var(--ip-orange);
+  font-weight: 600;
+  color: var(--ip-ink);
+}
+
+.ip-ins-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 14px;
+  font-size: 0.875rem;
+  color: var(--ip-slate);
+}
+
+.ip-ins-lead {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
+  padding-bottom: clamp(32px, 5vw, 56px);
+  border-bottom: 1px solid var(--ip-line);
+}
+.ip-ins-lead-image {
+  transition: box-shadow 0.18s ease;
+}
+.ip-ins-lead-copy {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+}
+.ip-ins-lead h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.625rem, 3vw, 2.375rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.ip-ins-lead-desc {
+  max-width: 34em;
+  line-height: 1.6;
+  color: var(--ip-slate);
+}
+
+.ip-ins-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(32px, 4vw, 48px) 28px;
+  margin-top: clamp(32px, 5vw, 56px);
+}
+.ip-ins-post {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+}
+.ip-ins-post-image {
+  display: block;
+  aspect-ratio: 1200 / 630;
+  overflow: hidden;
+  margin-bottom: 6px;
+  border: 1px solid var(--ip-line);
+  border-radius: var(--ip-radius-sm);
+  background: var(--ip-navy);
+}
+.ip-ins-post-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ip-ins-post h2 {
+  font-family: var(--font-display);
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: -0.01em;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.18s ease;
+}
+.ip-ins-post:hover h2,
+.ip-ins-related-item:hover h3 {
+  text-decoration-color: var(--ip-orange);
+}
+.ip-ins-post-desc {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--ip-slate);
+}
+
+/* ---- Article ---- */
+
+.ip-ins-article {
+  display: grid;
+  gap: clamp(32px, 5vw, 56px);
+}
+.ip-ins-hero-image {
+  max-width: 60rem;
+}
+.ip-ins-body > section + section {
+  margin-top: 1.6em;
+}
+.ip-ins-body section > * + * {
+  margin-top: 0.9em;
+}
+.ip-ins-body h2 {
+  margin-top: 0.6em;
+}
+.ip-ins-intro {
+  font-size: 1.1875rem;
+  line-height: 1.65;
+  color: var(--ip-ink);
+}
+.ip-ins-inline-link {
+  font-weight: 600;
+  color: var(--ip-orange-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ip-ins-block {
+  max-width: 44rem;
+}
+.ip-ins-faq {
+  margin-top: 20px;
+}
+.ip-ins-related {
+  margin-top: clamp(24px, 3vw, 36px);
+}
+.ip-ins-related-item {
+  display: block;
+}
+.ip-ins-related-item h3 {
+  margin-top: 8px;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.18s ease;
+}
+.ip-ins-related-item p {
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 900px) {
+  .ip-ins-lead {
+    grid-template-columns: 1fr;
+  }
+  .ip-ins-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .ip-ins-grid {
+    grid-template-columns: 1fr;
+  }
+  .ip-ins-filter {
+    gap: 0 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ip-ins-filter-btn,
+  .ip-ins-post h2,
+  .ip-ins-related-item h3,
+  .ip-ins-lead-image {
+    transition: none;
+  }
+}

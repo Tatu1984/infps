@@ -3,27 +3,27 @@
     <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
       <stop stop-color="#070b13"/><stop offset="0.55" stop-color="#0f0d12"/><stop offset="1" stop-color="#170f0b"/>
     </linearGradient>
-    <linearGradient id="acc" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff8f5e"/><stop offset="1" stop-color="#ff6b35"/></linearGradient>
-    <radialGradient id="g1" cx="0.80" cy="0.22" r="0.6"><stop stop-color="#ff6b35" stop-opacity="0.26"/><stop offset="1" stop-color="#ff6b35" stop-opacity="0"/></radialGradient>
-    <radialGradient id="g2" cx="0.10" cy="0.95" r="0.7"><stop stop-color="#ff8f5e" stop-opacity="0.14"/><stop offset="1" stop-color="#ff8f5e" stop-opacity="0"/></radialGradient>
-    <radialGradient id="panelGlow" cx="0.5" cy="0.3" r="0.8"><stop stop-color="#ff6b35" stop-opacity="0.14"/><stop offset="1" stop-color="#ff6b35" stop-opacity="0"/></radialGradient>
+    <linearGradient id="acc" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffa366"/><stop offset="1" stop-color="#fa7a28"/></linearGradient>
+    <radialGradient id="g1" cx="0.80" cy="0.22" r="0.6"><stop stop-color="#fa7a28" stop-opacity="0.26"/><stop offset="1" stop-color="#fa7a28" stop-opacity="0"/></radialGradient>
+    <radialGradient id="g2" cx="0.10" cy="0.95" r="0.7"><stop stop-color="#ffa366" stop-opacity="0.14"/><stop offset="1" stop-color="#ffa366" stop-opacity="0"/></radialGradient>
+    <radialGradient id="panelGlow" cx="0.5" cy="0.3" r="0.8"><stop stop-color="#fa7a28" stop-opacity="0.14"/><stop offset="1" stop-color="#fa7a28" stop-opacity="0"/></radialGradient>
     <pattern id="dots" width="34" height="34" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#ffffff" fill-opacity="0.05"/></pattern>
     <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffffff" stop-opacity="0.07"/><stop offset="1" stop-color="#ffffff" stop-opacity="0.012"/></linearGradient>
   </defs>
 
   <rect width="1200" height="630" fill="url(#bg)"/>
   <rect width="1200" height="630" fill="url(#dots)"/>
-  <circle cx="930" cy="150" r="430" fill="none" stroke="#ff6b35" stroke-opacity="0.10" stroke-width="1.5"/>
-  <circle cx="930" cy="150" r="300" fill="none" stroke="#ff6b35" stroke-opacity="0.07" stroke-width="1.5"/>
+  <circle cx="930" cy="150" r="430" fill="none" stroke="#fa7a28" stroke-opacity="0.10" stroke-width="1.5"/>
+  <circle cx="930" cy="150" r="300" fill="none" stroke="#fa7a28" stroke-opacity="0.07" stroke-width="1.5"/>
   <rect width="1200" height="630" fill="url(#g1)"/>
   <rect width="1200" height="630" fill="url(#g2)"/>
 
   <g transform="translate(716 119)">
-    <rect x="0" y="0" width="404" height="392" rx="30" fill="url(#glass)" stroke="#ff6b35" stroke-width="1.5" stroke-opacity="0.45"/>
+    <rect x="0" y="0" width="404" height="392" rx="30" fill="url(#glass)" stroke="#fa7a28" stroke-width="1.5" stroke-opacity="0.45"/>
     <rect x="0" y="0" width="404" height="392" rx="30" fill="url(#panelGlow)"/>
     <g transform="translate(34 40)">
-      <rect x="0" y="0" width="158" height="126" rx="18" fill="#ffffff" fill-opacity="0.05" stroke="#ff6b35" stroke-opacity="0.5" stroke-width="1.5"/>
-      <text x="16" y="30" fill="#ff8f5e" fill-opacity="0.95" font-size="14" font-weight="700" letter-spacing="1.4" font-family="Space Grotesk, Segoe UI, Arial, sans-serif">DEPLOY FREQ</text>
+      <rect x="0" y="0" width="158" height="126" rx="18" fill="#ffffff" fill-opacity="0.05" stroke="#fa7a28" stroke-opacity="0.5" stroke-width="1.5"/>
+      <text x="16" y="30" fill="#ffa366" fill-opacity="0.95" font-size="14" font-weight="700" letter-spacing="1.4" font-family="Space Grotesk, Segoe UI, Arial, sans-serif">DEPLOY FREQ</text>
       <rect x="16" y="84" width="17" height="16" rx="5" fill="url(#acc)" fill-opacity="0.50"/>
       <rect x="44" y="74" width="17" height="26" rx="5" fill="url(#acc)" fill-opacity="0.60"/>
       <rect x="72" y="78" width="17" height="22" rx="5" fill="url(#acc)" fill-opacity="0.70"/>
@@ -31,42 +31,42 @@
       <rect x="128" y="54" width="17" height="46" rx="5" fill="url(#acc)" fill-opacity="0.90"/>
     </g>
     <g transform="translate(212 40)">
-      <rect x="0" y="0" width="158" height="126" rx="18" fill="#ffffff" fill-opacity="0.05" stroke="#ff6b35" stroke-opacity="0.5" stroke-width="1.5"/>
-      <text x="16" y="30" fill="#ff8f5e" fill-opacity="0.95" font-size="14" font-weight="700" letter-spacing="1.4" font-family="Space Grotesk, Segoe UI, Arial, sans-serif">LEAD TIME</text>
-      <path d="M 18 44 L 52 58 L 86 52 L 120 78 L 142 92" fill="none" stroke="#ff8f5e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-      <circle cx="18" cy="44" r="4.5" fill="#ff6b35"/>
-      <circle cx="52" cy="58" r="4.5" fill="#ff6b35"/>
-      <circle cx="86" cy="52" r="4.5" fill="#ff6b35"/>
-      <circle cx="120" cy="78" r="4.5" fill="#ff6b35"/>
-      <circle cx="142" cy="92" r="4.5" fill="#ff6b35"/>
+      <rect x="0" y="0" width="158" height="126" rx="18" fill="#ffffff" fill-opacity="0.05" stroke="#fa7a28" stroke-opacity="0.5" stroke-width="1.5"/>
+      <text x="16" y="30" fill="#ffa366" fill-opacity="0.95" font-size="14" font-weight="700" letter-spacing="1.4" font-family="Space Grotesk, Segoe UI, Arial, sans-serif">LEAD TIME</text>
+      <path d="M 18 44 L 52 58 L 86 52 L 120 78 L 142 92" fill="none" stroke="#ffa366" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="18" cy="44" r="4.5" fill="#fa7a28"/>
+      <circle cx="52" cy="58" r="4.5" fill="#fa7a28"/>
+      <circle cx="86" cy="52" r="4.5" fill="#fa7a28"/>
+      <circle cx="120" cy="78" r="4.5" fill="#fa7a28"/>
+      <circle cx="142" cy="92" r="4.5" fill="#fa7a28"/>
     </g>
     <g transform="translate(34 190)">
-      <rect x="0" y="0" width="158" height="126" rx="18" fill="#ffffff" fill-opacity="0.05" stroke="#ff6b35" stroke-opacity="0.25" stroke-width="1.5"/>
-      <text x="16" y="30" fill="#ff8f5e" fill-opacity="0.6" font-size="14" font-weight="700" letter-spacing="1.4" font-family="Space Grotesk, Segoe UI, Arial, sans-serif">CHANGE FAIL</text>
+      <rect x="0" y="0" width="158" height="126" rx="18" fill="#ffffff" fill-opacity="0.05" stroke="#fa7a28" stroke-opacity="0.25" stroke-width="1.5"/>
+      <text x="16" y="30" fill="#ffa366" fill-opacity="0.6" font-size="14" font-weight="700" letter-spacing="1.4" font-family="Space Grotesk, Segoe UI, Arial, sans-serif">CHANGE FAIL</text>
       <g transform="translate(79 74)">
         <circle cx="0" cy="0" r="30" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="12"/>
-        <path d="M 0 -30 A 30 30 0 0 1 21 21" fill="none" stroke="#ff8f5e" stroke-width="12" stroke-linecap="round"/>
+        <path d="M 0 -30 A 30 30 0 0 1 21 21" fill="none" stroke="#ffa366" stroke-width="12" stroke-linecap="round"/>
       </g>
     </g>
     <g transform="translate(212 190)">
-      <rect x="0" y="0" width="158" height="126" rx="18" fill="#ffffff" fill-opacity="0.05" stroke="#ff6b35" stroke-opacity="0.25" stroke-width="1.5"/>
-      <text x="16" y="30" fill="#ff8f5e" fill-opacity="0.6" font-size="14" font-weight="700" letter-spacing="1.4" font-family="Space Grotesk, Segoe UI, Arial, sans-serif">RESTORE TIME</text>
+      <rect x="0" y="0" width="158" height="126" rx="18" fill="#ffffff" fill-opacity="0.05" stroke="#fa7a28" stroke-opacity="0.25" stroke-width="1.5"/>
+      <text x="16" y="30" fill="#ffa366" fill-opacity="0.6" font-size="14" font-weight="700" letter-spacing="1.4" font-family="Space Grotesk, Segoe UI, Arial, sans-serif">RESTORE TIME</text>
       <g transform="translate(79 92)">
         <path d="M -52 0 A 52 52 0 0 1 52 0" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="11" stroke-linecap="round"/>
-        <path d="M -52 0 A 52 52 0 0 1 12 -50" fill="none" stroke="#ff8f5e" stroke-width="11" stroke-linecap="round"/>
+        <path d="M -52 0 A 52 52 0 0 1 12 -50" fill="none" stroke="#ffa366" stroke-width="11" stroke-linecap="round"/>
         <circle cx="0" cy="0" r="7" fill="url(#acc)"/>
       </g>
     </g>
     <g transform="translate(34 344)">
-      <rect x="0" y="0" width="336" height="32" rx="16" fill="#ff6b35" fill-opacity="0.12" stroke="#ff6b35" stroke-opacity="0.45" stroke-width="1.2"/>
-      <text x="168" y="22" text-anchor="middle" fill="#ff8f5e" font-size="16" font-weight="700" letter-spacing="1.6" font-family="Space Grotesk, Segoe UI, Arial, sans-serif">THROUGHPUT vs STABILITY</text>
+      <rect x="0" y="0" width="336" height="32" rx="16" fill="#fa7a28" fill-opacity="0.12" stroke="#fa7a28" stroke-opacity="0.45" stroke-width="1.2"/>
+      <text x="168" y="22" text-anchor="middle" fill="#ffa366" font-size="16" font-weight="700" letter-spacing="1.6" font-family="Space Grotesk, Segoe UI, Arial, sans-serif">THROUGHPUT vs STABILITY</text>
     </g>
   </g>
 
   <g transform="translate(80 96)">
-    <rect x="0" y="0" width="150" height="40" rx="20" fill="#ff6b35" fill-opacity="0.12" stroke="#ff6b35" stroke-opacity="0.5" stroke-width="1.2"/>
+    <rect x="0" y="0" width="150" height="40" rx="20" fill="#fa7a28" fill-opacity="0.12" stroke="#fa7a28" stroke-opacity="0.5" stroke-width="1.2"/>
     <circle cx="22" cy="20" r="4.5" fill="url(#acc)"/>
-    <text x="38" y="27" fill="#ff8f5e" font-size="19" font-weight="700" letter-spacing="2.5" font-family="Space Grotesk, Segoe UI, Arial, sans-serif">ENGINEERING</text>
+    <text x="38" y="27" fill="#ffa366" font-size="19" font-weight="700" letter-spacing="2.5" font-family="Space Grotesk, Segoe UI, Arial, sans-serif">ENGINEERING</text>
   </g>
   <text x="80" y="226" fill="#ffffff" font-size="50" font-weight="700" letter-spacing="-1" font-family="Space Grotesk, Segoe UI, Arial, sans-serif">DORA Metrics</text>
   <text x="80" y="286" fill="#ffffff" font-size="50" font-weight="700" letter-spacing="-1" font-family="Space Grotesk, Segoe UI, Arial, sans-serif">Without the Gaming</text>
@@ -78,5 +78,5 @@
     <path d="M -18 0 C -18 -11 -6 -11 0 0 C 6 11 18 11 18 0 C 18 -11 6 -11 0 0 C -6 11 -18 11 -18 0 Z" fill="none" stroke="url(#acc)" stroke-width="5" stroke-linecap="round"/>
   </g>
   <text x="128" y="592" fill="#ffffff" fill-opacity="0.6" font-size="21" font-weight="700" letter-spacing="2.5" font-family="Space Grotesk, Segoe UI, Arial, sans-serif">INFINITI TECH PARTNERS</text>
-  <text x="1120" y="592" text-anchor="end" fill="#ff6b35" fill-opacity="0.8" font-size="19" font-weight="600" font-family="Space Grotesk, Segoe UI, Arial, sans-serif">infinititechpartners.com</text>
+  <text x="1120" y="592" text-anchor="end" fill="#fa7a28" fill-opacity="0.8" font-size="19" font-weight="600" font-family="Space Grotesk, Segoe UI, Arial, sans-serif">infinititechpartners.com</text>
 </svg>

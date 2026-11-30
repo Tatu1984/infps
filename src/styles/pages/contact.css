@@ -1,0 +1,105 @@
+/* Contact page */
+
+.ip-contact-split {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 380px);
+}
+.ip-contact-intro {
+  margin-top: 8px;
+  color: var(--ip-slate);
+}
+.ip-contact-form {
+  margin-top: 28px;
+}
+.ip-contact-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.ip-contact-success {
+  margin-top: 28px;
+  padding: 22px 24px;
+}
+.ip-contact-success p {
+  margin-top: 6px;
+}
+.ip-contact-success a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* The shared .ip-card p colour wins over the navy variant, so restate it. */
+.ip-contact-book p {
+  color: rgba(255, 255, 255, 0.78);
+}
+.ip-contact-book .ip-btn {
+  width: 100%;
+  margin-top: 20px;
+  white-space: normal;
+  text-align: center;
+}
+.ip-contact-book :focus-visible {
+  outline-color: #ffb27d;
+}
+
+.ip-contact-details {
+  margin: 0;
+  border-top: 1px solid var(--ip-line);
+}
+.ip-contact-details > div {
+  display: grid;
+  grid-template-columns: 8.5em minmax(0, 1fr);
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--ip-line);
+  font-size: 0.9375rem;
+}
+.ip-contact-details dt {
+  color: var(--ip-slate);
+}
+.ip-contact-details dd {
+  margin: 0;
+  font-weight: 600;
+  color: var(--ip-ink);
+  overflow-wrap: anywhere;
+}
+.ip-contact-details a {
+  text-decoration: underline;
+  text-decoration-color: #cfd5df;
+  text-underline-offset: 4px;
+}
+.ip-contact-details a:hover {
+  text-decoration-color: currentColor;
+}
+.ip-contact-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+.ip-contact-social a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.ip-contact-social svg {
+  width: 16px;
+  height: 16px;
+  color: var(--ip-slate);
+}
+
+@media (max-width: 900px) {
+  .ip-contact-split {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 560px) {
+  .ip-contact-row {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 480px) {
+  .ip-contact-details > div {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}

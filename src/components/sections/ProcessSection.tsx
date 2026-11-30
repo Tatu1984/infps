@@ -1,41 +1,30 @@
-import { ParallaxLayer, SplitText, TiltCard } from "@/components/ui";
 import { processSteps } from "@/data/data";
 
-export const ProcessSection = () => {
-  return (
-    <section id="process" className="process">
-      <div className="section-container">
-        <ParallaxLayer speed={-0.2}>
-          <div className="section-header">
-            <span className="section-tag">How We Work</span>
-            <h2 className="section-title">
-              <SplitText text="Our Proven" />
-              <br />
-              <SplitText text="Methodology" className="accent" />
-            </h2>
-          </div>
-        </ParallaxLayer>
+export const ProcessSection = () => (
+  <section id="process" className="ip-section">
+    <div className="ip-container">
+      <header className="ip-section-head">
+        <h2 className="ip-h2">How an engagement runs</h2>
+        <p>
+          The same five steps on every project, with clear milestones and
+          acceptance criteria agreed before any code is written.
+        </p>
+      </header>
 
-        <div className="process-horizontal">
-          <div className="process-connector" />
-          {processSteps.map((step, i) => (
-            <div key={i} className="process-step-h">
-              <div className="step-number-h">
-                <span>{step.num}</span>
-              </div>
-              <TiltCard className="step-card-h">
-                <h3 className="step-title-h">{step.title}</h3>
-                <p className="step-desc-h">{step.desc}</p>
-                <ul className="step-points-h">
-                  {step.points.map((p, j) => (
-                    <li key={j}>{p}</li>
-                  ))}
-                </ul>
-              </TiltCard>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-};
+      <ol className="ip-process">
+        {processSteps.map((step) => (
+          <li key={step.num} className="ip-step">
+            <span className="ip-step-num">{step.num}</span>
+            <h3>{step.title}</h3>
+            <p>{step.desc}</p>
+            <ul>
+              {step.points.map((point) => (
+                <li key={point}>{point}</li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+);
