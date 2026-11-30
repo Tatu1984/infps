@@ -8,6 +8,7 @@ export { ProductDetailPage } from "./ProductDetailPage";
 export { PortfolioPage } from "./PortfolioPage";
 export { PortfolioDetailPage } from "./PortfolioDetailPage";
 export { TeamPage } from "./TeamPage";
+export { CareersPage } from "./CareersPage";
 export { ContactPage } from "./ContactPage";
 export { PreviousVersionsPage } from "./PreviousVersionsPage";
 

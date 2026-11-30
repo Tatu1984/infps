@@ -210,3 +210,49 @@
     transition: none;
   }
 }
+
+/* ---- Phones: a compact index ---- */
+/* 81 full-width image cards made the page ~34,000px tall on a phone. Posts
+   become thumbnail rows, and the topic filter scrolls sideways on one line. */
+@media (max-width: 560px) {
+  .ip-ins-filter {
+    flex-wrap: nowrap;
+    gap: 0 22px;
+    margin-inline: calc(var(--ip-gutter) * -1);
+    padding-inline: var(--ip-gutter);
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .ip-ins-filter::-webkit-scrollbar {
+    display: none;
+  }
+  .app .ip-ins-filter-btn {
+    flex: none;
+    white-space: nowrap;
+  }
+  .ip-ins-grid {
+    gap: 18px;
+  }
+  .ip-ins-post {
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 4px 14px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--ip-line);
+  }
+  .ip-ins-post-image {
+    grid-row: 1 / span 3;
+    align-self: start;
+    margin-bottom: 0;
+  }
+  .ip-ins-post > :not(.ip-ins-post-image) {
+    grid-column: 2;
+  }
+  .ip-ins-post h2 {
+    font-size: 1rem;
+    line-height: 1.3;
+  }
+  .ip-ins-post-desc {
+    display: none;
+  }
+}

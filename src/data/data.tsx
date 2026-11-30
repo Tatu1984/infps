@@ -30,6 +30,7 @@ export const navItems: NavItem[] = [
   { label: "Case Studies", href: "/case-studies" },
   { label: "Products", href: "/products" },
   { label: "News Letter", href: "/insights" },
+  { label: "Careers", href: "/careers" },
 ];
 
 // Footer links
@@ -43,6 +44,7 @@ export const footerLinks = {
   secondary: [
     { label: "About Us", href: "/about" },
     { label: "Our Team", href: "/team" },
+    { label: "Careers", href: "/careers" },
     { label: "News Letter", href: "/insights" },
     { label: "SOC 2 Checklist", href: "/resources/soc-2-readiness-checklist" },
     { label: "Contact", href: "/contact" },

@@ -57,7 +57,8 @@ export const TeamPage = () => {
       <PageCta
         title="Want to join our team?"
         text="We're always looking for talented individuals to join our growing team."
-        action="Get in touch"
+        action="View careers"
+        href="/careers"
       />
     </div>
   );

@@ -97,6 +97,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://www.infinititechpartners.com/careers</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://www.infinititechpartners.com/contact</loc>
     <lastmod>2026-06-11</lastmod>
     <changefreq>monthly</changefreq>

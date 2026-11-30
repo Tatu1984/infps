@@ -1,0 +1,28 @@
+/* Careers page (reuses the contact page's form layout). */
+
+.ip-careers-list {
+  margin-top: 14px;
+  font-size: 0.9375rem;
+}
+.ip-careers-areas .ip-list {
+  margin-top: 12px;
+  font-size: 0.9375rem;
+}
+.ip-careers-areas strong {
+  display: block;
+  font-weight: 600;
+  color: var(--ip-ink);
+}
+.ip-careers-areas span {
+  color: var(--ip-slate);
+}
+.ip-careers-email {
+  font-size: 0.9375rem;
+  color: var(--ip-slate);
+}
+.ip-careers-email a {
+  font-weight: 600;
+  color: var(--ip-orange-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

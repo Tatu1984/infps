@@ -270,3 +270,11 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* On phones Calendly stacks its intro above the calendar, so the default
+   700px frame cut the calendar off and forced a scroll inside a scroll. */
+@media (max-width: 640px) {
+  .ip-pay-calendly .calendly-inline-widget {
+    height: 1060px !important;
+  }
+}

@@ -17,6 +17,7 @@ const PortfolioDetailPage = lazy(() => import("@/pages/PortfolioDetailPage").the
 const CaseStudiesPage = lazy(() => import("@/pages/CaseStudiesPage").then((m) => ({ default: m.CaseStudiesPage })));
 const CaseStudyDetailPage = lazy(() => import("@/pages/CaseStudyDetailPage").then((m) => ({ default: m.CaseStudyDetailPage })));
 const TeamPage = lazy(() => import("@/pages/TeamPage").then((m) => ({ default: m.TeamPage })));
+const CareersPage = lazy(() => import("@/pages/CareersPage").then((m) => ({ default: m.CareersPage })));
 const ContactPage = lazy(() => import("@/pages/ContactPage").then((m) => ({ default: m.ContactPage })));
 const PreviousVersionsPage = lazy(() => import("@/pages/PreviousVersionsPage").then((m) => ({ default: m.PreviousVersionsPage })));
 const PaymentPage = lazy(() => import("@/pages/PaymentPage").then((m) => ({ default: m.PaymentPage })));
@@ -69,6 +70,7 @@ const App = () => {
               <Route path="/case-studies/:slug" element={<CaseStudyDetailPage />} />
               <Route path="/team" element={<TeamPage />} />
               <Route path="/previous-versions" element={<PreviousVersionsPage />} />
+              <Route path="/careers" element={<CareersPage />} />
               <Route path="/contact" element={<ContactPage />} />
               <Route path="/payment" element={<PaymentPage />} />
               <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />

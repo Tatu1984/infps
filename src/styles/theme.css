@@ -292,12 +292,28 @@ a:hover > .ip-link {
 .ip-mobile-menu {
   position: fixed;
   inset: var(--ip-nav-h) 0 0 0;
+  z-index: 890;
+  font-family: var(--font-body);
+  color: var(--ip-ink);
+  overscroll-behavior: contain;
+  animation: ip-menu-in 0.2s ease-out;
   display: flex;
   flex-direction: column;
   gap: 24px;
   padding: 12px var(--ip-gutter) 32px;
   background: #fff;
   overflow-y: auto;
+}
+@keyframes ip-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ip-mobile-menu {
+    animation: none;
+  }
 }
 .ip-mobile-menu nav {
   display: flex;
@@ -320,7 +336,23 @@ a:hover > .ip-link {
   margin-top: auto;
 }
 
-@media (max-width: 1120px) {
+/* Seven links plus two actions: spacing is kept tight so the bar stays inside
+   the page container, and it hands over to the menu button below 1240px. */
+.ip-nav-inner {
+  gap: 20px;
+}
+.ip-nav-link {
+  padding-inline: 9px;
+}
+.ip-nav-link.is-active::after {
+  left: 9px;
+  right: 9px;
+}
+.ip-nav-actions {
+  gap: 4px;
+  padding-left: 12px;
+}
+@media (max-width: 1240px) {
   .ip-nav-links,
   .ip-nav-actions {
     display: none;
@@ -938,9 +970,18 @@ a:hover > .ip-link {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+/* Phones keep two columns so six products don't become six full screens. */
 @media (max-width: 540px) {
   .ip-products {
-    grid-template-columns: 1fr;
+    gap: 24px 14px;
+  }
+  .ip-product h3 {
+    margin-top: 10px;
+    font-size: 1rem;
+  }
+  .ip-product p {
+    font-size: 0.8125rem;
+    line-height: 1.4;
   }
 }
 
@@ -2194,5 +2235,17 @@ a:hover > .ip-link {
   }
   .ip-totop {
     display: none;
+  }
+}
+
+/* Phones: page-header buttons span the width, like the homepage hero. */
+@media (max-width: 520px) {
+  .ip-page-actions .ip-btn,
+  .ip-band-actions .ip-btn {
+    flex: 1 1 100%;
+  }
+  .ip-btn {
+    white-space: normal;
+    text-align: center;
   }
 }

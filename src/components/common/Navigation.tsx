@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { createPortal } from "react-dom";
 import { Logo } from "@/components/brand";
 import { navItems } from "@/data/data";
 
@@ -99,7 +100,10 @@ export const Navigation = () => {
         </button>
       </div>
 
-      {mobileOpen && (
+      {/* Rendered on <body>: the header's backdrop blur would otherwise trap a
+          fixed-position child inside the 72px bar instead of the full screen. */}
+      {mobileOpen &&
+        createPortal(
         <div className="ip-mobile-menu" id="ip-mobile-menu" data-lenis-prevent>
           <nav aria-label="Mobile">
             {navItems.map((item) => (
@@ -121,8 +125,9 @@ export const Navigation = () => {
               Pay Now
             </Link>
           </div>
-        </div>
-      )}
+        </div>,
+          document.body
+        )}
     </header>
   );
 };
