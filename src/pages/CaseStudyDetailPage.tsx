@@ -88,15 +88,17 @@ export const CaseStudyDetailPage = () => {
               </dl>
             </section>
 
-            <section>
-              <blockquote className="ip-quote">
-                <p>"{study.testimonial.quote}"</p>
-                <footer>
-                  <strong>{study.testimonial.author}</strong>
-                  {study.testimonial.role}
-                </footer>
-              </blockquote>
-            </section>
+            {study.testimonial && (
+              <section>
+                <blockquote className="ip-quote">
+                  <p>"{study.testimonial.quote}"</p>
+                  <footer>
+                    <strong>{study.testimonial.author}</strong>
+                    {study.testimonial.role}
+                  </footer>
+                </blockquote>
+              </section>
+            )}
           </div>
 
           <aside className="ip-split-aside ip-cs-aside">

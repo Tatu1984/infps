@@ -117,6 +117,7 @@ Security & compliance:
 - [Healthcare Data Center Modernization](https://www.infinititechpartners.com/case-studies/healthcare-infrastructure)
 - [Logistics Platform Scaling](https://www.infinititechpartners.com/case-studies/logistics-platform)
 - [Smart City Command Center](https://www.infinititechpartners.com/case-studies/smart-city)
+- [Pigeon Pulse: Race Management Platform for Pigeon Racing](https://www.infinititechpartners.com/case-studies/pigeon-pulse-racing-platform)
 
 ## Free tools & resources
 

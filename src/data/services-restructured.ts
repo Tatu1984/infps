@@ -310,7 +310,8 @@ export interface CaseStudy {
   }[];
   technologies: string[];
   timeline: string;
-  testimonial: {
+  /** Only set when there is a real client quote to show. */
+  testimonial?: {
     quote: string;
     author: string;
     role: string;
@@ -633,6 +634,41 @@ export const caseStudies: CaseStudy[] = [
     },
     relatedServices: ["enterprise-platforms"],
     gradient: "linear-gradient(135deg, #d4af37 0%, #b45309 100%)",
+  },
+  {
+    slug: "pigeon-pulse-racing-platform",
+    industry: "Sports & Racing",
+    title: "Pigeon Pulse: Race Management Platform for Pigeon Racing",
+    subtitle:
+      "A web portal and mobile app that run a racing season end to end, from bird registration to live results and payouts",
+    clientType: "Pigeon racing organiser running multi-race events for breeders",
+    challenge:
+      "The organiser ran its events on an ageing desktop program tied to a single office computer. Breeders had no way to register birds, pay fees or follow a race themselves, so entries, payments and results all went through staff by hand. Fee and prize rules were complex and hard to change, and nothing was available on a phone on race day.",
+    solution:
+      "We built Pigeon Pulse as one platform with two front ends. The web portal gives organisers events, seasons, bird records, basketing, RFID scan capture, race results, averages, fee and prize schemes, pools and Calcutta auctions, knockout tournaments, reports and role-based permissions. Breeders use the same portal or the mobile app to register birds, enter events, pay online and follow races live, with transport tracking, weather, instant result updates and push notifications. Everything runs on a single API and database, hosted on AWS with infrastructure defined in code and automated deployments.",
+    outcomes: [
+      { metric: "2 apps", description: "Web portal and mobile app on one shared backend" },
+      { metric: "213", description: "API endpoints serving both apps" },
+      { metric: "80", description: "Data models covering events, birds, races, fees and prizes" },
+      { metric: "85", description: "Mobile screens for organisers and breeders" },
+    ],
+    technologies: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "React Native",
+      "Expo",
+      "PostgreSQL",
+      "Prisma",
+      "Pusher",
+      "PayPal",
+      "AWS",
+      "Terraform",
+      "Docker",
+    ],
+    timeline: "13 months, ongoing",
+    relatedServices: ["enterprise-platforms", "infrastructure-cloud"],
+    gradient: "linear-gradient(135deg, #fa7a28 0%, #c4500a 100%)",
   },
 ];
 
