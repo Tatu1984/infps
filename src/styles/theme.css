@@ -521,6 +521,43 @@ a:hover > .ip-link {
   border-radius: 6px;
 }
 
+/* Desktop: the hero fills the first screen and the technology partners row
+   sits at its foot, so the partners are visible without scrolling and the
+   stats band starts just below. Sizes ease down only on short windows. */
+@media (min-width: 901px) {
+  .ip-hero {
+    display: flex;
+    flex-direction: column;
+    min-height: min(calc(100svh - var(--ip-nav-h)), 960px);
+    padding-top: clamp(28px, min(7vw, 6vh), 88px);
+  }
+  .ip-hero > .ip-container {
+    width: 100%;
+  }
+  .ip-hero-grid {
+    flex: 1;
+  }
+  .ip-hero-title {
+    font-size: clamp(2.5rem, min(5vw, 12vh - 30px), 4rem);
+  }
+  .ip-hero-lead {
+    margin-top: clamp(14px, 2.6vh, 24px);
+  }
+  .ip-hero-actions {
+    margin-top: clamp(20px, 4vh, 36px);
+  }
+  .ip-hero-proof {
+    margin-top: clamp(16px, 3vh, 28px);
+  }
+  .ip-partners {
+    margin-top: clamp(20px, 4vh, 72px);
+    padding: 16px 0;
+  }
+  .ip-partners img {
+    height: 44px;
+  }
+}
+
 @media (max-width: 900px) {
   .ip-hero-grid {
     grid-template-columns: 1fr;
