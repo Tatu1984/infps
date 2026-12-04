@@ -1234,6 +1234,26 @@ export const products: Product[] = [
       "50GB offline storage, FIR auto-classification, semantic search, crime prediction, 12-level hierarchy",
     demoUrl: "https://npdms.infinititechpartners.com",
   },
+  {
+    slug: "pigeon-pulse",
+    name: "Pigeon Pulse",
+    tagline: "Pigeon Race Management Platform",
+    category: "Sports / Racing / Event Management",
+    icon: "award",
+    desc: "Web portal and mobile app that run a pigeon racing season end to end: bird registration, event entry, online payments, basketing, live results, prizes and payouts.",
+    gradient: "linear-gradient(135deg, #fa7a28 0%, #c4500a 100%)",
+    features: ["Race Management", "Live Results", "Online Payments", "Mobile App"],
+    technologies: [
+      "Next.js 16",
+      "React Native",
+      "Expo",
+      "TypeScript",
+      "Prisma",
+      "PostgreSQL",
+    ],
+    highlights:
+      "Web portal and mobile app on one backend, RFID scan capture, fee and prize schemes, pools and auctions, live race tracking",
+  },
 ];
 
 // Product Details
@@ -2546,6 +2566,115 @@ export const productDetails: ProductDetail[] = [
       { label: "AI/ML Services", value: "3" },
       { label: "RBAC Levels", value: "12" },
       { label: "Offline Storage", value: "50GB+" },
+    ],
+  },
+  {
+    slug: "pigeon-pulse",
+    heroTitle: "Pigeon Pulse",
+    heroSubtitle: "Pigeon Race Management Platform",
+    heroDescription:
+      "A web portal and a mobile app, on one shared backend, that run a pigeon racing season end to end: from bird registration and event entry to basketing, live results, prizes and payouts.",
+    modules: [
+      {
+        icon: "clipboard-list",
+        title: "Bird & Breeder Registration",
+        description:
+          "Breeders register their birds and enter them into events online, so entries no longer depend on staff keying them in at the office.",
+      },
+      {
+        icon: "calendar",
+        title: "Events & Races",
+        description:
+          "Set up multi-race events, manage entries and run each race from basketing through to published results.",
+      },
+      {
+        icon: "search",
+        title: "Basketing & Scan Capture",
+        description:
+          "Record birds at basketing and capture RFID scans on arrival, feeding results directly without manual re-entry.",
+      },
+      {
+        icon: "award",
+        title: "Results & Averages",
+        description:
+          "Race results and season averages are calculated and published for breeders, with live tracking while a race is under way.",
+      },
+      {
+        icon: "briefcase",
+        title: "Fees, Prizes & Payments",
+        description:
+          "Configurable fee and prize schemes, online payments, pools, Calcutta auctions and knockout tournaments, with payouts worked out by the system.",
+      },
+      {
+        icon: "file-text",
+        title: "Reports & Permissions",
+        description:
+          "Reports for organisers, push notifications for breeders and role-based permissions for staff.",
+      },
+    ],
+    portals: [
+      {
+        title: "Organiser Portal",
+        description: "Web portal for the team running the season",
+        features: [
+          "Event and race setup",
+          "Entry and bird management",
+          "Fee and prize scheme configuration",
+          "Basketing and result processing",
+          "Pools, auctions and knockout tournaments",
+          "Reports and staff permissions",
+        ],
+      },
+      {
+        title: "Breeder Access",
+        description: "Self-service for the people racing birds",
+        features: [
+          "Bird registration",
+          "Event entry",
+          "Online payments",
+          "Results and averages",
+          "Live race tracking",
+          "Push notifications",
+        ],
+      },
+      {
+        title: "Mobile App",
+        description: "iOS and Android app for organisers and breeders",
+        features: [
+          "Built with React Native and Expo",
+          "Shares the web portal's backend",
+          "Race-day tools for organisers",
+          "Entries and payments on the go",
+          "Live results",
+          "Push notifications",
+        ],
+      },
+    ],
+    completeFeatures: [
+      "Bird Registration",
+      "Event Entry",
+      "Online Payments",
+      "Basketing",
+      "RFID Scan Capture",
+      "Race Results",
+      "Season Averages",
+      "Fee Schemes",
+      "Prize Schemes",
+      "Pools",
+      "Calcutta Auctions",
+      "Knockout Tournaments",
+      "Live Race Tracking",
+      "Push Notifications",
+      "Reports",
+      "Staff Permissions",
+      "Web Portal",
+      "Mobile App",
+    ],
+    stats: [
+      { label: "Apps on One Backend", value: "2" },
+      { label: "API Endpoints", value: "213" },
+      { label: "Data Models", value: "80" },
+      { label: "Mobile Screens", value: "85" },
     ],
   },
 ];
